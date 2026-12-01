@@ -16,6 +16,7 @@ import { WorldMapScene } from "./modes/story/WorldMapScene"
 import { StoryScene } from "./modes/story/StoryScene"
 import { DialogueOverlayScene } from "./scenes/DialogueOverlayScene"
 import { EndlessScene } from "./modes/endless/EndlessScene"
+import { WORLD_GRAVITY } from "./modes/story/shared/jumpModel"
 import { ResultScene, PauseScene } from "./scenes/stubs"
 
 initPlatform()
@@ -30,7 +31,7 @@ const config: Phaser.Types.Core.GameConfig = {
   physics: {
     default: "arcade",
     arcade: {
-      gravity: { x: 0, y: 1400 },
+      gravity: { x: 0, y: WORLD_GRAVITY },
       debug: false,
     },
   },
@@ -68,4 +69,9 @@ const config: Phaser.Types.Core.GameConfig = {
   ],
 }
 
-new Phaser.Game(config)
+const game = new Phaser.Game(config)
+
+if (import.meta.env.DEV) {
+  // Handle for the smoke test (e2e/).
+  ;(window as unknown as { __bmGame?: Phaser.Game }).__bmGame = game
+}

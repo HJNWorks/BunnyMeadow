@@ -951,8 +951,10 @@ describe("loading a save", () => {
 **Interfaces:** `JUMP = { run: 260, dash: 520, dashTime: 0.16, jump: 720, air: 640, wallUp: 520, wallPush: 340 }`,
 `reach({ gravity, rise, doubleJump, dash }): number` in px.
 
-- [ ] Test: same-height reach at Earth gravity is 311 single and 631 with double jump and dash, the
-  values `check:jumps` prints today. Constants change no behaviour.
+- [x] Built differently: the 311 and 631 px that `check:jumps` printed were wrong. Its gravity was 1200,
+  the game's is 2800 (the controller adds the world value again on Mei's body). Measured in the
+  game: single 134 px and 87 px high, double 221 and 154, limit about 300 to 310 px. `check:jumps`
+  is removed. Movement in the game is unchanged, measured before and after.
 
 ### Task 8: Reach check
 
@@ -960,11 +962,12 @@ describe("loading a save", () => {
 `src/data/reach-exceptions.json`.
 **Interfaces:** `stationReach(level): { connected: boolean; stuckAt: string[] }`.
 
-- [ ] Tests on tiny made-up chunks: plain hop, gap one px too wide, climb by wall bounce, mover at the
+- [x] Tests on tiny made-up chunks: plain hop, gap one px too wide, climb by wall bounce, mover at the
   far end of its travel, low gravity, exit above the spawn.
-- [ ] Run on all 46 stations. Play each unproven one once and record it with a reason. Report any real
-  blocker to the author before changing a map.
-- [ ] Gate: a Vitest case fails for an unproven station that is not listed, and for a listed station
+- [x] Run on all 46 stations and, beyond the plan, all 45 Endless chunks. 45 and 41 proven. Feather
+  Line works off the reed mat. Four Endless chunks (bamboo tier 3, osmanthus tier 5) hold a gap no
+  jump clears, replayed in the game. Reported to the author, maps not changed.
+- [x] Gate: a Vitest case fails for an unproven station that is not listed, and for a listed station
   that is now proven.
 
 ### Task 9: Smoke
@@ -972,9 +975,10 @@ describe("loading a save", () => {
 **Files:** create `e2e/smoke.spec.ts`, `playwright.config.ts`; modify `src/main.ts` (dev-only
 `window.__bmGame`), `package.json` (`test:smoke`), `.github/workflows/ci.yml` (own job, Chromium).
 
-- [ ] Nine menus and modes, 46 stations, the failure rules from the spec.
-- [ ] Prove it: break one station id on a scratch branch, see CI fail, drop the branch.
-- [ ] The job stays under five minutes, sharded if needed.
+- [x] Nine menus and modes, 46 stations, the failure rules from the spec.
+- [x] Proven locally instead of on a scratch branch: a throwing station, a 404, a removed chunk floor, a
+  stale exception and a drifted gravity each fail.
+- [x] The job stays under five minutes, sharded if needed.
 
 ## PR 3: load size — `perf/load-size`
 

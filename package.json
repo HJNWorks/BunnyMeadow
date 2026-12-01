@@ -7,10 +7,11 @@
   "scripts": {
     "dev": "vite",
     "check:path": "node scripts/check-path-layout.mjs",
-    "check:jumps": "node scripts/check-jump-reach.mjs",
+    "check:reach": "vitest run src/modes/story/shared/reachGraph.test.ts",
     "check:endless": "node scripts/check-endless-chunks.mjs",
     "test": "vitest run",
-    "build": "npm run test && npm run check:path && npm run check:jumps && npm run check:endless && tsc --noEmit && vite build",
+    "test:smoke": "playwright test",
+    "build": "npm run test && npm run check:path && npm run check:endless && tsc --noEmit && vite build",
     "preview": "vite preview",
     "prepare": "husky"
   },
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@commitlint/cli": "^19.5.0",
+    "@playwright/test": "^1.65.1",
     "husky": "^9.1.7",
     "typescript": "^5.7.2",
     "vite": "^6.3.1",

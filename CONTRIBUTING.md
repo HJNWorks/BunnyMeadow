@@ -15,7 +15,8 @@ npm run build # full build gate; must pass before a PR merges
 ```
 
 `npm run build` chains the unit tests (`npm test`), the content checks (`check:path`,
-`check:jumps`, `check:endless`), a TypeScript no-emit pass, and the Vite build. CI runs the same command.
+`check:endless`), a TypeScript no-emit pass, and the Vite build. CI runs the same command,
+and `npm run test:smoke` (Playwright) opens every menu and station.
 
 ## Branch and PR flow
 
