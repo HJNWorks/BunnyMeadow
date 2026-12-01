@@ -18,6 +18,7 @@ covers ten findings from a review on 2026-12-01 as seven pull requests, worked o
 | Four achievements cannot be earned | No code awards `TASK_DAILY`, `PANTRY_5`, `ALL_MAPS`, `PERFECT_HEARTS` |
 | An unreadable save is overwritten | `save.ts` returns a blank save, the next `persistSave` replaces the original |
 | The dev map writer takes requests from any site | A POST with a foreign `Origin` and `Host` reached the handler. Vite's own host check answers 403 for pages, but plugin middleware runs before it. Dev server only, Pages is not affected |
+| The commitlint check fails on every PR | Found on PR #2: the action refuses `commitlint.config.js` and asks for `.mjs`. The message itself passes |
 | Known-vulnerable dev dependencies | `npm audit`: 2 high, 1 moderate |
 | Story cannot be played by touch | Emulated phone: three taps, Mei moved 0 px |
 | Title waits for 9.3 MB of map art | `PreloadScene` awaits three PNGs |
@@ -80,7 +81,8 @@ the copy cannot be written, the slot is not written either during that visit. A 
 version counts as unreadable, which protects players when a tab runs an old build. Restoring a
 backup is manual. SaveV1 does not change.
 
-**Dependencies and dev server.** `npm audit fix` stays inside current ranges (Vite 6.4.6). The dev
+**Dependencies and dev server.** `npm audit fix` stays inside current ranges (Vite 6.4.6). The
+commitlint config becomes `.mjs`, which the CI action requires. The dev
 server listens on localhost, `npm run dev -- --host` opts in to the network. The map writer
 accepts only JSON from its own page on a loopback host. Vitest 5 is added as the test runner:
 Vitest 3 fits Node 20 but carries two critical advisories.

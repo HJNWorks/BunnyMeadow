@@ -46,7 +46,8 @@ code is written when they start, because each builds on merged work before it.
 ### Task 1: Dependencies, Node and a test runner
 
 **Files:** modify `package.json`, `package-lock.json`, `.github/workflows/ci.yml`,
-`.github/workflows/pages.yml`, `README.md`, `CONTRIBUTING.md`.
+`.github/workflows/pages.yml`, `README.md`, `CONTRIBUTING.md`, `docs/ROADMAP.md`; rename
+`commitlint.config.js` to `commitlint.config.mjs`.
 
 - [ ] `npm ci && npm audit fix && npm i -D vitest@^5.1.2`. Expect `found 0 vulnerabilities`.
 - [ ] Scripts, so CI and Pages both run the tests through the gate they already call:
@@ -71,6 +72,9 @@ code is written when they start, because each builds on merged work before it.
  }
 ```
 
+- [ ] `git mv commitlint.config.js commitlint.config.mjs`, and the new name in `ci.yml`, CONTRIBUTING and
+  ROADMAP. `commitlint-github-action@v6` refuses a `.js` config, so the check fails on every PR.
+  The local hook accepts and rejects the same messages with either name.
 - [ ] `node-version: "24"` in both workflows. "Requires Node 22.12+" in README and CONTRIBUTING, and
   add the tests to the sentence that lists what `npm run build` chains.
 - [ ] Commit `build(ci): update dependencies and run unit tests in the build gate`. The gate passes
