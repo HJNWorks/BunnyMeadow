@@ -90,7 +90,10 @@ export type MetaSettings = {
 }
 
 export const SAVE_KEY_PREFIX = "bunnymeadow.save."
+export const BACKUP_KEY_PREFIX = "bunnymeadow.backup."
 export const META_KEY = "bunnymeadow.settings"
+
+const MAX_BACKUPS = 3
 
 export const DEFAULT_BINDINGS: Bindings = {
   moveUp: ["KeyW", "ArrowUp"],
@@ -199,12 +202,13 @@ function migrateStoryTimes(raw: unknown): SaveV1["progress"]["story"]["times"] {
 }
 
 export function migrateSave(raw: unknown, slot = 0): SaveV1 {
-  const fallback = createDefaultSave(slot)
-  if (!isObject(raw)) {
-    return fallback
-  }
-  if (raw.version !== 1) {
-    return fallback
+  return tryMigrateSave(raw, slot) ?? createDefaultSave(slot)
+}
+
+/** Null when the data is not a save this build understands. Callers must not overwrite it blindly. */
+export function tryMigrateSave(raw: unknown, slot = 0): SaveV1 | null {
+  if (!isObject(raw) || raw.version !== 1) {
+    return null
   }
   const base = createDefaultSave(typeof raw.slot === "number" ? raw.slot : slot)
   try {
@@ -325,7 +329,7 @@ export function migrateSave(raw: unknown, slot = 0): SaveV1 {
     }
     return merged
   } catch {
-    return fallback
+    return null
   }
 }
 
@@ -346,16 +350,54 @@ export async function writeMeta(meta: MetaSettings): Promise<void> {
   await getPlatform().save.write(META_KEY, JSON.stringify(meta))
 }
 
-export async function loadSlot(slot: number): Promise<SaveV1> {
+export type LoadedSlot = {
+  save: SaveV1
+  /** Where the unreadable original went, if there was one. */
+  backupKey: string | null
+  /** False when an unreadable original could not be copied. The slot must not be written. */
+  writable: boolean
+}
+
+async function backupRaw(slot: number, raw: string): Promise<string | null> {
+  const store = getPlatform().save
+  const prefix = `${BACKUP_KEY_PREFIX}${slot}.`
+  try {
+    const keys = (await store.listKeys(prefix)).sort()
+    for (const key of keys) {
+      if ((await store.read(key)) === raw) {
+        return key
+      }
+    }
+    const key = `${prefix}${Date.now()}`
+    await store.write(key, raw)
+    for (const old of keys.slice(0, Math.max(0, keys.length + 1 - MAX_BACKUPS))) {
+      await store.remove(old)
+    }
+    return key
+  } catch {
+    return null
+  }
+}
+
+function parseSave(raw: string, slot: number): SaveV1 | null {
+  try {
+    return tryMigrateSave(JSON.parse(raw) as unknown, slot)
+  } catch {
+    return null
+  }
+}
+
+export async function loadSlot(slot: number): Promise<LoadedSlot> {
   const raw = await getPlatform().save.read(`${SAVE_KEY_PREFIX}${slot}`)
   if (!raw) {
-    return createDefaultSave(slot)
+    return { save: createDefaultSave(slot), backupKey: null, writable: true }
   }
-  try {
-    return migrateSave(JSON.parse(raw) as unknown, slot)
-  } catch {
-    return createDefaultSave(slot)
+  const save = parseSave(raw, slot)
+  if (save) {
+    return { save, backupKey: null, writable: true }
   }
+  const backupKey = await backupRaw(slot, raw)
+  return { save: createDefaultSave(slot), backupKey, writable: backupKey !== null }
 }
 
 export async function writeSlot(save: SaveV1): Promise<void> {
@@ -363,11 +405,12 @@ export async function writeSlot(save: SaveV1): Promise<void> {
   await getPlatform().save.write(`${SAVE_KEY_PREFIX}${save.slot}`, JSON.stringify(save))
 }
 
-export async function loadActiveSave(): Promise<SaveV1> {
+export async function loadActiveSave(): Promise<LoadedSlot> {
   const meta = await loadMeta()
-  const save = await loadSlot(meta.activeSlot)
+  const loaded = await loadSlot(meta.activeSlot)
+  const { save } = loaded
   const unlocked = await getPlatform().achievements.listUnlocked()
   const set = new Set([...save.progress.achievements, ...unlocked])
   save.progress.achievements = [...set]
-  return save
+  return loaded
 }
