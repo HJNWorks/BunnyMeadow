@@ -119,6 +119,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Removed
 
+- `public/Chapter3.png` (a copy of the Chapter 3 painting) and `public/Story-Background-ch2-1.png`
+  (unused). The README picture moved to `docs/`.
 - `check:jumps`. It assumed less than half of the real gravity. The reach check replaces it.
 - `.cursor/` auto-push rule. Work goes through pull requests.
 - Achievements no longer lists Daily Moon until the mode exists. Its id stays.
@@ -127,6 +129,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- Map paintings are WebP (9.3 MB to 1.1 MB). The title waits for Chapter 1's painting only,
+  the others load when it is idle. The built site goes from 23 MB to 4 MB.
 - "Dev: unlock all" shows only in `npm run dev` and with `?dev=1` in the URL. Elsewhere a
   leftover `devUnlockAll` save flag is ignored. Clears are kept.
 - Node 22.12+ to develop, Node 24 in CI. Vite 6.4.6 and patched transitive packages.

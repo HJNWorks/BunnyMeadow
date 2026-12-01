@@ -23,7 +23,7 @@ Earth weight.
 
 One still jade pool under pale west light. Map card title stays West Pool. Tagline
 stays "One still pool." Do not print Yaochi, Kunlun, portal, 西王母, the seal, the
-stamp, or 心魔. Art pin stays `{ x: 86, y: 16 }` on `public/Story-Background-ch3.png`.
+stamp, or 心魔. Art pin stays `{ x: 86, y: 16 }` on `public/Story-Background-ch3.webp`.
 The painting already has an empty jade terrace. No new world-map art.
 
 Ordinary Moon Pools stay Chang'e's channel. This pool is the court, not a checkpoint

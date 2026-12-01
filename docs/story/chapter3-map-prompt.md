@@ -1,8 +1,8 @@
 # Chapter 3 roadmap image prompt
 
 Paste into the same background generator used for
-[Story-Background.png](../../public/Story-Background.png). Six card-sized
-clearings. No letters. File: `public/Story-Background-ch3.png`. Hub:
+[Story-Background.webp](../../public/Story-Background.webp). Six card-sized
+clearings. No letters. File: `public/Story-Background-ch3.webp`. Hub:
 [chapters.md](chapters.md).
 
 Button percents live in `CH3_ART_POS` on the story path.

@@ -1,9 +1,9 @@
 import type { StoryChapterId } from "./path"
 
 const ART_FILE: Record<StoryChapterId, string> = {
-  ch1: "Story-Background.png",
-  ch2: "Story-Background-ch2.png",
-  ch3: "Story-Background-ch3.png",
+  ch1: "Story-Background.webp",
+  ch2: "Story-Background-ch2.webp",
+  ch3: "Story-Background-ch3.webp",
 }
 
 const decoded = new Map<string, HTMLImageElement>()
@@ -40,8 +40,11 @@ function decodeOne(url: string): Promise<HTMLImageElement> {
   })
 }
 
-export async function preloadStoryMapArt(onProgress?: (ratio: number) => void): Promise<void> {
-  const urls = (["ch1", "ch2", "ch3"] as const)
+export async function preloadStoryMapArt(
+  chapters: readonly StoryChapterId[],
+  onProgress?: (ratio: number) => void,
+): Promise<void> {
+  const urls = chapters
     .map((chapter) => storyMapArtUrl(chapter))
     .filter((url): url is string => Boolean(url))
   let done = 0
@@ -53,6 +56,16 @@ export async function preloadStoryMapArt(onProgress?: (ratio: number) => void): 
       onProgress?.(done / urls.length)
     }),
   )
+}
+
+/** The other chapters, once the title has nothing better to do. */
+export function warmStoryMapArt(): void {
+  const load = (): void => void preloadStoryMapArt(["ch2", "ch3"])
+  if (typeof requestIdleCallback === "function") {
+    requestIdleCallback(load, { timeout: 4000 })
+    return
+  }
+  setTimeout(load, 1500)
 }
 
 export function mountStoryMapArt(frame: HTMLElement, chapter: StoryChapterId): void {

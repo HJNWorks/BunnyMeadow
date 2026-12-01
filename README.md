@@ -1,6 +1,6 @@
 # Bunny Meadow
 
-![Bunny Meadow — burrow, meadow, fox, lanterns, and Guanghan under the moon](public/MoonRabbit.png)
+![Bunny Meadow — burrow, meadow, fox, lanterns, and Guanghan under the moon](docs/MoonRabbit.webp)
 
 A family-tone woodland game about a rabbit kit named Mei climbing from her burrow to
 the moon on one Mid-Autumn night. Phaser 4 + Vite + TypeScript, playable on the web
