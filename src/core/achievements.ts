@@ -44,7 +44,11 @@ export async function awardAchievement(save: SaveV1, id: string): Promise<void> 
   if (!save.progress.achievements.includes(id)) {
     save.progress.achievements.push(id)
   }
-  await getPlatform().achievements.unlock(id)
+  try {
+    await getPlatform().achievements.unlock(id)
+  } catch {
+    // The save holds it too. A full or blocked store must not stop the game.
+  }
 }
 
 export async function syncAchievements(save: SaveV1): Promise<void> {

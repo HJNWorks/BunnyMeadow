@@ -17,7 +17,10 @@ const platform = {
     listKeys: async (prefix = "") => [...data.keys()].filter((key) => key.startsWith(prefix)),
   },
   achievements: {
-    unlock: async (id: string) => unlocked.push(id) > 0,
+    unlock: async (id: string) => {
+      if (full.on) throw new Error("quota")
+      return unlocked.push(id) > 0
+    },
     isUnlocked: async (id: string) => unlocked.includes(id),
     listUnlocked: async () => [...unlocked],
   },
@@ -86,6 +89,15 @@ describe("loading a save", () => {
     expect(session.getSave().player.name).toBe("Yue")
     expect(session.getSaveNotice()).toBeNull()
     expect(backups()).toEqual([])
+  })
+
+  it("still starts when storage is full", async () => {
+    const save = createDefaultSave(0)
+    save.progress.pantryLevel = 5
+    data.set(SLOT, JSON.stringify(save))
+    full.on = true
+    const session = await boot()
+    expect(session.getSave().progress.achievements).toContain("PANTRY_5")
   })
 
   it("gives an old save the achievements it already earned", async () => {
