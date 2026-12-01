@@ -55,6 +55,7 @@ import {
   bindMothToLantern,
   bindSquirrelToTrunk,
 } from "./shared/enemyKit"
+import { JUMP, LOW_GRAVITY } from "./shared/jumpModel"
 import { HAN_WARMTH, HanFight } from "./shared/hanBoss"
 import { STILL_HEARTS, STILL_WARMTH, StillFight } from "./shared/stillBoss"
 import { PenghouFight, type PenghouCourt } from "./shared/penghouBoss"
@@ -802,9 +803,9 @@ export class StoryScene extends Phaser.Scene {
     this.physics.world.setBounds(0, worldTop, world.width, worldHeight + 320, true, true, true, false)
     this.earthGravity = this.physics.world.gravity.y || 1200
     this.playerState.baseGravity = this.earthGravity
-    this.gravityScale = (look?.lowGravity ?? def.lowGravity) ? 0.42 : 1
+    this.gravityScale = (look?.lowGravity ?? def.lowGravity) ? LOW_GRAVITY : 1
     if (look?.lowGravity ?? def.lowGravity) {
-      this.physics.world.gravity.y = this.playerState.baseGravity * 0.42
+      this.physics.world.gravity.y = this.playerState.baseGravity * LOW_GRAVITY
       this.playerState.baseGravity = this.physics.world.gravity.y
     }
     this.syncRunStats()
@@ -957,7 +958,7 @@ export class StoryScene extends Phaser.Scene {
     this.player.setDisplaySize(48, 56)
     this.player.setCollideWorldBounds(true)
     this.player.setBounce(0)
-    this.player.setMaxVelocity(560, 900)
+    this.player.setMaxVelocity(JUMP.maxVx, JUMP.maxVy)
     this.player.setDepth(5)
     this.player.setData("editKind", "spawn")
     const playerBody = this.player.body as Phaser.Physics.Arcade.Body
@@ -1871,7 +1872,7 @@ export class StoryScene extends Phaser.Scene {
     if (!stone) {
       return
     }
-    this.player.setVelocityY(-880)
+    this.player.setVelocityY(-JUMP.chime)
     this.playerState.airJumps = this.playerState.maxAirJumps
     getAudio().playSfx("jump")
     const ring = this.add

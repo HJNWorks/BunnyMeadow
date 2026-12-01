@@ -1,5 +1,8 @@
 import Phaser from "phaser"
 import palettesData from "../../../data/palettes.json"
+import { stairAltitude, stairSlice } from "./jumpModel"
+
+export { stairAltitude, stairGravityScale, stairSlice } from "./jumpModel"
 
 export type PaletteHour = "afternoon" | "golden" | "dusk" | "night" | "deepNight" | "eternal"
 
@@ -185,12 +188,6 @@ export function applySky(
   return fill
 }
 
-const STAIR_SLICE: Record<string, [number, number]> = {
-  w4_1_first_steps: [0, 0.34],
-  w4_2_no_return: [0.34, 0.67],
-  w4_3_closing_gale: [0.67, 1],
-}
-
 const STAIR_STOPS = [
   { t: 0, hex: "#9eb6cc" },
   { t: 0.34, hex: "#7a98b8" },
@@ -198,30 +195,12 @@ const STAIR_STOPS = [
   { t: 1, hex: "#12161c" },
 ]
 
-export function stairSlice(levelId: string): [number, number] | null {
-  return STAIR_SLICE[levelId] ?? null
-}
-
-export function stairAltitude(levelId: string, y: number, worldTop: number, floor = 1080): number | null {
-  const slice = stairSlice(levelId)
-  if (!slice) {
-    return null
-  }
-  const span = Math.max(1, floor - worldTop)
-  const climb = Math.max(0, Math.min(1, (floor - y) / span))
-  return slice[0] + (slice[1] - slice[0]) * climb
-}
-
 export function stairSkyHex(levelId: string, y: number, worldTop: number, floor = 1080): string | null {
   const t = stairAltitude(levelId, y, worldTop, floor)
   if (t === null) {
     return null
   }
   return stairColor(t)
-}
-
-export function stairGravityScale(t: number): number {
-  return 1 - t * 0.58
 }
 
 function stairColor(t: number): string {

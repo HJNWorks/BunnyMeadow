@@ -3,6 +3,7 @@ import { getDifficulty } from "../../../core/difficulty"
 import { getAudio } from "../../../core/audio"
 import type { InputSnapshot } from "../../../core/input"
 import { getSave } from "../../../core/session"
+import { JUMP } from "./jumpModel"
 
 export type PlayerState = {
   facing: number
@@ -110,7 +111,7 @@ export function updatePlayerMovement(
       state.usedGlideCharge = false
     }
   }
-  const vx = input.moveX * (state.dashTime > 0 ? 480 : 260)
+  const vx = input.moveX * (state.dashTime > 0 ? 480 : JUMP.run)
   if (input.moveX) {
     state.facing = input.moveX > 0 ? 1 : -1
   }
@@ -121,41 +122,41 @@ export function updatePlayerMovement(
     if (!state.glide && state.glideCharges > 0) {
       state.usedGlideCharge = true
     }
-    body.setGravityY(state.baseGravity * 0.22)
-    body.velocity.y = Math.min(body.velocity.y, 90)
+    body.setGravityY(state.baseGravity * JUMP.glideScale)
+    body.velocity.y = Math.min(body.velocity.y, JUMP.glideFall)
   } else if (state.slowFall > 0 && !onFloor && body.velocity.y > 0) {
-    body.setGravityY(state.baseGravity * 0.28)
-    body.velocity.y = Math.min(body.velocity.y, 220)
+    body.setGravityY(state.baseGravity * JUMP.slowFallScale)
+    body.velocity.y = Math.min(body.velocity.y, JUMP.slowFallSpeed)
   } else {
     body.setGravityY(state.baseGravity)
   }
 
   if (state.wallBounce && (body.blocked.left || body.blocked.right) && !onFloor && input.jumpPressed) {
     const push = body.blocked.left ? 1 : -1
-    player.setVelocityY(boosted ? -640 : -520)
-    player.setVelocityX(push * 340)
+    player.setVelocityY(boosted ? -640 : -JUMP.wallUp)
+    player.setVelocityX(push * JUMP.wallPush)
     state.facing = push
     state.airJumps = state.maxAirJumps
     getAudio().playSfx("jump")
   } else if (input.jumpPressed && onFloor) {
-    player.setVelocityY(boosted ? -880 : -720)
+    player.setVelocityY(boosted ? -JUMP.boostJump : -JUMP.jump)
     state.airJumps = state.maxAirJumps
     getAudio().playSfx("jump")
   } else if (input.jumpPressed && !onFloor && state.airJumps > 0) {
     state.airJumps -= 1
-    player.setVelocityY(boosted ? -780 : -640)
+    player.setVelocityY(boosted ? -JUMP.boostAir : -JUMP.air)
     getAudio().playSfx("jump")
   }
 
   if (input.dashPressed && state.dashCooldown <= 0) {
-    state.dashTime = 0.16
+    state.dashTime = JUMP.dashTime
     const dashBase = state.dashBase ?? getDifficulty(getSave()).dashCooldown
     state.dashCooldown = dashBase * 0.7
     getAudio().playSfx("dash")
   }
 
   if (state.dashTime > 0) {
-    player.setVelocityX(state.facing * 520)
+    player.setVelocityX(state.facing * JUMP.dash)
   } else if (onFloor && player.getData("slick") === true) {
     const steer = input.moveX * 180
     body.velocity.x = body.velocity.x * 0.988 + steer * 0.015
