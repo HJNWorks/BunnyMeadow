@@ -17,7 +17,7 @@ import { baselineDifficulty } from "../../core/difficulty"
 import { getInput } from "../../core/input"
 import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
-import { getPlatform } from "../../core/platform"
+import { awardAchievement, earnsPerfectHearts, KEEPSAKE_TOTAL } from "../../core/achievements"
 import { t } from "../../core/i18n"
 import { playVoiceCue, playVoiceQueue } from "../../data/voices"
 import { getAudio, musicIdForEnv } from "../../core/audio"
@@ -449,7 +449,6 @@ function storyWallTexture(rect: AssembledRect, stationEnv: string): string {
   return lunar ? "story_hedge_moon" : "story_hedge"
 }
 
-const KEEPSAKE_TOTAL = 15
 
 export class StoryScene extends Phaser.Scene {
   private levelId = "w1_1_soft_paths"
@@ -498,6 +497,7 @@ export class StoryScene extends Phaser.Scene {
   private oldFace: OldFaceFight | null = null
   private chunkOrigins: number[] = []
   private epilogueStep = 0
+  private stumbled = false
   private epilogueLines: string[] = []
   private finalePhase: "speech" | "spiral" | null = null
   private spiralA = 0
@@ -614,6 +614,7 @@ export class StoryScene extends Phaser.Scene {
     this.cartFlagSprite = null
     this.foxResetOnRespawn = false
     this.runMs = 0
+    this.stumbled = false
     this.physics.world.isPaused = false
 
     this.style = document.createElement("style")
@@ -1542,27 +1543,7 @@ export class StoryScene extends Phaser.Scene {
       if (fresh && n === KEEPSAKE_TOTAL) {
         this.hud.ticker.show(t("story.seed.set"))
       }
-      void (async () => {
-        if (save.progress.story.keepsakes.length >= 1) {
-          await getPlatform().achievements.unlock("KEEPSAKE_FIRST")
-          if (!save.progress.achievements.includes("KEEPSAKE_FIRST")) {
-            save.progress.achievements.push("KEEPSAKE_FIRST")
-          }
-        }
-        if (save.progress.story.keepsakes.length >= 8) {
-          await getPlatform().achievements.unlock("KEEPSAKE_EIGHT")
-          if (!save.progress.achievements.includes("KEEPSAKE_EIGHT")) {
-            save.progress.achievements.push("KEEPSAKE_EIGHT")
-          }
-        }
-        if (save.progress.story.keepsakes.length >= KEEPSAKE_TOTAL) {
-          await getPlatform().achievements.unlock("KEEPSAKE_SET")
-          if (!save.progress.achievements.includes("KEEPSAKE_SET")) {
-            save.progress.achievements.push("KEEPSAKE_SET")
-          }
-        }
-        await persistSave()
-      })()
+      void persistSave()
       return
     }
     if (id !== "carrot") {
@@ -1781,6 +1762,7 @@ export class StoryScene extends Phaser.Scene {
     if (!opts?.ignoreDash && this.playerState.dashTime > 0) {
       return
     }
+    this.stumbled = true
     this.health -= opts?.amount ?? 1
     if (this.health < 0) {
       this.health = 0
@@ -1939,6 +1921,7 @@ export class StoryScene extends Phaser.Scene {
       return
     }
     this.lost = true
+    this.stumbled = true
     this.player.setVelocity(0, 0)
     this.hud.title.textContent = t("story.dead.title")
     this.hud.message.textContent = message
@@ -3058,6 +3041,12 @@ export class StoryScene extends Phaser.Scene {
     }
   }
 
+  private async awardPerfectHearts(): Promise<void> {
+    if (earnsPerfectHearts({ world: this.level.world, stumbled: this.stumbled, invincible: this.invincible })) {
+      await awardAchievement(getSave(), "PERFECT_HEARTS")
+    }
+  }
+
   private showLedger(): void {
     if (this.won) {
       return
@@ -3074,7 +3063,7 @@ export class StoryScene extends Phaser.Scene {
           save.progress.story.cleared.push(this.level.id)
         }
         recordStoryAttempt(save, this.level.id, runMs)
-        void persistSave()
+        void this.awardPerfectHearts().then(() => persistSave())
       } catch {
         // The ledger still opens if the save fails.
       }
@@ -3214,29 +3203,7 @@ export class StoryScene extends Phaser.Scene {
       }
       save.progress.story.level = Math.max(save.progress.story.level, this.level.index + 1)
       addPantryCarrots(save, 12)
-      const unlock = async (id: string): Promise<void> => {
-        await getPlatform().achievements.unlock(id)
-        if (!save.progress.achievements.includes(id)) {
-          save.progress.achievements.push(id)
-        }
-      }
-      if (this.level.id === "w1_3_cart_chase") {
-        await unlock("FOX_FOILED")
-        await unlock("WORLD1_CLEAR")
-      }
-      if (this.level.id === "w2_3_raft_gauntlet") {
-        await unlock("WORLD2_CLEAR")
-      }
-      if (this.level.id === "w3_3_crane_summit") {
-        await unlock("CRANE_FRIEND")
-        await unlock("WORLD3_CLEAR")
-      }
-      if (this.level.id === "w4_3_closing_gale") {
-        await unlock("WORLD4_CLEAR")
-      }
-      if (this.level.id === "moon_guanghan") {
-        await unlock("MOON_RETURN")
-      }
+      await this.awardPerfectHearts()
       recordStoryAttempt(save, this.level.id, this.runMs)
       await persistSave()
     } catch {

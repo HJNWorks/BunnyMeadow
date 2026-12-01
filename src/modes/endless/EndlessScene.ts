@@ -1,7 +1,6 @@
 import Phaser from "phaser"
 import { getDifficulty, listDifficultyIds } from "../../core/difficulty"
 import { getInput } from "../../core/input"
-import { getPlatform } from "../../core/platform"
 import type { DifficultyId } from "../../core/save"
 import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
@@ -668,12 +667,6 @@ export class EndlessScene extends Phaser.Scene {
     runs.sort((a, b) => b.distance - a.distance)
     save.progress.endlessRuns[preset] = runs.slice(0, 10)
     const rank = save.progress.endlessRuns[preset].findIndex((r) => r.seed === this.generator.seed && r.distance === distance) + 1
-    if (distance >= 1000) {
-      await getPlatform().achievements.unlock("ENDLESS_1K")
-      if (!save.progress.achievements.includes("ENDLESS_1K")) {
-        save.progress.achievements.push("ENDLESS_1K")
-      }
-    }
     await persistSave()
     if (this.hud) {
       this.hud.resultTitle.textContent = isBest ? t("endless.result.best") : t("endless.result.caught")
