@@ -988,9 +988,9 @@ describe("loading a save", () => {
 paintings to `public/*.webp`; move `MoonRabbit` to `docs/`; modify `mapArt.ts`, `PreloadScene.ts`,
 `README.md`, links in `docs/story/`.
 
-- [ ] `grep -rn` each name across the repo first. Compare old and new at full size.
-- [ ] `preloadStoryMapArt(chapters)`: Preload awaits `["ch1"]`, Title warms the rest when idle.
-- [ ] Accept: at most 1 MB of art before the title (network log), `dist` under 5 MB, all three maps
+- [x] `grep -rn` each name across the repo first. Compare old and new at full size.
+- [x] `preloadStoryMapArt(chapters)`: Preload awaits `["ch1"]`, Title warms the rest when idle.
+- [x] Accept: at most 1 MB of art before the title (network log), `dist` under 5 MB, all three maps
   still draw, also when opened directly on a slow connection.
 
 ## PR 4: touch controls (I11) — `feat/touch-controls`

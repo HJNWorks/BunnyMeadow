@@ -32,8 +32,8 @@ Shared by Meadow, Story, Tasks, Endless. Each kit: tileset, palette, parallax la
 
 ## Story path map
 
-Story opens on an HTML landscape painting. Chapter 1 uses `Story-Background.png`.
-Chapter 2 uses `Story-Background-ch2.png`. Chapter 3 uses `Story-Background-ch3.png`.
+Story opens on an HTML landscape painting. Chapter 1 uses `Story-Background.webp`.
+Chapter 2 uses `Story-Background-ch2.webp`. Chapter 3 uses `Story-Background-ch3.webp`.
 Worlds are nodes. Expanding a live
 world shows its stations. Locked later worlds stay visible as dim nodes.
 
@@ -93,7 +93,7 @@ Unlocks Soft Paths when Soft Paws is cleared. Station ids are stored in `progres
 
 ### Chapter 2 — Journey on Moon (three stations per world)
 
-Display title stays vague. Unlock: `moon_guanghan` cleared. Painting: `public/Story-Background-ch2.png`.
+Display title stays vague. Unlock: `moon_guanghan` cleared. Painting: `public/Story-Background-ch2.webp`.
 
 | World | Station | Env page | Teach | Exit | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ with mooncake dash, aspects, and a gather portal (no burrow).
 ### Chapter 3 — West of Silver (map live, worlds soon)
 
 Display title stays vague. Does not print Kunlun, Yaochi, portal, or 西王母.
-Chip unlock: `moon_guanghan` cleared. Painting: `public/Story-Background-ch3.png`.
+Chip unlock: `moon_guanghan` cleared. Painting: `public/Story-Background-ch3.webp`.
 Playable unlock is clearing Far Silver's One Moon Pool (Still Silver portal contact). Hops return toward Earth weight.
 
 | World | Env page | Teach | Exit | Status |

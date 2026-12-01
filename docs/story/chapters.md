@@ -19,7 +19,7 @@ Crane Envoy, Fox Hu, Xiwangmu.
 ## Chapter 1 — Burrow to Moon
 
 The live climb. Worlds 0 to 4 plus Guanghan. Painting:
-[../../public/Story-Background.png](../../public/Story-Background.png).
+[../../public/Story-Background.webp](../../public/Story-Background.webp).
 Overhaul (docs lock, then sequenced map work):
 [chapter1-overhaul.md](chapter1-overhaul.md).
 
@@ -35,7 +35,7 @@ beat. No burrow-exit as Mei's Chapter 1 finisher.
 ## Chapter 2 — Journey on Moon
 
 Lunar country beyond the palace walls. Tagline stays vague. Map title does not name
-the One Moon Pool. Painting: `public/Story-Background-ch2.png`. Prompt:
+the One Moon Pool. Painting: `public/Story-Background-ch2.webp`. Prompt:
 [chapter2-map-prompt.md](chapter2-map-prompt.md). Three stations per world are live.
 
 Six worlds, same card count as Chapter 1:
@@ -55,7 +55,7 @@ Unlock: `moon_guanghan` cleared. Han's grown moon stays visual. No jump pad this
 
 After the One Moon Pool. The other side is Kunlun, Xiwangmu's west. Map title does
 not print Kunlun, Yaochi, portal, or 西王母. Painting:
-`public/Story-Background-ch3.png`. Prompt: [chapter3-map-prompt.md](chapter3-map-prompt.md).
+`public/Story-Background-ch3.webp`. Prompt: [chapter3-map-prompt.md](chapter3-map-prompt.md).
 Node percents: `CH3_ART_POS` in `src/modes/story/path.ts`.
 
 Finale, West Pool only: an invented seal is held under the jade water by its old

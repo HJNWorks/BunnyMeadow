@@ -1,8 +1,8 @@
 # Chapter 2 roadmap image prompt
 
 Paste into the same background generator used for
-[Story-Background.png](../../public/Story-Background.png). Six card-sized clearings.
-No letters. File later: `public/Story-Background-ch2.png`. Hub:
+[Story-Background.webp](../../public/Story-Background.webp). Six card-sized clearings.
+No letters. File later: `public/Story-Background-ch2.webp`. Hub:
 [chapters.md](chapters.md).
 
 Do not invent button `x` / `y` until the painting exists. Chapter 1 percents live in

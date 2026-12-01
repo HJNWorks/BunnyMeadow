@@ -29,7 +29,7 @@ export class PreloadScene extends Phaser.Scene {
     getAudio().listenForUnlock()
     getInput().setBindings(save.settings.bindings)
     setRatio(0.2)
-    await preloadStoryMapArt((ratio) => setRatio(0.2 + ratio * 0.8))
+    await preloadStoryMapArt(["ch1"], (ratio) => setRatio(0.2 + ratio * 0.8))
 
     track.destroy()
     fill.destroy()

@@ -2,7 +2,7 @@ import Phaser from "phaser"
 import { mountDomShell, requireEl } from "../ui/DomShell"
 import { setLanguage, t } from "../core/i18n"
 import { getAudio } from "../core/audio"
-import { preloadStoryMapArt } from "../modes/story/mapArt"
+import { warmStoryMapArt } from "../modes/story/mapArt"
 import type { LanguageId } from "../core/save"
 import { getSave, getSaveNotice, persistSave } from "../core/session"
 import { applyThemeDom } from "../core/a11y"
@@ -14,7 +14,7 @@ export class TitleScene extends Phaser.Scene {
 
   create(): void {
     getAudio().playMusic("menu")
-    void preloadStoryMapArt()
+    warmStoryMapArt()
     const save = getSave()
     const dark = save.settings.theme === "dark"
     const notice = getSaveNotice()
