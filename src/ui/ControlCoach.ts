@@ -1,6 +1,7 @@
 import type Phaser from "phaser"
 import type { Bindings } from "../core/save"
 import { t } from "../core/i18n"
+import { usesTouch } from "./TouchControls"
 
 export type CoachAction = "move" | "jump" | "dash"
 
@@ -80,6 +81,13 @@ export class ControlCoach {
         label: t("coach.dash"),
       },
     ]
+
+    if (usesTouch()) {
+      const symbols: Record<CoachAction, string[]> = { move: ["‹", "›"], jump: ["⌃"], dash: ["»"] }
+      defs.forEach((def) => {
+        def.keys = symbols[def.action]
+      })
+    }
 
     this.floatRoot.replaceChildren()
     this.dock.replaceChildren()

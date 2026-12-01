@@ -29,6 +29,7 @@ and the milestone list stay in [../ROADMAP.md](../ROADMAP.md).
 | [I8](i8-w1-w2-density.md) (done) | Meadow through river | density, Path ids, dew, mooncakes |
 | [I9](i9-festival-cloud-stair.md) (done) | Festival + Cloud Stair | lantern village, frost hare, sparkler |
 | [I10](i10-guanghan-palace.md) (done) | Guanghan palace walk | walk, proximity Han, far layer |
+| [I11](i11-touch-controls.md) (built) | Touch controls | on-screen buttons, compact phone layout |
 
 Web iterations I1-I10 are done. Desktop milestone M6 stays postponed.
 

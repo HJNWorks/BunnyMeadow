@@ -8,6 +8,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Touch controls for Story, Endless and Bunny Jump, a compact phone layout, and a
+  turn-your-phone card (I11).
 - A save that cannot be read is copied to `bunnymeadow.backup.<slot>.<time>` (newest
   three) before the game starts fresh, and the title screen says so. If no copy can be
   made, the slot is left alone for that visit.
@@ -129,6 +131,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- The one-button touch setting is hidden. It did nothing.
 - Map paintings are WebP (9.3 MB to 1.1 MB). The title waits for Chapter 1's painting only,
   the others load when it is idle. The built site goes from 23 MB to 4 MB.
 - "Dev: unlock all" shows only in `npm run dev` and with `?dev=1` in the URL. Elsewhere a
