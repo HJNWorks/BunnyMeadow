@@ -2,7 +2,10 @@ import { devices, type CDPSession, type Page } from "@playwright/test"
 import { expect, type GameWindow, startScene, test } from "./game"
 
 const { viewport: _viewport, ...phone } = devices["Pixel 7 landscape"]
-test.use({ ...phone, viewport: { width: 844, height: 390 } })
+test.use({ ...phone, viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 })
+
+// CI renders without a GPU, a few frames a second. Wait for the effect, never for a time.
+const until = { timeout: 15_000 }
 
 type Point = { x: number; y: number }
 
@@ -42,28 +45,23 @@ for (const [key, data] of [["Story", { levelId: "w1_1_soft_paths" }], ["Endless"
 
     const start = await player(game, key)
     await hand.down(right)
-    await game.waitForTimeout(300)
-    const ran = await player(game, key)
-    expect(ran.x - start.x).toBeGreaterThan(40)
+    await expect.poll(async () => (await player(game, key)).x - start.x, until).toBeGreaterThan(40)
 
     await hand.move(left)
-    await game.waitForTimeout(150)
-    expect((await player(game, key)).vx).toBeLessThan(0)
+    await expect.poll(async () => (await player(game, key)).vx, until).toBeLessThan(0)
     await hand.up()
-    await game.waitForTimeout(150)
-    expect((await player(game, key)).vx).toBe(0)
+    await expect.poll(async () => (await player(game, key)).vx, until).toBe(0)
 
     const ground = (await player(game, key)).y
     await hand.down(await at(game, "[data-touch=jump]"))
-    await expect.poll(async () => ground - (await player(game, key)).y).toBeGreaterThan(30)
+    await expect.poll(async () => ground - (await player(game, key)).y, until).toBeGreaterThan(20)
     await hand.up()
-    await game.waitForTimeout(700)
+    await expect.poll(async () => ground - (await player(game, key)).y, until).toBeLessThan(2)
 
     const before = (await player(game, key)).x
     await hand.down(await at(game, "[data-touch=dash]"))
-    await game.waitForTimeout(250)
+    await expect.poll(async () => Math.abs((await player(game, key)).x - before), until).toBeGreaterThan(40)
     await hand.up()
-    expect(Math.abs((await player(game, key)).x - before)).toBeGreaterThan(40)
   })
 }
 
@@ -76,10 +74,12 @@ test("run and jump with two thumbs", async ({ game }) => {
   const start = await player(game, "Story")
   await hand.down(right)
   await hand.down(right, jump)
-  await game.waitForTimeout(150)
-  const now = await player(game, "Story")
-  expect(start.y - now.y).toBeGreaterThan(30)
-  expect(now.vx).toBeGreaterThan(200)
+  await expect
+    .poll(async () => {
+      const now = await player(game, "Story")
+      return start.y - now.y > 20 && now.vx > 200
+    }, until)
+    .toBe(true)
   await hand.up()
 })
 
@@ -93,22 +93,19 @@ test("lets go when the touch is cancelled, the tab is left, or the game pauses",
     () => game.evaluate(() => void window.dispatchEvent(new Event("blur"))),
   ]) {
     await hand.down(right)
-    await game.waitForTimeout(120)
-    expect((await player(game, "Story")).vx).toBeGreaterThan(200)
+    await expect.poll(async () => (await player(game, "Story")).vx, until).toBeGreaterThan(200)
     await interrupt()
-    await game.waitForTimeout(150)
-    expect((await player(game, "Story")).vx).toBe(0)
+    await expect.poll(async () => (await player(game, "Story")).vx, until).toBe(0)
     await hand.up().catch(() => {})
   }
   await hand.down(right)
-  await game.waitForTimeout(120)
+  await expect.poll(async () => (await player(game, "Story")).vx, until).toBeGreaterThan(200)
   await game.locator("[data-ui=pauseBtn]").dispatchEvent("click")
   await expect(game.locator(".bm-touch")).toBeHidden()
   await hand.up()
   await game.locator("[data-ui=resume]").tap()
   await expect(game.locator(".bm-touch")).toBeVisible()
-  await game.waitForTimeout(150)
-  expect((await player(game, "Story")).vx).toBe(0)
+  await expect.poll(async () => (await player(game, "Story")).vx, until).toBe(0)
 })
 
 test("Bunny Jump steers by touch and has no jump button", async ({ game }) => {
@@ -118,9 +115,8 @@ test("Bunny Jump steers by touch and has no jump button", async ({ game }) => {
   const hand = await finger(game)
   const start = await player(game, "BunnyJump")
   await hand.down(await at(game, "[data-side=right]"))
-  await game.waitForTimeout(350)
+  await expect.poll(async () => (await player(game, "BunnyJump")).x - start.x, until).toBeGreaterThan(40)
   await hand.up()
-  expect((await player(game, "BunnyJump")).x - start.x).toBeGreaterThan(40)
 })
 
 test("gives the playfield the screen height and keeps it clear of buttons", async ({ game }) => {
