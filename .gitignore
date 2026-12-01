@@ -10,3 +10,5 @@ steam_appid.txt
 desktop/out
 desktop/release
 *.tsbuildinfo
+test-results
+playwright-report
