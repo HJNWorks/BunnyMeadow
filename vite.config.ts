@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from "vite"
 import fs from "node:fs"
 import path from "node:path"
+import { isAllowedDevWrite } from "./scripts/dev-write-guard.mjs"
 
 function bunnyMeadowDevWrite(): Plugin {
   return {
@@ -9,6 +10,11 @@ function bunnyMeadowDevWrite(): Plugin {
       server.middlewares.use("/__bm/write", (req, res, next) => {
         if (req.method !== "POST") {
           next()
+          return
+        }
+        if (!isAllowedDevWrite(req.headers)) {
+          res.statusCode = 403
+          res.end("forbidden")
           return
         }
         const chunks: Buffer[] = []
@@ -56,7 +62,6 @@ export default defineConfig({
   base: process.env.VITE_BASE ?? "/games/bunny-meadow/",
   plugins: [bunnyMeadowDevWrite()],
   server: {
-    host: true,
     port: 8080,
     strictPort: true,
   },
