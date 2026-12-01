@@ -34,7 +34,7 @@ Gameplay never touches `localStorage` or `window` APIs directly. All IO goes thr
 
 M6 implements `desktop.ts` only. It must not force gameplay or menu rewrites. Honor these M1 APIs as-is:
 
-- `SaveStore.read` / `write` / `remove` / `listKeys` — same keys as web (`bunnymeadow.save.*`, `bunnymeadow.settings`); files under `userData/saves` for Auto-Cloud
+- `SaveStore.read` / `write` / `remove` / `listKeys` — same keys as web (`bunnymeadow.save.*`, `bunnymeadow.settings`); files under `userData/saves` for Auto-Cloud. `bunnymeadow.backup.*` stays local, outside Auto-Cloud
 - `Achievements.unlock` / `isUnlocked` / `listUnlocked` — ids from `achievements.json`
 - `Window.setFullscreen` / `isFullscreen` / `quit`
 - `Presence.set` / `clear` (may remain no-op until Rich Presence)

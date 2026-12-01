@@ -17,7 +17,7 @@ page opens with what it is and links back to its hub.
 8. [modes/tasks/README.md](modes/tasks/README.md) - Moon Tasks hub (Bunny Jump live).
 9. [rendering/README.md](rendering/README.md) - the visual and animation language.
 10. [ROADMAP.md](ROADMAP.md) and [iterations/README.md](iterations/README.md) - build order and the web iteration track.
-11. [superpowers/specs](superpowers/specs/2026-12-01-release-track-design.md) and [superpowers/plans](superpowers/plans/2026-12-01-release-track.md) - the release track to v0.3.0 (in review).
+11. [superpowers/specs](superpowers/specs/2026-12-01-release-track-design.md) and [superpowers/plans](superpowers/plans/2026-12-01-release-track.md) - the release track to v0.3.0.
 
 ## Map of the tree
 

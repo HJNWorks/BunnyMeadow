@@ -74,7 +74,7 @@ Hardcore uses `hearts: 1`. Accessibility invincible still overrides contact dama
 
 ## Achievements
 
-Ids in `src/data/achievements.json` match Steamworks one-to-one. Web tracks silently. Desktop activates via steamworks.js.
+Ids in `src/data/achievements.json` match Steamworks one-to-one. Web tracks silently. Desktop activates via steamworks.js. Entries marked `planned` stay off the list. Achievements the save proves are synced on load and on each save (`src/core/achievements.ts`); the rest are awarded where they happen.
 
 | Id | Name | Trigger |
 | --- | --- | --- |
@@ -86,13 +86,15 @@ Ids in `src/data/achievements.json` match Steamworks one-to-one. Web tracks sile
 | WORLD3_CLEAR | Lantern Climber | Clear Story World 3 |
 | WORLD4_CLEAR | Cloud Step | Clear Story World 4 |
 | MOON_RETURN | Moon Return | Finish the moon finale |
+| CH2_CLEAR | Far Silver | Finish Journey on Moon (`ch2_silver_3_one_pool`) |
+| CH3_CLEAR | West Walker | Finish West of Silver (`ch3_pool_1_court`) |
 | FOX_FOILED | Fox Foiled | Beat Fox Hu cart chase |
 | CRANE_FRIEND | Crane Friend | Resolve the Crane Envoy fight |
-| TASK_DAILY | Daily Moon | Complete a Daily Moon task |
+| TASK_DAILY | Daily Moon | Complete a Daily Moon task. Planned: not listed until the mode exists |
 | ENDLESS_1K | Long Meadow | Reach 1000 m in Endless |
 | PANTRY_5 | Full Pantry | Reach pantry level 5 |
 | ALL_MAPS | Every Path | Unlock all Meadow maps |
-| PERFECT_HEARTS | Soft Landing | Clear a Story level without losing a heart |
+| PERFECT_HEARTS | Soft Landing | Clear a Story level without losing a heart. World 1 or later, no restart since entering the station, invincible off |
 | KEEPSAKE_FIRST | First Seed | Find an osmanthus seed |
 | KEEPSAKE_EIGHT | Eight Seeds | Find eight osmanthus seeds |
 | KEEPSAKE_SET | Full Set | Find all fifteen osmanthus seeds |

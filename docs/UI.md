@@ -74,6 +74,7 @@ Story and Endless keep the Phaser canvas inside a letterbox between the HTML bar
 - Language: EN, DE, ZH-Hans (`t(key)` from M1)
 - Fullscreen and resolution (desktop)
 - Story map editor (`contentFlags.storyMapEditor`, default on). Compact card on Settings next to Asset Workshop: **Open** only. Chapter (planned), World, and station pickers live in the editor. Meadow and Endless stay out. Open starts Build on the last station used in this browser. **Play** and **Build** switch inside the editor (Play is fail-off: no retry overlay from falls, water, gale, or empty hearts). Build drags platforms, walls, bridges, hedges, water, grass, lanterns, critters, items, spawn, Moon Pool, and exit (snap 10 px). Tools sit in one toolbar above the scene (Chapter planned left of World, then Station, Environment, Creatures, Selection, Look, Undo, Copy, Delete). Environment and Creatures are collapsible chapter trees (Chapter 1-3, themes inside). Selection Mode Region drag-selects every object in a rectangle. Copy and Ctrl/Cmd+C store the selection. Ctrl/Cmd+V pastes at camera center. Ctrl/Cmd+D still duplicates in place (40 px). Backspace and Delete remove the selection. Look covers palette, sky, far, fog, hour, weather, night overlay (works on afternoon biomes), night amount, day haze, lantern glow, low gravity, and map width. **Set active** writes the overlay so World Map Story on this browser uses it in place of the shipped JSON. GitHub Pages cannot write `src/data`. **Copy JSON** downloads a bundle to paste into `src/data/story/` and `src/data/chunks/`. Local `npm run dev` may also POST that bundle to `src/data/editor-out/`. Persistence is `localStorage` key `bunnymeadow.editor.overlay.v1`, not SaveV1. Editor sessions do not write `cleared`, pantry, or achievements.
+- Dev unlock (World Map, "Dev: unlock all"). Shown in `npm run dev` and with `?dev=1` in the URL (`src/core/devTools.ts`). Player builds hide it and ignore `devUnlockAll`.
 - Asset Workshop scene (`contentFlags.assetWorkshop` plus the map-editor flag for dash look). Opened from the Settings card beside Story map editor. Tabs: Dash look (`bunnymeadow.dash.overlay.v1`) and silhouette brushes for props, creatures, and pickable items (`bunnymeadow.workshop.overlay.v1`). Remove later by setting the flags false or deleting `src/modes/story/editor/`, `src/fx/workshop/`, `src/scenes/AssetWorkshopScene.ts`, plus the Settings and Story hooks. Expansion contract: [editor/README.md](editor/README.md).
 
 ## Input actions (bindings)
@@ -107,7 +108,7 @@ Preview starts still. **Stop animations** is on by default. **Play** turns that 
 
 ## Save schema v1
 
-Three slots behind `SaveStore` (`core/platform`). Web: `localStorage`. Desktop: JSON files under Electron `userData` for Steam Auto-Cloud.
+Three slots behind `SaveStore` (`core/platform`). Web: `localStorage`. Desktop: JSON files under Electron `userData` for Steam Auto-Cloud. Data that is not a readable v1 save, including a newer version, is copied to `bunnymeadow.backup.<slot>.<time>` (newest three) and the title screen shows a notice. If the copy fails, the slot is not written during that visit. Restoring a copy is manual.
 
 ```json
 {

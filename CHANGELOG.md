@@ -8,6 +8,14 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- A save that cannot be read is copied to `bunnymeadow.backup.<slot>.<time>` (newest
+  three) before the game starts fresh, and the title screen says so. If no copy can be
+  made, the slot is left alone for that visit.
+- Achievements `CH2_CLEAR` and `CH3_CLEAR`. `PANTRY_5`, `ALL_MAPS`, and `PERFECT_HEARTS`
+  can now be earned. Achievements the save proves are granted on load, so old saves
+  catch up.
+- Unit tests (`npm test`, Vitest), part of `npm run build`.
+
 - Chapter 3 West of Silver: Other Shore, Weak Water, Hanging Ridges, Grotto Heaven,
   Peach Rows, and West Pool (Court). Old Face (`oldFaceBoss.ts`) holds the pool seal.
   Stamp marks, wisps, a pool lunge, then the seal emerge, jump-on-seal close, spiral,
@@ -106,11 +114,17 @@ All notable changes to this project are recorded here. The format follows
 
 ### Removed
 
+- `.cursor/` auto-push rule. Work goes through pull requests.
+- Achievements no longer lists Daily Moon until the mode exists. Its id stays.
 - World Map no longer shows a "Dev: clear story DONEs" control. "Dev: unlock all"
   is back. It only toggles the path lock. It does not wipe clears.
 
 ### Changed
 
+- "Dev: unlock all" shows only in `npm run dev` and with `?dev=1` in the URL. Elsewhere a
+  leftover `devUnlockAll` save flag is ignored. Clears are kept.
+- Node 22.12+ to develop, Node 24 in CI. Vite 6.4.6 and patched transitive packages.
+- `npm run dev` listens on localhost. Use `npm run dev -- --host` for other devices.
 - West Pool ledger sits inside the playfield height, in three chapter columns.
 - Story map editor Play has an Invulnerable checkbox (on by default) so damage
   can be tested.
@@ -239,6 +253,9 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
+- The dev map writer (`/__bm/write`) accepts requests from the dev server's own page on
+  this machine only. Any website could post to it before.
+- The commitlint config is `commitlint.config.mjs`, which the pull request check requires.
 - Cart Chase Fox Hu and other grounded creatures no longer fall through the floor on
   map start. `constrainCreatureToWorld` seats them after physics-group add.
 

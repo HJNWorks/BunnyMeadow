@@ -18,7 +18,8 @@ toad, Crane Envoy, Fox Hu.
 | Daily Moon | Seeded task of the day | - | deferred |
 
 Carrot Rush is retired (same loop as Meadow collect). Its id may remain typed for
-save compat. `TASK_DAILY` stays Daily Moon. Bunny Jump does not add a Steam
+save compat. `TASK_DAILY` stays Daily Moon, marked `planned` and off the Achievements list until the mode
+exists. Bunny Jump does not add a Steam
 achievement in I5.
 
 Night Watch and Hide and Seek stay on the Meadow canvas and share maps, Spawner,

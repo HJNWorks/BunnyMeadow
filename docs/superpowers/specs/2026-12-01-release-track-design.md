@@ -1,6 +1,6 @@
 # Release track: from the October build to v0.3.0
 
-Date: 2026-12-01 · Status: in review, nothing built yet · Hub: [docs index](../../README.md) ·
+Date: 2026-12-01 · Status: approved 2026-12-01 with the defaults, PR 1 built · Hub: [docs index](../../README.md) ·
 Plan: [2026-12-01-release-track.md](../plans/2026-12-01-release-track.md)
 
 ## Intent
@@ -57,7 +57,7 @@ The plan is written with the default. Comment on a line to change it.
 | D5 | `TASK_DAILY` with no Daily Moon mode? | Keep the id for Steam, mark it `planned`, leave it off the list |
 | D6 | When does Guanghan count as cleared? | On landing on Han's moon, as chapters.md says. A fall after Han settles does not restart the fight |
 | D7 | Order | Test gates and load size move ahead of touch, so later work is guarded and phones benefit first |
-| D8 | `.cursor/rules/pages-push.mdc` pushes to `main` without review. CONTRIBUTING asks for PRs | This track uses PRs. Rule left alone |
+| D8 | `.cursor/rules/pages-push.mdc` pushes to `main` without review. CONTRIBUTING asks for PRs | This track uses PRs. Rule removed at the author's word (2026-12-01), in PR 1 |
 | D9 | Version | Bump to 0.3.0 and tag only in PR 7, and only after you say so there |
 | D10 | Node | CI moves from 20 (end of life since April 2026) to 24. Minimum to develop becomes 22.12 |
 
