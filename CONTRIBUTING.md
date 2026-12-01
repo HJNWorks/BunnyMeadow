@@ -6,7 +6,7 @@ assigned to the project.
 
 ## Local setup
 
-Requires Node 20+. Commands use PowerShell syntax.
+Requires Node 22.12+. Commands use PowerShell syntax.
 
 ```powershell
 npm ci        # install exact dependencies
@@ -14,8 +14,8 @@ npm run dev   # local dev server
 npm run build # full build gate; must pass before a PR merges
 ```
 
-`npm run build` chains the content checks (`check:path`, `check:jumps`, `check:endless`),
-a TypeScript no-emit pass, and the Vite build. CI runs the same command.
+`npm run build` chains the unit tests (`npm test`), the content checks (`check:path`,
+`check:jumps`, `check:endless`), a TypeScript no-emit pass, and the Vite build. CI runs the same command.
 
 ## Branch and PR flow
 
@@ -41,7 +41,7 @@ docs(universe): add biome graph
 ```
 
 A local `commit-msg` hook and a CI check enforce this format. See
-[commitlint.config.js](commitlint.config.js).
+[commitlint.config.mjs](commitlint.config.mjs).
 
 ## Versioning
 
