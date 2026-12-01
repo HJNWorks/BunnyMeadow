@@ -49,8 +49,8 @@ code is written when they start, because each builds on merged work before it.
 `.github/workflows/pages.yml`, `README.md`, `CONTRIBUTING.md`, `docs/ROADMAP.md`; rename
 `commitlint.config.js` to `commitlint.config.mjs`.
 
-- [ ] `npm ci && npm audit fix && npm i -D vitest@^5.1.2`. Expect `found 0 vulnerabilities`.
-- [ ] Scripts, so CI and Pages both run the tests through the gate they already call:
+- [x] `npm ci && npm audit fix && npm i -D vitest@^5.1.2`. Expect `found 0 vulnerabilities`.
+- [x] Scripts, so CI and Pages both run the tests through the gate they already call:
 
 ```diff
 +++ b/package.json
@@ -72,12 +72,12 @@ code is written when they start, because each builds on merged work before it.
  }
 ```
 
-- [ ] `git mv commitlint.config.js commitlint.config.mjs`, and the new name in `ci.yml`, CONTRIBUTING and
+- [x] `git mv commitlint.config.js commitlint.config.mjs`, and the new name in `ci.yml`, CONTRIBUTING and
   ROADMAP. `commitlint-github-action@v6` refuses a `.js` config, so the check fails on every PR.
   The local hook accepts and rejects the same messages with either name.
-- [ ] `node-version: "24"` in both workflows. "Requires Node 22.12+" in README and CONTRIBUTING, and
+- [x] `node-version: "24"` in both workflows. "Requires Node 22.12+" in README and CONTRIBUTING, and
   add the tests to the sentence that lists what `npm run build` chains.
-- [ ] Commit `build(ci): update dependencies and run unit tests in the build gate`. The gate passes
+- [x] Commit `build(ci): update dependencies and run unit tests in the build gate`. The gate passes
   once Task 2 adds the first test.
 
 ### Task 2: Dev server
@@ -87,7 +87,7 @@ code is written when they start, because each builds on merged work before it.
 
 **Interfaces:** produces `isAllowedDevWrite(headers): boolean`.
 
-- [ ] Write the test, run `npm test`, see it fail on the missing module.
+- [x] Write the test, run `npm test`, see it fail on the missing module.
 
 `scripts/dev-write-guard.test.mjs`
 
@@ -116,7 +116,7 @@ describe("dev map writer", () => {
 })
 ```
 
-- [ ] Implement, run `npm test`, see it pass.
+- [x] Implement, run `npm test`, see it pass.
 
 `scripts/dev-write-guard.mjs`
 
@@ -164,9 +164,9 @@ export function isAllowedDevWrite(headers) {
      strictPort: true,
 ```
 
-- [ ] With `npm run dev`: a `curl` POST to `/__bm/write` with a foreign `Origin` answers 403. Set
+- [x] With `npm run dev`: a `curl` POST to `/__bm/write` with a foreign `Origin` answers 403. Set
   active in the map editor still writes to `src/data/editor-out/` (restore the file after).
-- [ ] Commit `fix(core): accept dev map writes from the local page only`.
+- [x] Commit `fix(core): accept dev map writes from the local page only`.
 
 ### Task 3: Dev unlock
 
@@ -175,7 +175,7 @@ export function isAllowedDevWrite(headers) {
 
 **Interfaces:** produces `devToolsEnabled(dev?, search?): boolean`.
 
-- [ ] Test first, fails on the missing module.
+- [x] Test first, fails on the missing module.
 
 `src/core/devTools.test.ts`
 
@@ -208,7 +208,7 @@ describe("dev tools", () => {
 })
 ```
 
-- [ ] Implement.
+- [x] Implement.
 
 `src/core/devTools.ts`
 
@@ -264,8 +264,8 @@ export function devToolsEnabled(
  
 ```
 
-- [ ] `npm run build && npm run preview`: no button on the World Map, button with `?dev=1`.
-- [ ] Commit `fix(story): keep dev unlock out of the player build`.
+- [x] `npm run build && npm run preview`: no button on the World Map, button with `?dev=1`.
+- [x] Commit `fix(story): keep dev unlock out of the player build`.
 
 ### Task 4: Achievements
 
@@ -278,7 +278,7 @@ export function devToolsEnabled(
 `awardAchievement(save, id): Promise<void>`, `syncAchievements(save): Promise<void>`,
 `earnsPerfectHearts(run): boolean`.
 
-- [ ] Test first, fails on the missing module.
+- [x] Test first, fails on the missing module.
 
 `src/core/achievements.test.ts`
 
@@ -339,7 +339,7 @@ describe("achievements", () => {
 })
 ```
 
-- [ ] Implement. In `session.ts`, call `await syncAchievements(save)` after `setSave` in
+- [x] Implement. In `session.ts`, call `await syncAchievements(save)` after `setSave` in
   `initSession` and first in `persistSave`. Task 5 shows the final file.
 
 `src/core/achievements.ts`
@@ -577,7 +577,7 @@ export function earnsPerfectHearts(run: { world: number; stumbled: boolean; invi
          const got = unlocked.has(item.id)
 ```
 
-- [ ] Copy in all three languages (the two `title.save.*` lines belong to Task 5):
+- [x] Copy in all three languages (the two `title.save.*` lines belong to Task 5):
 
 ```diff
 +++ b/src/data/i18n/de.json
@@ -618,9 +618,9 @@ export function earnsPerfectHearts(run: { world: number; stumbled: boolean; invi
    "ach.FOX_FOILED.desc": "在车追中击败狐狸胡。",
 ```
 
-- [ ] In the browser: the Achievements page lists 19, without Daily Moon. Clear Soft Paths without
+- [x] In the browser: the Achievements page lists 19, without Daily Moon. Clear Soft Paths without
   a hit: Soft Landing. Again with one hit on a fresh save: not.
-- [ ] Commit `fix(core): make every listed achievement earnable`.
+- [x] Commit `fix(core): make every listed achievement earnable`.
 
 ### Task 5: Saves
 
@@ -630,7 +630,7 @@ export function earnsPerfectHearts(run: { world: number; stumbled: boolean; invi
 **Interfaces:** produces `tryMigrateSave(raw, slot): SaveV1 | null`, `LoadedSlot`,
 `loadSlot(slot): Promise<LoadedSlot>`, `getSaveNotice(): "backedUp" | "protected" | null`.
 
-- [ ] Test first, fails: no copies are made.
+- [x] Test first, fails: no copies are made.
 
 `src/core/save.test.ts`
 
@@ -736,7 +736,7 @@ describe("loading a save", () => {
 })
 ```
 
-- [ ] Implement.
+- [x] Implement.
 
 ```diff
 +++ b/src/core/save.ts
@@ -927,17 +927,20 @@ describe("loading a save", () => {
            <button type="button" class="bm-btn" data-ui="play">${t("title.play")}</button>
 ```
 
-- [ ] In the browser: set `bunnymeadow.save.0` to `{broken`, reload. The title shows the notice and
+- [x] In the browser: set `bunnymeadow.save.0` to `{broken`, reload. The title shows the notice and
   a `bunnymeadow.backup.0.*` key holds the text.
-- [ ] Commit `fix(core): keep a copy of a save that cannot be read`.
+- [x] Commit `fix(core): keep a copy of a save that cannot be read`.
 
 ### Task 6: Docs, review, PR
 
-- [ ] CHANGELOG Unreleased. GDD achievement table (`CH2_CLEAR`, `CH3_CLEAR`, Daily Moon planned, Soft
+- [x] CHANGELOG Unreleased. GDD achievement table (`CH2_CLEAR`, `CH3_CLEAR`, Daily Moon planned, Soft
   Landing rule). UI.md (dev unlock rule, save notice, backup keys). STEAM.md (backup keys stay out
   of Auto-Cloud). `docs/modes/tasks/README.md` (Daily Moon).
-- [ ] `npm run build`, `npm audit`, then load every station once.
-- [ ] Review the diff against the spec, fix findings, open the PR with the template filled in.
+- [x] `npm run build`, `npm audit`, then load every station once.
+- [x] Review found two gaps in the code above, fixed with their own commits: a full store stopped the
+  game at boot (`awardAchievement` now catches, with a test), and a Han or Still Silver restart
+  cleared `stumbled` (now carried through `scene.restart`).
+- [x] Review the diff against the spec, fix findings, open the PR with the template filled in.
 
 ## PR 2: test gates — `ci/test-gates`
 

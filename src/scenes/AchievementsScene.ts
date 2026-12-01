@@ -1,5 +1,5 @@
 import Phaser from "phaser"
-import achievementsData from "../data/achievements.json"
+import { listAchievements } from "../core/achievements"
 import { t } from "../core/i18n"
 import { getAudio } from "../core/audio"
 import { getPlatform } from "../core/platform"
@@ -61,7 +61,7 @@ export class AchievementsScene extends Phaser.Scene {
       .achievements.listUnlocked()
       .then((ids) => ids.forEach((id) => unlocked.add(id)))
 
-    const items = achievementsData.achievements
+    const items = listAchievements()
       .map((item) => {
         const got = unlocked.has(item.id)
         const rewards = ACH_REWARDS[item.id] ?? []

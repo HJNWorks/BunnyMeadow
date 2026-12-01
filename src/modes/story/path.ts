@@ -1,3 +1,4 @@
+import { devToolsEnabled } from "../../core/devTools"
 import type { SaveV1 } from "../../core/save"
 
 export type StoryChapterId = "ch1" | "ch2" | "ch3"
@@ -774,7 +775,7 @@ export function worldIdForLevelId(id: string): StoryWorldId {
 }
 
 function devOpen(save: SaveV1): boolean {
-  return save.progress.story.devUnlockAll === true
+  return devToolsEnabled() && save.progress.story.devUnlockAll === true
 }
 
 export function isChapterUnlocked(save: SaveV1, chapter: StoryChapterId): boolean {

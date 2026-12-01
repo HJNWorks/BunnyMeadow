@@ -4,7 +4,7 @@ import { setLanguage, t } from "../core/i18n"
 import { getAudio } from "../core/audio"
 import { preloadStoryMapArt } from "../modes/story/mapArt"
 import type { LanguageId } from "../core/save"
-import { getSave, persistSave } from "../core/session"
+import { getSave, getSaveNotice, persistSave } from "../core/session"
 import { applyThemeDom } from "../core/a11y"
 
 export class TitleScene extends Phaser.Scene {
@@ -17,6 +17,7 @@ export class TitleScene extends Phaser.Scene {
     void preloadStoryMapArt()
     const save = getSave()
     const dark = save.settings.theme === "dark"
+    const notice = getSaveNotice()
     const { root } = mountDomShell(
       this,
       `
@@ -43,6 +44,7 @@ export class TitleScene extends Phaser.Scene {
         <div class="bm-eyebrow">${t("title.eyebrow")}</div>
         <h1>Bunny Meadow<span>.</span></h1>
         <p class="bm-tagline">${t("title.tagline")}</p>
+        ${notice ? `<p class="bm-tagline" role="status" data-ui="saveNotice">${t(`title.save.${notice}`)}</p>` : ""}
         <div class="bm-actions">
           <button type="button" class="bm-btn" data-ui="play">${t("title.play")}</button>
           <button type="button" class="bm-btn ghost" data-ui="settings">${t("title.settings")}</button>

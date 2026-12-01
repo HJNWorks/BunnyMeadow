@@ -16,12 +16,13 @@ I2 (slots, items, goat) are in the tree. The next version tag waits until I3-I4 
 
 ## Develop
 
-Requires Node 20+. Commands below use PowerShell syntax.
+Requires Node 22.12+. Commands below use PowerShell syntax.
 
 ```powershell
 npm ci        # install exact dependencies
 npm run dev   # local dev server
-npm run build # build gate: path/jump/endless checks, tsc, and vite build
+npm test      # unit tests
+npm run build # build gate: unit tests, path/jump/endless checks, tsc, and vite build
 ```
 
 ## Documentation

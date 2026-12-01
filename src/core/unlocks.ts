@@ -28,6 +28,10 @@ export function syncMeadowMapUnlocks(save: SaveV1): void {
   save.progress.meadowMapsUnlocked = [...unlocked]
 }
 
+export function allMeadowMapsUnlocked(save: SaveV1): boolean {
+  return Object.values(MAP_UNLOCK_LEVEL).every((level) => save.progress.pantryLevel >= level)
+}
+
 export function isMapUnlocked(save: SaveV1, mapId: string): boolean {
   syncMeadowMapUnlocks(save)
   return save.progress.meadowMapsUnlocked.includes(mapId)

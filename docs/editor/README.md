@@ -21,7 +21,7 @@ Set active copy). Clear overlay in the editor still drops a matching copy by han
 
 To get a map **into the codebase**: Build → **Copy JSON** → open `{levelId}.editor.json` → paste `level` into `src/data/story/` and chunk keys into `src/data/chunks/`. Same pattern for dash JSON into `src/data/dashes.json`.
 
-While `npm run dev` is running, Set active also POSTs to `/__bm/write` (Vite plugin in `vite.config.ts`). Maps land in `src/data/editor-out/{id}.editor.json`. Dash Set active may rewrite `src/data/dashes.json`. Pages builds do not include that plugin path as a live writer.
+While `npm run dev` is running, Set active also POSTs to `/__bm/write` (Vite plugin in `vite.config.ts`). The plugin takes JSON from the dev server's own page on a loopback host only (`scripts/dev-write-guard.mjs`). Maps land in `src/data/editor-out/{id}.editor.json`. Dash Set active may rewrite `src/data/dashes.json`. Pages builds do not include that plugin path as a live writer.
 
 ## Dash look spec
 
