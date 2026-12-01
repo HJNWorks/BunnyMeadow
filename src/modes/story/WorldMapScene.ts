@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { devToolsEnabled } from "../../core/devTools"
 import { getSave, persistSave } from "../../core/session"
 import { mountDomShell, requireEl } from "../../ui/DomShell"
 import { t } from "../../core/i18n"
@@ -240,7 +241,7 @@ export class WorldMapScene extends Phaser.Scene {
         <div class="bm-actions bm-start">
           <button type="button" class="bm-btn ghost" data-ui="back">${t("common.modes")}</button>
           <button type="button" class="bm-btn ghost" data-ui="board">${t("story.board.open")}</button>
-          <button type="button" class="bm-btn ghost story-path-dev" data-ui="devUnlock" aria-pressed="${save.progress.story.devUnlockAll ? "true" : "false"}">${save.progress.story.devUnlockAll ? t("story.path.devLock") : t("story.path.devUnlock")}</button>
+          ${devToolsEnabled() ? `<button type="button" class="bm-btn ghost story-path-dev" data-ui="devUnlock" aria-pressed="${save.progress.story.devUnlockAll ? "true" : "false"}">${save.progress.story.devUnlockAll ? t("story.path.devLock") : t("story.path.devUnlock")}</button>` : ""}
         </div>
         <section class="bm-card story-board" data-ui="boardPanel" hidden>
           <h2>${t("story.board.title")}</h2>
@@ -365,9 +366,12 @@ export class WorldMapScene extends Phaser.Scene {
       board.hidden = true
     }
 
-    requireEl<HTMLButtonElement>(root, "[data-ui=devUnlock]").onclick = () => {
-      getAudio().playSfx("confirm")
-      void this.toggleDevUnlock()
+    const devUnlock = root.querySelector<HTMLButtonElement>("[data-ui=devUnlock]")
+    if (devUnlock) {
+      devUnlock.onclick = () => {
+        getAudio().playSfx("confirm")
+        void this.toggleDevUnlock()
+      }
     }
 
     requireEl<HTMLButtonElement>(root, "[data-ui=beatContinue]").onclick = () => {
