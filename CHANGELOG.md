@@ -15,6 +15,11 @@ All notable changes to this project are recorded here. The format follows
   can now be earned. Achievements the save proves are granted on load, so old saves
   catch up.
 - Unit tests (`npm test`, Vitest), part of `npm run build`.
+- Reach check (`npm run check:reach`, part of `npm test`): plays hops with the game's own
+  numbers and proves a path from spawn to exit for every station and across every Endless
+  chunk. Exceptions with reasons: `src/data/reach-exceptions.json`.
+- Smoke test (`npm run test:smoke`, Playwright, own CI job): opens every menu and all 46
+  stations and fails on page, console, or HTTP errors.
 
 - Chapter 3 West of Silver: Other Shore, Weak Water, Hanging Ridges, Grotto Heaven,
   Peach Rows, and West Pool (Court). Old Face (`oldFaceBoss.ts`) holds the pool seal.
@@ -114,6 +119,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Removed
 
+- `check:jumps`. It assumed less than half of the real gravity. The reach check replaces it.
 - `.cursor/` auto-push rule. Work goes through pull requests.
 - Achievements no longer lists Daily Moon until the mode exists. Its id stays.
 - World Map no longer shows a "Dev: clear story DONEs" control. "Dev: unlock all"

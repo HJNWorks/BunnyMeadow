@@ -6,8 +6,10 @@ Plan for the five unbuilt West of Silver worlds. West Pool is live with one stat
 
 Rules that hold for every station below:
 
-- Earth weight. `lowGravity` off. Gaps use Chapter 1 reach (single 311 px, hard gap
-  349 px, see `npm run check:jumps`), not the 0.42 g spacing of Chapter 2.
+- Earth weight. `lowGravity` off. Gaps use Chapter 1 reach, not the 0.42 g spacing of
+  Chapter 2. Real reach, measured 2026-12-01: single 134 px, double 221 px, about 300 px with a
+  frame-perfect double and dash. The 311 and 349 px this plan was written with came from a check
+  that assumed less than half of the game's gravity. `npm run check:reach` guards the maps.
 - West dawn palette family (`ch3_pool` is the reference: warm sky, jade accent).
 - Cards never print Kunlun, Yaochi, portal, 西王母, the seal, or 心魔.
 - No kitchen, no mochi, no NASA, no ships. Xiwangmu is never an HP bar or a sprite.

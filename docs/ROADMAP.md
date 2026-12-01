@@ -391,7 +391,7 @@ any local commands run on Windows.
 
 - `.github/workflows/pages.yml` builds and deploys on push to `main` (deploy job).
 - `.github/workflows/ci.yml` runs on pull requests and on `main`: `npm ci` then `npm run build`
-  (which chains `npm test`, `check:path`, `check:jumps`, `check:endless`, `tsc --noEmit`, `vite build`), plus a
+  (which chains `npm test`, `check:path`, `check:endless`, `tsc --noEmit`, `vite build`), plus a
   commitlint check on PR commits. The build gate is now a required check, not only a deploy step.
 - Still planned: a `release.yml` at M6 for the desktop build matrix and artifact upload; a
   lightweight lint/format step (Prettier or Biome) if style needs enforcing.

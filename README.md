@@ -21,8 +21,8 @@ Requires Node 22.12+. Commands below use PowerShell syntax.
 ```powershell
 npm ci        # install exact dependencies
 npm run dev   # local dev server
-npm test      # unit tests
-npm run build # build gate: unit tests, path/jump/endless checks, tsc, and vite build
+npm test      # unit tests and the reach check
+npm run build # build gate: unit tests, path/endless checks, tsc, and vite build
 ```
 
 ## Documentation
