@@ -548,7 +548,8 @@ export class StoryScene extends Phaser.Scene {
     super("Story")
   }
 
-  init(data?: { levelId?: string; editor?: { mode: EditorMode; scrollX?: number; scrollY?: number; selMode?: "pick" | "region" } }): void {
+  init(data?: { levelId?: string; stumbled?: boolean; editor?: { mode: EditorMode; scrollX?: number; scrollY?: number; selMode?: "pick" | "region" } }): void {
+    this.stumbled = data?.stumbled === true
     this.levelId = data?.levelId ?? "w1_1_soft_paths"
     this.editorMode = /* storyMapEditor hook */ data?.editor && isEditorEnabled() ? data.editor.mode : null
     const scrollX = data?.editor?.scrollX
@@ -614,7 +615,6 @@ export class StoryScene extends Phaser.Scene {
     this.cartFlagSprite = null
     this.foxResetOnRespawn = false
     this.runMs = 0
-    this.stumbled = false
     this.physics.world.isPaused = false
 
     this.style = document.createElement("style")
@@ -1933,6 +1933,7 @@ export class StoryScene extends Phaser.Scene {
     if (this.level.boss?.kind === "han" || this.level.boss?.kind === "still") {
       this.scene.restart({
         levelId: this.levelId,
+        stumbled: this.stumbled,
         editor: this.editorMode ? { mode: this.editorMode } : undefined,
       })
       return
