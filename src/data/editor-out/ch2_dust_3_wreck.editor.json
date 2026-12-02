@@ -34,6 +34,15 @@
   "decor": [
     {
       "kind": "mast",
+      "x": 480,
+      "y": 660,
+      "w": 96,
+      "h": 240,
+      "asset": "mast",
+      "env": "ch2_dust"
+    },
+    {
+      "kind": "mast",
       "x": 1300,
       "y": 600,
       "w": 104,
@@ -49,6 +58,15 @@
       "h": 220,
       "rotation": 0,
       "asset": "mast"
+    },
+    {
+      "kind": "mast",
+      "x": 2350,
+      "y": 620,
+      "w": 96,
+      "h": 240,
+      "asset": "mast",
+      "env": "ch2_dust"
     },
     {
       "kind": "crater",
@@ -73,6 +91,13 @@
           "w": 260,
           "h": 60,
           "asset": "ground"
+        },
+        {
+          "x": 460,
+          "y": 580,
+          "w": 140,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -90,7 +115,17 @@
           "y": 820
         }
       ],
-      "decor": [],
+      "decor": [
+        {
+          "kind": "mast",
+          "x": 480,
+          "y": 660,
+          "w": 96,
+          "h": 240,
+          "asset": "mast",
+          "env": "ch2_dust"
+        }
+      ],
       "color": "#1a1814",
       "ceilings": [],
       "movers": [
@@ -127,7 +162,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 530,
+          "y": 540
+        },
+        {
+          "x": 740,
+          "y": 820
+        }
+      ]
     },
     "chunk_ch2_dust_f": {
       "id": "chunk_ch2_dust_f",
@@ -155,6 +199,13 @@
           "w": 100,
           "h": 28,
           "asset": "raft"
+        },
+        {
+          "x": 440,
+          "y": 520,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -163,6 +214,11 @@
           "id": "crater_crab",
           "x": 700,
           "y": 770
+        },
+        {
+          "id": "star_wisp",
+          "x": 520,
+          "y": 430
         }
       ],
       "items": [
@@ -230,7 +286,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 515,
+          "y": 480
+        },
+        {
+          "x": 720,
+          "y": 740
+        }
+      ]
     },
     "chunk_ch2_dust_j": {
       "id": "chunk_ch2_dust_j",
@@ -244,6 +309,13 @@
           "w": 200,
           "h": 28,
           "asset": "raft"
+        },
+        {
+          "x": 410,
+          "y": 540,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -254,8 +326,24 @@
           "y": 700
         }
       ],
-      "items": [],
-      "decor": [],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 485,
+          "y": 505
+        }
+      ],
+      "decor": [
+        {
+          "kind": "mast",
+          "x": 430,
+          "y": 620,
+          "w": 96,
+          "h": 240,
+          "asset": "mast",
+          "env": "ch2_dust"
+        }
+      ],
       "color": "#1a1814",
       "ceilings": [],
       "movers": [
@@ -300,7 +388,16 @@
           "current": 80
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 485,
+          "y": 470
+        },
+        {
+          "x": 715,
+          "y": 760
+        }
+      ]
     },
     "chunk_ch2_dust_k": {
       "id": "chunk_ch2_dust_k",
@@ -320,6 +417,13 @@
           "y": 500,
           "w": 200,
           "h": 60,
+          "asset": "ground"
+        },
+        {
+          "x": 180,
+          "y": 540,
+          "w": 140,
+          "h": 24,
           "asset": "ground"
         }
       ],
@@ -385,7 +489,20 @@
           "phase": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 250,
+          "y": 500
+        },
+        {
+          "x": 475,
+          "y": 520
+        },
+        {
+          "x": 610,
+          "y": 410
+        }
+      ]
     }
   }
 }

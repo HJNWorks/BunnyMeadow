@@ -31,6 +31,13 @@
       "w": 84,
       "h": 24,
       "asset": "ground"
+    },
+    {
+      "x": 380,
+      "y": 540,
+      "w": 150,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -46,7 +53,13 @@
       "y": 600
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "elixir_crumb",
+      "x": 455,
+      "y": 505
+    }
+  ],
   "decor": [
     {
       "kind": "mortar",
@@ -89,5 +102,14 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 455,
+      "y": 470
+    },
+    {
+      "x": 720,
+      "y": 730
+    }
+  ]
 }

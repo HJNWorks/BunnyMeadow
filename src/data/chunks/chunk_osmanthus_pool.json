@@ -31,6 +31,20 @@
       "w": 170,
       "h": 100,
       "asset": "ground"
+    },
+    {
+      "x": 1580,
+      "y": 520,
+      "w": 150,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 2260,
+      "y": 690,
+      "w": 160,
+      "h": 28,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -75,7 +89,94 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
-  "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 660,
+      "y": 522,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 1060,
+      "y": 492,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 1600,
+      "y": 472,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 2280,
+      "y": 642,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 2910,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "hedge",
+      "x": 2990,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "osmanthus"
+    }
+  ],
+  "items": [
+    {
+      "id": "osmanthus_blossom",
+      "x": 1655,
+      "y": 485
+    },
+    {
+      "id": "mooncake",
+      "x": 2340,
+      "y": 655
+    }
+  ],
+  "carrots": [
+    {
+      "x": 130,
+      "y": 710
+    },
+    {
+      "x": 725,
+      "y": 520
+    },
+    {
+      "x": 1125,
+      "y": 490
+    },
+    {
+      "x": 1655,
+      "y": 450
+    },
+    {
+      "x": 2340,
+      "y": 620
+    }
+  ]
 }

@@ -31,7 +31,71 @@
     }
   },
   "look": {},
-  "decor": [],
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 140,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "grass",
+      "x": 480,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 760,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "grass",
+      "x": 1020,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "grass",
+      "x": 1380,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 1810,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "burrow",
+      "x": 2080,
+      "y": 930,
+      "w": 80,
+      "h": 50,
+      "asset": "exit",
+      "env": "meadow"
+    }
+  ],
   "chunks": {
     "chunk_chase_a": {
       "id": "chunk_chase_a",
@@ -44,6 +108,27 @@
           "y": 980,
           "w": 1200,
           "h": 100,
+          "asset": "ground"
+        },
+        {
+          "x": 340,
+          "y": 860,
+          "w": 170,
+          "h": 28,
+          "asset": "ground"
+        },
+        {
+          "x": 580,
+          "y": 770,
+          "w": 170,
+          "h": 28,
+          "asset": "ground"
+        },
+        {
+          "x": 830,
+          "y": 840,
+          "w": 160,
+          "h": 28,
           "asset": "ground"
         }
       ],
@@ -59,9 +144,69 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
-      "items": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "hedge",
+          "x": 140,
+          "y": 860,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "orchard"
+        },
+        {
+          "kind": "grass",
+          "x": 480,
+          "y": 964,
+          "w": 80,
+          "h": 16,
+          "asset": "ground",
+          "env": "orchard"
+        },
+        {
+          "kind": "hedge",
+          "x": 760,
+          "y": 860,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "orchard"
+        },
+        {
+          "kind": "grass",
+          "x": 1020,
+          "y": 964,
+          "w": 80,
+          "h": 16,
+          "asset": "ground",
+          "env": "orchard"
+        }
+      ],
+      "items": [
+        {
+          "id": "dew",
+          "x": 665,
+          "y": 735
+        }
+      ],
+      "carrots": [
+        {
+          "x": 425,
+          "y": 820
+        },
+        {
+          "x": 635,
+          "y": 735
+        },
+        {
+          "x": 695,
+          "y": 735
+        },
+        {
+          "x": 910,
+          "y": 800
+        }
+      ]
     },
     "chunk_chase_b": {
       "id": "chunk_chase_b",
@@ -89,6 +234,20 @@
           "w": 140,
           "h": 36,
           "asset": "ground"
+        },
+        {
+          "x": 60,
+          "y": 850,
+          "w": 150,
+          "h": 28,
+          "asset": "ground"
+        },
+        {
+          "x": 490,
+          "y": 740,
+          "w": 150,
+          "h": 28,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -99,13 +258,64 @@
           "y": 830
         }
       ],
-      "items": [],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 565,
+          "y": 705
+        }
+      ],
       "color": "#a8c88a",
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "grass",
+          "x": 180,
+          "y": 964,
+          "w": 80,
+          "h": 16,
+          "asset": "ground",
+          "env": "orchard"
+        },
+        {
+          "kind": "hedge",
+          "x": 610,
+          "y": 860,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "orchard"
+        },
+        {
+          "kind": "burrow",
+          "x": 880,
+          "y": 930,
+          "w": 80,
+          "h": 50,
+          "asset": "exit",
+          "env": "meadow"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 135,
+          "y": 810
+        },
+        {
+          "x": 375,
+          "y": 810
+        },
+        {
+          "x": 565,
+          "y": 670
+        },
+        {
+          "x": 770,
+          "y": 750
+        }
+      ]
     }
   }
 }

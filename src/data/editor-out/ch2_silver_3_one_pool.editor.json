@@ -22,12 +22,6 @@
       "x": 700,
       "y": 900
     },
-    "boss": {
-      "kind": "still",
-      "hitsNeeded": 13,
-      "x": 980,
-      "y": 780
-    },
     "env": "ch2_silver",
     "sky": "#0e1218"
   },
@@ -35,7 +29,44 @@
     "env": "ch2_silver",
     "sky": "#0e1218"
   },
-  "decor": [],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 70,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 40,
+      "y": 560,
+      "w": 110,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 1810,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 1770,
+      "y": 560,
+      "w": 110,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    }
+  ],
   "chunks": {
     "chunk_ch2_silver_e": {
       "id": "chunk_ch2_silver_e",
@@ -115,8 +146,40 @@
           "current": 0
         }
       ],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "lantern",
+          "x": 70,
+          "y": 812,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "ch2_silver"
+        },
+        {
+          "kind": "dewPlate",
+          "x": 40,
+          "y": 560,
+          "w": 110,
+          "h": 280,
+          "asset": "dewplate",
+          "env": "ch2_silver"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 200,
+          "y": 590
+        },
+        {
+          "x": 465,
+          "y": 675
+        },
+        {
+          "x": 725,
+          "y": 675
+        }
+      ]
     },
     "chunk_ch2_silver_f": {
       "id": "chunk_ch2_silver_f",
@@ -162,8 +225,40 @@
           "current": 0
         }
       ],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "lantern",
+          "x": 850,
+          "y": 812,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "ch2_silver"
+        },
+        {
+          "kind": "dewPlate",
+          "x": 810,
+          "y": 560,
+          "w": 110,
+          "h": 280,
+          "asset": "dewplate",
+          "env": "ch2_silver"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 245,
+          "y": 675
+        },
+        {
+          "x": 465,
+          "y": 675
+        },
+        {
+          "x": 780,
+          "y": 590
+        }
+      ]
     }
   }
 }

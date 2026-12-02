@@ -499,7 +499,20 @@
       "movers": [],
       "hazards": [],
       "items": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 260,
+          "y": 660
+        },
+        {
+          "x": 520,
+          "y": 580
+        },
+        {
+          "x": 780,
+          "y": 620
+        }
+      ]
     },
     "chunk_palace_yard": {
       "id": "chunk_palace_yard",

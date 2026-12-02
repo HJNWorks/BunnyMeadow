@@ -87,6 +87,46 @@
     },
     {
       "kind": "grass",
+      "x": 530,
+      "y": 880,
+      "w": 80,
+      "h": 20,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 650,
+      "y": 870,
+      "w": 80,
+      "h": 20,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 820,
+      "y": 960,
+      "w": 80,
+      "h": 20,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 920,
+      "y": 970,
+      "w": 80,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
       "x": 1070,
       "y": 660,
       "w": 80,
@@ -129,26 +169,6 @@
       "kind": "grass",
       "x": 1540,
       "y": 660,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 530,
-      "y": 880,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 650,
-      "y": 870,
       "w": 80,
       "h": 20,
       "rotation": 0,
@@ -247,36 +267,6 @@
     },
     {
       "kind": "grass",
-      "x": 1940,
-      "y": 960,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 820,
-      "y": 960,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 920,
-      "y": 970,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
       "x": 1040,
       "y": 950,
       "w": 80,
@@ -299,6 +289,16 @@
       "kind": "grass",
       "x": 1140,
       "y": 950,
+      "w": 80,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 1940,
+      "y": 960,
       "w": 80,
       "h": 16,
       "rotation": 0,
@@ -708,7 +708,20 @@
           "y": 670
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 290,
+          "y": 780
+        },
+        {
+          "x": 520,
+          "y": 740
+        },
+        {
+          "x": 760,
+          "y": 780
+        }
+      ]
     },
     "chunk_meadow_rise": {
       "id": "chunk_meadow_rise",
@@ -782,7 +795,20 @@
           "env": "meadow"
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 260,
+          "y": 700
+        },
+        {
+          "x": 540,
+          "y": 640
+        },
+        {
+          "x": 820,
+          "y": 720
+        }
+      ]
     },
     "chunk_meadow_pool": {
       "id": "chunk_meadow_pool",

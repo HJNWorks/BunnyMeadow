@@ -40,6 +40,13 @@
         "regrow": 1.6
       },
       "asset": "skin"
+    },
+    {
+      "x": 480,
+      "y": 500,
+      "w": 150,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -55,8 +62,24 @@
       "y": 940
     }
   ],
-  "items": [],
-  "decor": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 555,
+      "y": 465
+    }
+  ],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 220,
+      "y": 752,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    }
+  ],
   "color": "#12161c",
   "ceilings": [],
   "movers": [],
@@ -70,5 +93,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 555,
+      "y": 430
+    },
+    {
+      "x": 800,
+      "y": 700
+    }
+  ]
 }

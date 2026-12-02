@@ -2,57 +2,100 @@
   "id": "chunk_ch2_cassia_f",
   "width": 960,
   "height": 1080,
-  "groundY": 920,
+  "groundY": 520,
   "platforms": [
     {
-      "x": 420,
-      "y": 420,
-      "w": 30,
+      "x": 80,
+      "y": 460,
+      "w": 170,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 380,
+      "y": 240,
+      "w": 170,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 140,
+      "y": 20,
+      "w": 170,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 460,
+      "y": -220,
+      "w": 170,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 680,
+      "y": -500,
+      "w": 160,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 760,
+      "y": -640,
+      "w": 34,
       "h": 260,
       "asset": "wound"
     },
     {
-      "x": 600,
-      "y": 160,
-      "w": 30,
-      "h": 260,
+      "x": 220,
+      "y": -480,
+      "w": 170,
+      "h": 28,
       "asset": "wound"
     },
     {
-      "x": 300,
-      "y": 0,
-      "w": 30,
-      "h": 260,
-      "asset": "wound"
-    },
-    {
-      "x": 200,
-      "y": -460,
-      "w": 30,
-      "h": 260,
-      "asset": "wound"
-    },
-    {
-      "x": 750,
-      "y": -280,
-      "w": 30,
-      "h": 220,
+      "x": 180,
+      "y": -760,
+      "w": 180,
+      "h": 28,
       "asset": "wound"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [],
   "items": [
     {
-      "id": "elixir_crumb",
-      "x": 620,
-      "y": 120
+      "id": "star_grit",
+      "x": 545,
+      "y": -255
     }
   ],
-  "decor": [],
-  "color": "#161410",
-  "ceilings": [],
-  "movers": [],
+  "carrots": [
+    {
+      "x": 465,
+      "y": 195
+    },
+    {
+      "x": 225,
+      "y": -25
+    },
+    {
+      "x": 545,
+      "y": -265
+    }
+  ],
+  "decor": [
+    {
+      "kind": "heartwood",
+      "x": 120,
+      "y": -860,
+      "w": 640,
+      "h": 640,
+      "asset": "heartwood",
+      "env": "ch2_cassia"
+    }
+  ],
   "hazards": [],
-  "carrots": []
+  "color": "#3a2e1d"
 }

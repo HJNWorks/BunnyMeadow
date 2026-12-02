@@ -33,6 +33,13 @@
       "h": 28,
       "surface": "slick",
       "asset": "ice"
+    },
+    {
+      "x": 480,
+      "y": 180,
+      "w": 130,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -70,6 +77,25 @@
   "ceilings": [],
   "hazards": [],
   "decor": [],
-  "items": [],
-  "carrots": []
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 545,
+      "y": 145
+    }
+  ],
+  "carrots": [
+    {
+      "x": 245,
+      "y": 370
+    },
+    {
+      "x": 545,
+      "y": 110
+    },
+    {
+      "x": 860,
+      "y": 230
+    }
+  ]
 }

@@ -177,6 +177,13 @@
           "w": 130,
           "h": 28,
           "asset": "bowl"
+        },
+        {
+          "x": 480,
+          "y": 560,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -251,7 +258,20 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 555,
+          "y": 520
+        },
+        {
+          "x": 630,
+          "y": 610
+        },
+        {
+          "x": 895,
+          "y": 800
+        }
+      ]
     },
     "chunk_ch2_mortar_b": {
       "id": "chunk_ch2_mortar_b",
@@ -286,6 +306,13 @@
           "w": 84,
           "h": 24,
           "asset": "ground"
+        },
+        {
+          "x": 380,
+          "y": 540,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -301,7 +328,13 @@
           "y": 600
         }
       ],
-      "items": [],
+      "items": [
+        {
+          "id": "elixir_crumb",
+          "x": 455,
+          "y": 505
+        }
+      ],
       "decor": [
         {
           "kind": "mortar",
@@ -344,7 +377,16 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 455,
+          "y": 470
+        },
+        {
+          "x": 720,
+          "y": 730
+        }
+      ]
     },
     "chunk_ch2_mortar_g": {
       "id": "chunk_ch2_mortar_g",
@@ -386,11 +428,24 @@
           "w": 140,
           "h": 40,
           "asset": "ground"
+        },
+        {
+          "x": 430,
+          "y": 540,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
       "enemies": [],
-      "items": [],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 505,
+          "y": 505
+        }
+      ],
       "decor": [
         {
           "kind": "mortar",
@@ -456,7 +511,20 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 325,
+          "y": 610
+        },
+        {
+          "x": 505,
+          "y": 470
+        },
+        {
+          "x": 695,
+          "y": 610
+        }
+      ]
     }
   }
 }

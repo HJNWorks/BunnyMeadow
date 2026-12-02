@@ -53,6 +53,47 @@
       "current": 0
     }
   ],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 60,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 670,
+      "y": 702,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "hedge",
+      "x": 890,
+      "y": 630,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "osmanthus"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 350,
+      "y": 860
+    },
+    {
+      "x": 520,
+      "y": 860
+    },
+    {
+      "x": 810,
+      "y": 700
+    }
+  ]
 }

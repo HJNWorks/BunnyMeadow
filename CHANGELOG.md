@@ -137,6 +137,16 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- Chapter 1 map polish: rebuilt the sparse/duplicate stations (`w1_3_cart_chase`,
+  `w2_2_floating_logs`, `w2_3_raft_gauntlet`, `w3_2_tiger_road`, `w3_3_crane_summit`,
+  `w4_1_first_steps`, `w4_2_no_return`) with layered shortcuts, distinct two-act raft
+  rapids, bonus jump-off piers, shrine/riverbank decor, pickups, and carrot trails across
+  Chapter 1.
+- Chapter 2 map overhaul: rebuilt all three Cassia Wound stations from scratch to remove
+  copy-pasted layouts (restoring real healing bark and closing bark gates in Closing Gap,
+  plus cassia grubs and heartwood framing), and upgraded all 15 other Journey on Moon
+  stations with upper low-gravity balconies, branching rewards, carrot arcs, and biome decor.
+  All 18 Chapter 2 stations now pass the pad-top contrast check.
 - Chapter 3 map overhaul: redesigned all 13 West of Silver stations with distinct multi-tier
   layouts, optional high-road rewards, carrot trails, pickups, and biome decor. Removed the
   copy-paste between Blossom Rows and Green Fruit, gave Jade Mouths and Mass Above separate

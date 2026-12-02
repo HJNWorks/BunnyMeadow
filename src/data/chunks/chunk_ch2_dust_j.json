@@ -10,6 +10,13 @@
       "w": 200,
       "h": 28,
       "asset": "raft"
+    },
+    {
+      "x": 410,
+      "y": 540,
+      "w": 150,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -20,8 +27,24 @@
       "y": 700
     }
   ],
-  "items": [],
-  "decor": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 485,
+      "y": 505
+    }
+  ],
+  "decor": [
+    {
+      "kind": "mast",
+      "x": 430,
+      "y": 620,
+      "w": 96,
+      "h": 240,
+      "asset": "mast",
+      "env": "ch2_dust"
+    }
+  ],
   "color": "#1a1814",
   "ceilings": [],
   "movers": [
@@ -66,5 +89,14 @@
       "current": 80
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 485,
+      "y": 470
+    },
+    {
+      "x": 715,
+      "y": 760
+    }
+  ]
 }

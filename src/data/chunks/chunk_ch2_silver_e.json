@@ -76,6 +76,38 @@
       "current": 0
     }
   ],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 70,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 40,
+      "y": 560,
+      "w": 110,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 200,
+      "y": 590
+    },
+    {
+      "x": 465,
+      "y": 675
+    },
+    {
+      "x": 725,
+      "y": 675
+    }
+  ]
 }

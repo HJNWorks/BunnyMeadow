@@ -17,6 +17,13 @@
       "w": 140,
       "h": 100,
       "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 660,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -93,6 +100,38 @@
   ],
   "color": "#5f8794",
   "ceilings": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "log",
+      "x": 20,
+      "y": 960,
+      "w": 110,
+      "h": 20,
+      "asset": "log",
+      "env": "riverbank"
+    },
+    {
+      "kind": "grass",
+      "x": 840,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "riverbank"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 245,
+      "y": 830
+    },
+    {
+      "x": 480,
+      "y": 620
+    },
+    {
+      "x": 705,
+      "y": 830
+    }
+  ]
 }

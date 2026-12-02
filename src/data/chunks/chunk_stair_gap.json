@@ -40,6 +40,13 @@
       "w": 140,
       "h": 28,
       "asset": "ground"
+    },
+    {
+      "x": 390,
+      "y": 150,
+      "w": 130,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -61,6 +68,29 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 890,
+      "y": 100,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 275,
+      "y": 290
+    },
+    {
+      "x": 455,
+      "y": 110
+    },
+    {
+      "x": 700,
+      "y": 190
+    }
+  ]
 }

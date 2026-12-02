@@ -31,7 +31,53 @@
     "env": "ch2_cassia",
     "sky": "#14161a"
   },
-  "decor": [],
+  "decor": [
+    {
+      "kind": "wound",
+      "x": 30,
+      "y": 860,
+      "w": 160,
+      "h": 26,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 600,
+      "y": 500,
+      "w": 150,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 240,
+      "y": -660,
+      "w": 160,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 1060,
+      "y": 510,
+      "w": 140,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "heartwood",
+      "x": 1160,
+      "y": -320,
+      "w": 480,
+      "h": 480,
+      "asset": "heartwood",
+      "env": "ch2_cassia"
+    }
+  ],
   "chunks": {
     "chunk_ch2_cassia_a": {
       "id": "chunk_ch2_cassia_a",
@@ -42,118 +88,290 @@
         {
           "x": 0,
           "y": 920,
-          "w": 240,
+          "w": 280,
           "h": 80,
           "asset": "wound"
         },
         {
           "x": 380,
-          "y": 460,
-          "w": 30,
-          "h": 240,
+          "y": 740,
+          "w": 180,
+          "h": 28,
           "asset": "wound"
         },
         {
-          "x": 300,
-          "y": -620,
-          "w": 30,
-          "h": 100,
+          "x": 120,
+          "y": 420,
+          "w": 34,
+          "h": 280,
           "asset": "wound"
         },
         {
-          "x": 880,
+          "x": 160,
+          "y": 520,
+          "w": 150,
+          "h": 28,
+          "asset": "wound"
+        },
+        {
+          "x": 760,
           "y": 560,
-          "w": 30,
-          "h": 240,
+          "w": 200,
+          "h": 32,
           "asset": "wound"
         },
         {
-          "x": 890,
-          "y": -130,
-          "w": 30,
-          "h": 240,
+          "x": 640,
+          "y": 20,
+          "w": 180,
+          "h": 28,
           "asset": "wound"
         },
         {
-          "x": 690,
-          "y": -550,
-          "w": 30,
-          "h": 240,
+          "x": 240,
+          "y": -180,
+          "w": 170,
+          "h": 28,
+          "asset": "wound"
+        },
+        {
+          "x": 560,
+          "y": -380,
+          "w": 160,
+          "h": 28,
+          "asset": "wound"
+        },
+        {
+          "x": 220,
+          "y": -620,
+          "w": 190,
+          "h": 36,
+          "asset": "wound"
+        },
+        {
+          "x": 840,
+          "y": -260,
+          "w": 34,
+          "h": 260,
+          "asset": "wound"
+        },
+        {
+          "x": 130,
+          "y": -520,
+          "w": 34,
+          "h": 260,
           "asset": "wound"
         }
       ],
       "walls": [],
+      "ceilings": [],
       "movers": [
         {
-          "x": 430,
-          "y": 760,
-          "w": 150,
-          "h": 20,
+          "x": 520,
+          "y": 640,
+          "w": 140,
+          "h": 22,
           "axis": "x",
           "amplitude": 110,
-          "speed": 0.55,
-          "tint": 10066176,
+          "speed": 0.6,
           "kind": "bridge"
+        }
+      ],
+      "enemies": [
+        {
+          "id": "cassia_grub",
+          "x": 460,
+          "y": 710
+        },
+        {
+          "id": "cassia_grub",
+          "x": 320,
+          "y": -210
         }
       ],
       "items": [
         {
           "id": "elixir_crumb",
-          "x": 500,
-          "y": 740
+          "x": 235,
+          "y": 485
+        },
+        {
+          "id": "mooncake",
+          "x": 640,
+          "y": -415
         }
       ],
-      "decor": [],
-      "color": "#1a1612",
-      "ceilings": [],
-      "enemies": [],
+      "carrots": [
+        {
+          "x": 470,
+          "y": 690
+        },
+        {
+          "x": 235,
+          "y": 450
+        },
+        {
+          "x": 730,
+          "y": -20
+        },
+        {
+          "x": 325,
+          "y": -220
+        },
+        {
+          "x": 640,
+          "y": -425
+        }
+      ],
+      "decor": [
+        {
+          "kind": "wound",
+          "x": 30,
+          "y": 860,
+          "w": 160,
+          "h": 26,
+          "asset": "wound",
+          "env": "ch2_cassia"
+        },
+        {
+          "kind": "wound",
+          "x": 600,
+          "y": 500,
+          "w": 150,
+          "h": 24,
+          "asset": "wound",
+          "env": "ch2_cassia"
+        },
+        {
+          "kind": "wound",
+          "x": 240,
+          "y": -660,
+          "w": 160,
+          "h": 24,
+          "asset": "wound",
+          "env": "ch2_cassia"
+        }
+      ],
       "hazards": [],
-      "carrots": []
+      "color": "#3a2e1d"
     },
     "chunk_ch2_cassia_b": {
       "id": "chunk_ch2_cassia_b",
       "width": 960,
       "height": 1080,
-      "groundY": 760,
+      "groundY": 560,
       "platforms": [
         {
-          "x": 430,
-          "y": 450,
-          "w": 30,
-          "h": 240,
+          "x": 60,
+          "y": 560,
+          "w": 180,
+          "h": 28,
           "asset": "wound"
         },
         {
-          "x": 580,
-          "y": 190,
-          "w": 30,
-          "h": 240,
+          "x": 340,
+          "y": 390,
+          "w": 160,
+          "h": 28,
           "asset": "wound"
         },
         {
-          "x": 280,
-          "y": 30,
-          "w": 30,
-          "h": 240,
+          "x": 620,
+          "y": 210,
+          "w": 160,
+          "h": 28,
           "asset": "wound"
         },
         {
-          "x": 180,
-          "y": -490,
-          "w": 30,
-          "h": 240,
+          "x": 310,
+          "y": 20,
+          "w": 170,
+          "h": 28,
+          "asset": "wound"
+        },
+        {
+          "x": 780,
+          "y": -120,
+          "w": 34,
+          "h": 280,
+          "asset": "wound"
+        },
+        {
+          "x": 520,
+          "y": -230,
+          "w": 160,
+          "h": 28,
+          "asset": "wound"
+        },
+        {
+          "x": 140,
+          "y": -380,
+          "w": 160,
+          "h": 28,
           "asset": "wound"
         }
       ],
       "walls": [],
-      "color": "#1a1612",
       "ceilings": [],
-      "enemies": [],
-      "movers": [],
+      "enemies": [
+        {
+          "id": "cassia_grub",
+          "x": 420,
+          "y": 360
+        },
+        {
+          "id": "dust_mite",
+          "x": 580,
+          "y": -80
+        }
+      ],
+      "items": [
+        {
+          "id": "star_grit",
+          "x": 600,
+          "y": -265
+        }
+      ],
+      "carrots": [
+        {
+          "x": 420,
+          "y": 340
+        },
+        {
+          "x": 700,
+          "y": 160
+        },
+        {
+          "x": 395,
+          "y": -25
+        },
+        {
+          "x": 220,
+          "y": -425
+        }
+      ],
+      "decor": [
+        {
+          "kind": "wound",
+          "x": 100,
+          "y": 510,
+          "w": 140,
+          "h": 24,
+          "asset": "wound",
+          "env": "ch2_cassia"
+        },
+        {
+          "kind": "heartwood",
+          "x": 200,
+          "y": -320,
+          "w": 480,
+          "h": 480,
+          "asset": "heartwood",
+          "env": "ch2_cassia"
+        }
+      ],
       "hazards": [],
-      "decor": [],
-      "items": [],
-      "carrots": []
+      "color": "#3a2e1d"
     }
   }
 }

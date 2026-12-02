@@ -10,6 +10,11 @@
       "id": "heron",
       "x": 420,
       "y": 480
+    },
+    {
+      "id": "carp",
+      "x": 640,
+      "y": 990
     }
   ],
   "movers": [
@@ -20,28 +25,34 @@
       "h": 28,
       "axis": "x",
       "amplitude": 0,
-      "speed": 0,
-      "tint": 10066176
+      "speed": 0
     },
     {
-      "x": 280,
+      "x": 270,
       "y": 870,
       "w": 150,
       "h": 28,
       "axis": "x",
-      "amplitude": 70,
-      "speed": 1.1,
-      "tint": 10066176
+      "amplitude": 75,
+      "speed": 1.1
+    },
+    {
+      "x": 500,
+      "y": 730,
+      "w": 130,
+      "h": 24,
+      "axis": "x",
+      "amplitude": 60,
+      "speed": 1
     },
     {
       "x": 520,
-      "y": 820,
+      "y": 870,
       "w": 150,
       "h": 28,
       "axis": "y",
       "amplitude": 55,
-      "speed": 1.25,
-      "tint": 10066176
+      "speed": 1.25
     },
     {
       "x": 760,
@@ -50,8 +61,7 @@
       "h": 28,
       "axis": "x",
       "amplitude": 50,
-      "speed": 1.05,
-      "tint": 10066176
+      "speed": 1.05
     }
   ],
   "hazards": [
@@ -66,7 +76,36 @@
   ],
   "color": "#5f8794",
   "ceilings": [],
-  "decor": [],
-  "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "log",
+      "x": 60,
+      "y": 880,
+      "w": 100,
+      "h": 20,
+      "asset": "log",
+      "env": "riverbank"
+    }
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 565,
+      "y": 695
+    }
+  ],
+  "carrots": [
+    {
+      "x": 345,
+      "y": 820
+    },
+    {
+      "x": 565,
+      "y": 660
+    },
+    {
+      "x": 835,
+      "y": 830
+    }
+  ]
 }

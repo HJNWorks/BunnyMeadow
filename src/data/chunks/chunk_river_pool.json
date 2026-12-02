@@ -17,6 +17,13 @@
       "w": 170,
       "h": 28,
       "asset": "ground"
+    },
+    {
+      "x": 530,
+      "y": 720,
+      "w": 130,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -74,7 +81,41 @@
   ],
   "color": "#5f8794",
   "ceilings": [],
-  "decor": [],
-  "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 310,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "riverbank"
+    },
+    {
+      "kind": "log",
+      "x": 810,
+      "y": 850,
+      "w": 110,
+      "h": 20,
+      "asset": "log",
+      "env": "riverbank"
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 595,
+      "y": 685
+    }
+  ],
+  "carrots": [
+    {
+      "x": 390,
+      "y": 930
+    },
+    {
+      "x": 595,
+      "y": 650
+    }
+  ]
 }

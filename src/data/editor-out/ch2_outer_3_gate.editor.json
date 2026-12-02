@@ -199,6 +199,13 @@
           "w": 960,
           "h": 80,
           "asset": "ground"
+        },
+        {
+          "x": 410,
+          "y": 620,
+          "w": 160,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [
@@ -298,7 +305,16 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 450,
+          "y": 580
+        },
+        {
+          "x": 520,
+          "y": 580
+        }
+      ]
     },
     "chunk_ch2_outer_f": {
       "id": "chunk_ch2_outer_f",
@@ -334,6 +350,13 @@
           "w": 120,
           "h": 24,
           "asset": "ground"
+        },
+        {
+          "x": 120,
+          "y": 620,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [
@@ -353,7 +376,13 @@
           "y": 440
         }
       ],
-      "items": [],
+      "items": [
+        {
+          "id": "star_grit",
+          "x": 195,
+          "y": 585
+        }
+      ],
       "decor": [
         {
           "kind": "moonDoor",
@@ -408,7 +437,16 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 545,
+          "y": 710
+        },
+        {
+          "x": 700,
+          "y": 560
+        }
+      ]
     },
     "chunk_ch2_outer_j": {
       "id": "chunk_ch2_outer_j",
@@ -474,6 +512,13 @@
           "w": 80,
           "h": 24,
           "asset": "ground"
+        },
+        {
+          "x": 500,
+          "y": 370,
+          "w": 160,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [
@@ -493,7 +538,13 @@
           "y": 520
         }
       ],
-      "items": [],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 580,
+          "y": 335
+        }
+      ],
       "decor": [
         {
           "kind": "moonDoor",
@@ -548,7 +599,20 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 450,
+          "y": 560
+        },
+        {
+          "x": 580,
+          "y": 300
+        },
+        {
+          "x": 770,
+          "y": 560
+        }
+      ]
     },
     "chunk_ch2_outer_k": {
       "id": "chunk_ch2_outer_k",
@@ -561,6 +625,13 @@
           "y": 640,
           "w": 960,
           "h": 80,
+          "asset": "ground"
+        },
+        {
+          "x": 310,
+          "y": 360,
+          "w": 150,
+          "h": 24,
           "asset": "ground"
         }
       ],
@@ -590,7 +661,13 @@
           "hidden": true
         }
       ],
-      "enemies": [],
+      "enemies": [
+        {
+          "id": "frost_wisp",
+          "x": 540,
+          "y": 520
+        }
+      ],
       "items": [
         {
           "id": "mooncake",
@@ -683,7 +760,16 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 385,
+          "y": 320
+        },
+        {
+          "x": 780,
+          "y": 580
+        }
+      ]
     }
   }
 }
