@@ -15,22 +15,22 @@
   },
   "moonPool": {
     "chunk": 1,
-    "x": 800,
-    "y": 800,
+    "x": 830,
+    "y": 780,
     "line": "Still water. Nobody answers here."
   },
   "moonPools": [
     {
       "chunk": 1,
-      "x": 800,
-      "y": 800,
+      "x": 830,
+      "y": 780,
       "line": "Still water. Nobody answers here."
     }
   ],
   "exit": {
     "chunk": 2,
-    "x": 900,
-    "y": 780
+    "x": 880,
+    "y": 760
   },
   "moonLine": "",
   "objective": "Weight is back. Hop the stones to the far bank.",

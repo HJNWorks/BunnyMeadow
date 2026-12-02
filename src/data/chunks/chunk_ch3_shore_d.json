@@ -4,20 +4,110 @@
   "height": 1080,
   "groundY": 860,
   "platforms": [
-    { "x": 0, "y": 860, "w": 300, "h": 64, "asset": "ground" },
-    { "x": 380, "y": 820, "w": 100, "h": 36, "asset": "ground" },
-    { "x": 600, "y": 740, "w": 100, "h": 36, "asset": "ground" },
-    { "x": 820, "y": 780, "w": 120, "h": 36, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 860,
+      "w": 280,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 380,
+      "y": 800,
+      "w": 110,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 560,
+      "y": 690,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 610,
+      "w": 120,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 600,
+      "y": 820,
+      "w": 110,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 820,
+      "y": 770,
+      "w": 120,
+      "h": 36,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "mirror_mote",
+      "x": 690,
+      "y": 720
+    }
+  ],
   "items": [],
+  "carrots": [
+    {
+      "x": 615,
+      "y": 650
+    },
+    {
+      "x": 795,
+      "y": 570
+    },
+    {
+      "x": 845,
+      "y": 570
+    }
+  ],
   "decor": [
-    { "kind": "reflection", "x": 570, "y": 820, "w": 100, "h": 36, "asset": "reflection", "env": "ch3_shore" }
+    {
+      "kind": "reflection",
+      "x": 470,
+      "y": 860,
+      "w": 110,
+      "h": 24,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 700,
+      "y": 865,
+      "w": 110,
+      "h": 24,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 350,
+      "y": 906,
+      "w": 120,
+      "h": 20,
+      "asset": "ground",
+      "env": "ch3_shore"
+    }
   ],
   "hazards": [
-    { "kind": "water", "x": 300, "y": 900, "w": 660, "h": 180 }
+    {
+      "kind": "water",
+      "x": 280,
+      "y": 900,
+      "w": 680,
+      "h": 180
+    }
   ],
-  "color": "#efe4cf"
+  "color": "#ece2cc"
 }

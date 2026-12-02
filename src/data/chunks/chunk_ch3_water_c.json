@@ -4,21 +4,111 @@
   "height": 1080,
   "groundY": 820,
   "platforms": [
-    { "x": 40, "y": 872, "w": 100, "h": 16, "asset": "reed", "break": { "profile": "reed", "hp": 0.15, "sources": ["stand"], "regrow": 2 } },
-    { "x": 200, "y": 790, "w": 120, "h": 40, "asset": "ground" },
-    { "x": 400, "y": 820, "w": 240, "h": 40, "asset": "ground" },
-    { "x": 700, "y": 872, "w": 100, "h": 16, "asset": "reed", "break": { "profile": "reed", "hp": 0.15, "sources": ["stand"], "regrow": 2 } },
-    { "x": 880, "y": 840, "w": 80, "h": 64, "asset": "ground" }
+    {
+      "x": 70,
+      "y": 868,
+      "w": 100,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 110,
+      "y": 740,
+      "w": 130,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 330,
+      "y": 680,
+      "w": 130,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 460,
+      "y": 810,
+      "w": 240,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 580,
+      "y": 620,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 750,
+      "y": 868,
+      "w": 90,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 810,
+      "y": 820,
+      "w": 150,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [
-    { "id": "ford_crab", "x": 520, "y": 796 }
+    {
+      "id": "ford_crab",
+      "x": 580,
+      "y": 780
+    }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 635,
+      "y": 585
+    }
+  ],
+  "carrots": [
+    {
+      "x": 175,
+      "y": 700
+    },
+    {
+      "x": 395,
+      "y": 640
+    },
+    {
+      "x": 760,
+      "y": 720
+    }
+  ],
   "decor": [],
   "hazards": [
-    { "kind": "water", "x": 0, "y": 900, "w": 880, "h": 180 }
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 810,
+      "h": 180
+    }
   ],
   "color": "#ece2cc"
 }

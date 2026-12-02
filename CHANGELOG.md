@@ -137,6 +137,10 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- Chapter 3 map overhaul: redesigned all 13 West of Silver stations with distinct multi-tier
+  layouts, optional high-road rewards, carrot trails, pickups, and biome decor. Removed the
+  copy-paste between Blossom Rows and Green Fruit, gave Jade Mouths and Mass Above separate
+  cavern geometries, and resolved Feather Line's reach exception (0 exceptions across all maps).
 - The one-button touch setting is hidden. It did nothing.
 - Map paintings are WebP (9.3 MB to 1.1 MB). The title waits for Chapter 1's painting only,
   the others load when it is idle. The built site goes from 23 MB to 4 MB.

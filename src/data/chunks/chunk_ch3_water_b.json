@@ -4,20 +4,101 @@
   "height": 1080,
   "groundY": 830,
   "platforms": [
-    { "x": 60, "y": 830, "w": 120, "h": 40, "asset": "ground" },
-    { "x": 300, "y": 830, "w": 260, "h": 40, "asset": "ground" },
-    { "x": 620, "y": 872, "w": 100, "h": 16, "asset": "reed", "break": { "profile": "reed", "hp": 0.15, "sources": ["stand"], "regrow": 2 } },
-    { "x": 780, "y": 800, "w": 180, "h": 64, "asset": "ground" }
+    {
+      "x": 70,
+      "y": 830,
+      "w": 220,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 360,
+      "y": 868,
+      "w": 100,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 510,
+      "y": 820,
+      "w": 160,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 260,
+      "y": 710,
+      "w": 120,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 480,
+      "y": 640,
+      "w": 140,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 750,
+      "y": 800,
+      "w": 210,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [
-    { "id": "ford_crab", "x": 430, "y": 806 }
+    {
+      "id": "ford_crab",
+      "x": 180,
+      "y": 800
+    },
+    {
+      "id": "ford_crab",
+      "x": 580,
+      "y": 790
+    }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "dew",
+      "x": 550,
+      "y": 605
+    }
+  ],
+  "carrots": [
+    {
+      "x": 320,
+      "y": 670
+    },
+    {
+      "x": 510,
+      "y": 605
+    },
+    {
+      "x": 590,
+      "y": 605
+    }
+  ],
   "decor": [],
   "hazards": [
-    { "kind": "water", "x": 0, "y": 900, "w": 960, "h": 180 }
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 750,
+      "h": 180
+    }
   ],
   "color": "#ece2cc"
 }

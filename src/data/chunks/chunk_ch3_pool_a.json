@@ -4,17 +4,73 @@
   "height": 1080,
   "groundY": 860,
   "platforms": [
-    { "x": 40, "y": 860, "w": 360, "h": 64, "asset": "ground" },
-    { "x": 430, "y": 800, "w": 150, "h": 28, "asset": "ground" },
-    { "x": 640, "y": 710, "w": 160, "h": 28, "asset": "ground" }
+    {
+      "x": 40,
+      "y": 860,
+      "w": 360,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 170,
+      "y": 710,
+      "w": 140,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 430,
+      "y": 800,
+      "w": 150,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 640,
+      "y": 710,
+      "w": 160,
+      "h": 28,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [],
-  "items": [],
-  "decor": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 240,
+      "y": 675
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 70,
+      "y": 836,
+      "w": 130,
+      "h": 24,
+      "asset": "rim",
+      "env": "ch3_pool"
+    },
+    {
+      "kind": "rim",
+      "x": 260,
+      "y": 836,
+      "w": 120,
+      "h": 24,
+      "asset": "rim",
+      "env": "ch3_pool"
+    }
+  ],
   "hazards": [
-    { "kind": "water", "x": 420, "y": 940, "w": 540, "h": 140 }
+    {
+      "kind": "water",
+      "x": 420,
+      "y": 940,
+      "w": 540,
+      "h": 140
+    }
   ],
   "color": "#efe6d4"
 }

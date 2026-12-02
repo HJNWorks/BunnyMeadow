@@ -1,6 +1,4 @@
 {
-  "stations": {
-    "ch3_water_2_feather": "280 px at +40 from the wide stone. Works by springing off the reed mat within its 0.15 s, which the check does not count as a place to stand."
-  },
+  "stations": {},
   "endless": {}
 }

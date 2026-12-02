@@ -4,19 +4,96 @@
   "height": 1080,
   "groundY": 820,
   "platforms": [
-    { "x": 0, "y": 820, "w": 120, "h": 40, "asset": "ground" },
-    { "x": 760, "y": 800, "w": 200, "h": 64, "asset": "ground" }
+    {
+      "x": 350,
+      "y": 790,
+      "w": 200,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 390,
+      "y": 570,
+      "w": 120,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 800,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "movers": [
-    { "x": 220, "y": 830, "w": 110, "h": 36, "axis": "y", "amplitude": 80, "speed": 1.6, "phase": 0.5, "kind": "ford" },
-    { "x": 420, "y": 830, "w": 110, "h": 36, "axis": "y", "amplitude": 80, "speed": 1.6, "phase": 0.75, "kind": "ford" },
-    { "x": 600, "y": 830, "w": 100, "h": 36, "axis": "y", "amplitude": 80, "speed": 1.6, "phase": 0, "kind": "ford" }
+    {
+      "x": 90,
+      "y": 780,
+      "w": 110,
+      "h": 34,
+      "axis": "y",
+      "amplitude": 100,
+      "speed": 1.7,
+      "phase": 0.1,
+      "kind": "ford"
+    },
+    {
+      "x": 230,
+      "y": 730,
+      "w": 100,
+      "h": 34,
+      "axis": "y",
+      "amplitude": 110,
+      "speed": 1.7,
+      "phase": 0.45,
+      "kind": "ford"
+    },
+    {
+      "x": 600,
+      "y": 770,
+      "w": 110,
+      "h": 34,
+      "axis": "y",
+      "amplitude": 115,
+      "speed": 1.8,
+      "phase": 0.25,
+      "kind": "ford"
+    }
   ],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "ford_crab",
+      "x": 450,
+      "y": 760
+    }
+  ],
   "items": [],
+  "carrots": [
+    {
+      "x": 425,
+      "y": 530
+    },
+    {
+      "x": 475,
+      "y": 530
+    },
+    {
+      "x": 655,
+      "y": 630
+    }
+  ],
   "decor": [],
-  "hazards": [{ "kind": "water", "x": 0, "y": 900, "w": 960, "h": 180 }],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 760,
+      "h": 180
+    }
+  ],
   "color": "#ece2cc"
 }
