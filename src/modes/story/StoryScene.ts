@@ -370,6 +370,7 @@ ${STORY_TICKER_CSS}
   line-height: 1.25;
 }
 .story-han-hearts[hidden] { display: none; }
+.story-han-hearts.is-stamp { color: #b8452e; letter-spacing: 0.18em; }
 `
 
 function mixTint(from: number, to: number, t: number): number {
@@ -1000,9 +1001,15 @@ export class StoryScene extends Phaser.Scene {
       if (isWestEnv(env) && water.getData("kind") === "water") {
         // West water: still silver-jade under a pale sky line. Not river blue, not moon dark.
         water.setFillStyle(env === "ch3_pool" ? 0x7eb8a8 : 0xa6c8c2, 0.74)
-        this.add
-          .rectangle(water.x, water.y - water.height / 2 + 1.5, water.width, 3, 0xf4f8f2, 0.7)
-          .setDepth(0.55)
+        const surface = water.y - water.height / 2
+        this.add.rectangle(water.x, surface + 1.5, water.width, 3, 0xf4f8f2, env === "ch3_pool" ? 0.95 : 0.7).setDepth(0.55)
+        if (env === "ch3_pool") {
+          // West Pool: a still line, and something pale and old resting under it.
+          this.add.rectangle(water.x, surface + 7, water.width * 0.96, 1.5, 0xf4f8f2, 0.35).setDepth(0.55)
+          this.add
+            .ellipse(water.x, surface + water.height * 0.42, water.width * 0.42, water.height * 0.3, 0xe6efe8, 0.26)
+            .setDepth(0.52)
+        }
       }
       water.setData("editKind", "hazard")
       water.setData("editIndex", index)
@@ -2332,7 +2339,9 @@ export class StoryScene extends Phaser.Scene {
       }
       this.hud.hanHearts.hidden = false
       const open = this.oldFace.hearts
-      this.hud.hanHearts.textContent = `${"♥".repeat(open)}${"♡".repeat(Math.max(0, this.oldFace.needed - open))}`
+      // Stamp marks, not a second heart bar: one square per quarter of the stamp still holding.
+      this.hud.hanHearts.textContent = `${"■".repeat(open)}${"□".repeat(Math.max(0, this.oldFace.needed - open))}`
+      this.hud.hanHearts.classList.add("is-stamp")
       this.hud.hanHearts.setAttribute("aria-label", t("story.boss.old_face", { hearts: open, need: this.oldFace.needed }))
       return
     }
