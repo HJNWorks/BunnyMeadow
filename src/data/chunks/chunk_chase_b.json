@@ -24,6 +24,20 @@
       "w": 140,
       "h": 36,
       "asset": "ground"
+    },
+    {
+      "x": 60,
+      "y": 850,
+      "w": 150,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 490,
+      "y": 740,
+      "w": 150,
+      "h": 28,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -34,11 +48,62 @@
       "y": 830
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 565,
+      "y": 705
+    }
+  ],
   "color": "#a8c88a",
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 180,
+      "y": 964,
+      "w": 80,
+      "h": 16,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 610,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "burrow",
+      "x": 880,
+      "y": 930,
+      "w": 80,
+      "h": 50,
+      "asset": "exit",
+      "env": "meadow"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 135,
+      "y": 810
+    },
+    {
+      "x": 375,
+      "y": 810
+    },
+    {
+      "x": 565,
+      "y": 670
+    },
+    {
+      "x": 770,
+      "y": 750
+    }
+  ]
 }

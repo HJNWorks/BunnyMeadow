@@ -33,7 +33,62 @@
   "look": {
     "sky": "#322940"
   },
-  "decor": [],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 80,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "hedge",
+      "x": 30,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 880,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 1080,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 1800,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "hedge",
+      "x": 1860,
+      "y": 860,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "osmanthus"
+    }
+  ],
   "chunks": {
     "chunk_crane_a": {
       "id": "chunk_crane_a",
@@ -76,9 +131,50 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
+      "decor": [
+        {
+          "kind": "lantern",
+          "x": 80,
+          "y": 932,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "osmanthus"
+        },
+        {
+          "kind": "hedge",
+          "x": 30,
+          "y": 860,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "osmanthus"
+        },
+        {
+          "kind": "lantern",
+          "x": 880,
+          "y": 932,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "osmanthus"
+        }
+      ],
       "items": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 240,
+          "y": 820
+        },
+        {
+          "x": 460,
+          "y": 740
+        },
+        {
+          "x": 700,
+          "y": 820
+        }
+      ]
     },
     "chunk_crane_b": {
       "id": "chunk_crane_b",
@@ -128,8 +224,49 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "lantern",
+          "x": 120,
+          "y": 932,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "osmanthus"
+        },
+        {
+          "kind": "lantern",
+          "x": 840,
+          "y": 932,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "osmanthus"
+        },
+        {
+          "kind": "hedge",
+          "x": 900,
+          "y": 860,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "osmanthus"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 270,
+          "y": 780
+        },
+        {
+          "x": 560,
+          "y": 660
+        },
+        {
+          "x": 790,
+          "y": 780
+        }
+      ]
     }
   }
 }

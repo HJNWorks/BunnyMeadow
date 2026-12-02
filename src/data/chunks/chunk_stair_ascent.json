@@ -39,6 +39,14 @@
       "w": 160,
       "h": 28,
       "asset": "ground"
+    },
+    {
+      "x": 360,
+      "y": 310,
+      "w": 130,
+      "h": 24,
+      "asset": "ice",
+      "surface": "slick"
     }
   ],
   "walls": [],
@@ -58,7 +66,36 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
-  "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 860,
+      "y": 280,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 425,
+      "y": 275
+    }
+  ],
+  "carrots": [
+    {
+      "x": 255,
+      "y": 480
+    },
+    {
+      "x": 425,
+      "y": 240
+    },
+    {
+      "x": 880,
+      "y": 350
+    }
+  ]
 }

@@ -326,7 +326,20 @@
       "hazards": [],
       "decor": [],
       "items": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 260,
+          "y": 640
+        },
+        {
+          "x": 510,
+          "y": 560
+        },
+        {
+          "x": 760,
+          "y": 580
+        }
+      ]
     },
     "chunk_lantern_rooftop": {
       "id": "chunk_lantern_rooftop",

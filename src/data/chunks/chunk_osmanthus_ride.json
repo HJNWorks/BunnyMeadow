@@ -57,6 +57,38 @@
   "color": "#40364a",
   "ceilings": [],
   "movers": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 70,
+      "y": 562,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 445,
+      "y": 702,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 145,
+      "y": 560
+    },
+    {
+      "x": 460,
+      "y": 700
+    },
+    {
+      "x": 760,
+      "y": 650
+    }
+  ]
 }

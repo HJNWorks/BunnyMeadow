@@ -504,7 +504,20 @@
         }
       ],
       "items": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 310,
+          "y": 620
+        },
+        {
+          "x": 560,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 440
+        }
+      ]
     },
     "chunk_bamboo_edge": {
       "id": "chunk_bamboo_edge",

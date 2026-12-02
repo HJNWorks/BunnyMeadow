@@ -31,6 +31,15 @@
   },
   "decor": [
     {
+      "kind": "hedge",
+      "x": 40,
+      "y": 800,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    },
+    {
       "kind": "lantern",
       "x": 1000,
       "y": 772,
@@ -50,6 +59,24 @@
       "y": 572,
       "w": 24,
       "h": 40
+    },
+    {
+      "kind": "hedge",
+      "x": 2780,
+      "y": 280,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "hedge",
+      "x": 3770,
+      "y": 100,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
     }
   ],
   "chunks": {
@@ -86,6 +113,13 @@
           "w": 140,
           "h": 24,
           "asset": "ground"
+        },
+        {
+          "x": 430,
+          "y": 580,
+          "w": 130,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -113,8 +147,31 @@
       "color": "#8aa8c8",
       "ceilings": [],
       "hazards": [],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "hedge",
+          "x": 40,
+          "y": 800,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "cloudsea"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 395,
+          "y": 770
+        },
+        {
+          "x": 495,
+          "y": 540
+        },
+        {
+          "x": 890,
+          "y": 570
+        }
+      ]
     },
     "chunk_stair_lanterns": {
       "id": "chunk_stair_lanterns",
@@ -156,6 +213,13 @@
           "w": 140,
           "h": 24,
           "asset": "ground"
+        },
+        {
+          "x": 380,
+          "y": 510,
+          "w": 130,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -171,6 +235,11 @@
           "id": "osmanthus_seed",
           "x": 280,
           "y": 708
+        },
+        {
+          "id": "dew",
+          "x": 445,
+          "y": 475
         }
       ],
       "decor": [
@@ -200,7 +269,20 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 280,
+          "y": 690
+        },
+        {
+          "x": 445,
+          "y": 440
+        },
+        {
+          "x": 700,
+          "y": 550
+        }
+      ]
     },
     "chunk_stair_ascent": {
       "id": "chunk_stair_ascent",
@@ -243,6 +325,14 @@
           "w": 160,
           "h": 28,
           "asset": "ground"
+        },
+        {
+          "x": 360,
+          "y": 310,
+          "w": 130,
+          "h": 24,
+          "asset": "ice",
+          "surface": "slick"
         }
       ],
       "walls": [],
@@ -262,9 +352,38 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
-      "items": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "hedge",
+          "x": 860,
+          "y": 280,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "cloudsea"
+        }
+      ],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 425,
+          "y": 275
+        }
+      ],
+      "carrots": [
+        {
+          "x": 255,
+          "y": 480
+        },
+        {
+          "x": 425,
+          "y": 240
+        },
+        {
+          "x": 880,
+          "y": 350
+        }
+      ]
     },
     "chunk_stair_gap": {
       "id": "chunk_stair_gap",
@@ -308,6 +427,13 @@
           "w": 140,
           "h": 28,
           "asset": "ground"
+        },
+        {
+          "x": 390,
+          "y": 150,
+          "w": 130,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -329,8 +455,31 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "decor": [],
-      "carrots": []
+      "decor": [
+        {
+          "kind": "hedge",
+          "x": 890,
+          "y": 100,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "cloudsea"
+        }
+      ],
+      "carrots": [
+        {
+          "x": 275,
+          "y": 290
+        },
+        {
+          "x": 455,
+          "y": 110
+        },
+        {
+          "x": 700,
+          "y": 190
+        }
+      ]
     }
   }
 }
