@@ -35,7 +35,10 @@ async function settleHan(page: Page, editor?: object): Promise<void> {
   await act(page, "s.han.beginSettle()")
 }
 
-const until = { timeout: 20_000 }
+// Han's settle animation runs on game time. CI renders a few frames a second, so it takes
+// far longer there than on a GPU.
+const until = { timeout: 90_000 }
+test.setTimeout(240_000)
 
 for (const reduced of [false, true]) {
   test(`Guanghan ends on Han's moon${reduced ? " with reduced motion" : ""}`, async ({ game }) => {
