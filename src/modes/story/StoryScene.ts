@@ -56,6 +56,7 @@ import {
   bindSquirrelToTrunk,
 } from "./shared/enemyKit"
 import { JUMP, LOW_GRAVITY } from "./shared/jumpModel"
+import { readableCap } from "../../render/contrast"
 import { HAN_WARMTH, HanFight } from "./shared/hanBoss"
 import { STILL_HEARTS, STILL_WARMTH, StillFight } from "./shared/stillBoss"
 import { PenghouFight, type PenghouCourt } from "./shared/penghouBoss"
@@ -929,7 +930,7 @@ export class StoryScene extends Phaser.Scene {
               rect.y + 6,
               rect.w,
               12,
-              slick ? 0xe8f6ff : hexToNum(palette.ground),
+              slick ? 0xe8f6ff : hexToNum(readableCap(palette.ground, stairSkyHex(def.id, rect.y, worldTop) ?? palette.sky, night, [palette.far])),
             )
             .setDepth(1.5)
           block.setData("cap", cap)
