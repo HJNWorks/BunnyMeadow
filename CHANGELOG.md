@@ -8,6 +8,9 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Han's moon (I12). After Han settles, his moon drifts to rest above the court, the four
+  cards play, and Mei jumps onto it to clear Guanghan and open Chapter 2. The burrow exit is
+  gone. The last card sends Yue and the kits home while Mei stays.
 - Touch controls for Story, Endless and Bunny Jump, a compact phone layout, and a
   turn-your-phone card (I11).
 - A save that cannot be read is copied to `bunnymeadow.backup.<slot>.<time>` (newest
@@ -266,6 +269,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
+- Endless bamboo tier 3 and osmanthus tier 5 held a gap no jump clears. The middle pad moved
+  closer.
 - The dev map writer (`/__bm/write`) accepts requests from the dev server's own page on
   this machine only. Any website could post to it before.
 - The commitlint config is `commitlint.config.mjs`, which the pull request check requires.

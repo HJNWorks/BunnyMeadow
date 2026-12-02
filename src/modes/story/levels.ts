@@ -55,6 +55,8 @@ export type StoryBossDef = {
   court?: { chunk: number; x: number; y: number; w: number; h: number }
   /** Penghou: open gold cuts Mei closes by touch. */
   cuts?: { chunk: number; x: number; y: number }[]
+  /** Han: where his grown moon comes to rest. Mei jumps onto it to finish the station. */
+  moonPad?: { chunk: number; x: number; y: number }
 }
 
 export type StoryLeftChase = {

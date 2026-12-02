@@ -28,9 +28,9 @@ That moon is the **inner gate** into the rest of Vast Cold, not a first arrival 
 Earth. Yue and the burrow kits take the crane home. Mei does not. She jumps onto
 Han's moon. That landing unlocks Chapter 2.
 
-Today the grown moon is visual only and the Guanghan exit is the four epilogue cards,
-then World Map. Later code: the moon becomes a contact pad. Jump on it after the gift
-beat. No burrow-exit as Mei's Chapter 1 finisher.
+Live since I12: the moon drifts to its rest above the court, the four epilogue cards play
+as the gift beat, and the burrow exit goes away. Mei lands on the moon to finish the
+chapter.
 
 ## Chapter 2 — Journey on Moon
 
@@ -49,7 +49,7 @@ Six worlds, same card count as Chapter 1:
 | Quiet Wells | Cold caves. She stops because the first mouth is false. Still water shows lips that are only reflections. Well silver shows the real lip. The moon toad keeps the last well |
 | Far Silver | Quiet Basin is the approach. Silver Steps goes quieter. The One Moon Pool is the world finale (Still Silver) |
 
-Unlock: `moon_guanghan` cleared. Han's grown moon stays visual. No jump pad this pass.
+Unlock: `moon_guanghan` cleared, by landing on Han's grown moon.
 
 ## Chapter 3 — West of Silver
 
@@ -103,5 +103,5 @@ Build bar: **Chapter** dropdown left of World, then Station
 (`src/modes/story/editor/BuildHud.ts`). Chapter 1 lists live worlds. Chapter 2 lists all
 eighteen stations. Chapter 3 lists all thirteen stations.
 
-TODO: Han moon collider (not this pass). Live epilogue copy in `en.json` / `voices.json`
-still says the crane carries them all home.
+Han's moon is live (I12). The last epilogue card sends Yue and the kits home and keeps Mei
+(`story.epilogue.3`, `voices.json`).

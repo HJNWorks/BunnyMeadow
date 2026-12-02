@@ -37,7 +37,12 @@
     "kind": "han",
     "hitsNeeded": 5,
     "x": 7380,
-    "y": 380
+    "y": 380,
+    "moonPad": {
+      "chunk": 8,
+      "x": 620,
+      "y": 600
+    }
   },
   "moonPools": [
     {

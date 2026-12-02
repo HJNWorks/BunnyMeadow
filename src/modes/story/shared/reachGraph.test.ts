@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest"
 import exceptions from "../../../data/reach-exceptions.json"
 import type { ChunkDef } from "../../../systems/ChunkAssembler"
 import { listStoryLevels } from "../levels"
-import { feltGravity, LOW_GRAVITY } from "./jumpModel"
+import { feltGravity, HAN_MOON_TOP, LOW_GRAVITY } from "./jumpModel"
 import { buildReachWorld, endlessReach, type Pad, ReachSim, type ReachWorld, stationReach } from "./reachGraph"
 
 const pad = (id: string, x: number, y: number, w: number, more: Partial<Pad> = {}): Pad => ({
@@ -118,6 +118,13 @@ describe("shipped maps", () => {
   it("lists only exceptions that exist", () => {
     const ids = new Set([...listStoryLevels().map((d) => d.id), ...chunks.map((c) => c.id)])
     expect([...Object.keys(known), ...Object.keys(knownEndless)].filter((id) => !ids.has(id))).toEqual([])
+  })
+
+  it("ends Guanghan on Han's moon, not at the burrow", () => {
+    const def = listStoryLevels().find((d) => d.id === "moon_guanghan")!
+    const world = buildReachWorld(def)
+    expect(world.exit).toEqual({ x: 8300, y: 600 - HAN_MOON_TOP - 8 })
+    expect(world.pads.some((p) => p.id === "hanMoon")).toBe(true)
   })
 
   it("does not need a pickup that never comes back", () => {
