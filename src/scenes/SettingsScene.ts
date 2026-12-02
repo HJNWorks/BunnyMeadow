@@ -78,7 +78,7 @@ export class SettingsScene extends Phaser.Scene {
         </div>
         <h2>${t("settings.a11y")}</h2>
         <div class="bm-settings-checks">
-        ${(["invincible", "slowTime", "autoDash", "highContrast", "reducedMotion", "largerText", "oneButtonTouch"] as const)
+        ${(["invincible", "slowTime", "autoDash", "highContrast", "reducedMotion", "largerText"] as const)
           .map(
             (key) => `
           <label class="bm-check">
@@ -189,7 +189,6 @@ export class SettingsScene extends Phaser.Scene {
         "highContrast",
         "reducedMotion",
         "largerText",
-        "oneButtonTouch",
       ] as const) {
         next.settings.accessibility[key] = requireEl<HTMLInputElement>(
           root,

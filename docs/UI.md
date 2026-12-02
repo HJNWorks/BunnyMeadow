@@ -59,6 +59,8 @@ Missing scenes are forbidden. Unfinished modes open their stub screen.
 | Boss hearts | Under the status line (Han spirit hearts, heron/crane hits) |
 | Mute | Story bar, left of Pause. Toggles master output. Stored as `settings.audio.muted` |
 
+On phones the Story header and bar float over the playfield (`position: fixed` chrome is left out of `measureChromeInsets`).
+
 Modes compose the same components. Meadow keeps its bar layout as one consumer. Story and others reuse the contract. The item tray is `src/ui/ItemTray.ts`. The Story ticker is `src/ui/StoryTicker.ts`. Story shows mooncake warmth on Guanghan. Endless shows lantern glow. Instant effects (heal, pantry carrot, extra glide charge) do not take a slot.
 
 Story and Endless keep the Phaser canvas inside a letterbox between the HTML bars (`src/ui/playfieldFrame.ts`). Fullscreen still uses `Scale.FIT` at 1920x1080, but the parent is inset so chrome does not cover the playfield. Story mounts Mei hearts, status ticker, boss hearts, and the item tray on a `position: fixed` overlay sized to `scale.canvasBounds` (the FIT display, not the green `#app` gutter). Mei hearts stay top-left of that box. Han hearts stay top-center. Header, control chips, mute, pause, and back stay as chrome. The map-editor top bar docks below that chrome via `placeBelowStoryChrome`. Future editor chrome must use that helper and `STORY_TOP_CHROME` / `EDITOR_TOP_CHROME`. Camera zoom on those modes is 1. Trigger kinds: [story/proximity.md](story/proximity.md).
@@ -68,7 +70,7 @@ Story and Endless keep the Phaser canvas inside a letterbox between the HTML bar
 - Audio: master, music, sfx (bus from M1; assets from M5)
 - Key remap for actions below
 - Gamepad remap (first-class from M1)
-- Touch layout
+- Touch: on-screen buttons in Story, Endless and Bunny Jump (`src/ui/TouchControls.ts`), shown on a touch screen or after the first touch. Compact chrome under 500 px height. Layout settings later
 - Difficulty preset + per-parameter overrides
 - Accessibility toggles (see [GDD.md](GDD.md))
 - Language: EN, DE, ZH-Hans (`t(key)` from M1)

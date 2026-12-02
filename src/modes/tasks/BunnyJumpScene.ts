@@ -2,6 +2,7 @@ import Phaser from "phaser"
 import { getDifficulty } from "../../core/difficulty"
 import { getAudio, musicIdForEnv } from "../../core/audio"
 import { getInput } from "../../core/input"
+import { mountTouchControls } from "../../ui/TouchControls"
 import { t } from "../../core/i18n"
 import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
@@ -209,6 +210,11 @@ export class BunnyJumpScene extends Phaser.Scene {
     )
 
     this.mountHud()
+    mountTouchControls(this, {
+      jump: false,
+      active: () => !this.ended && !this.pausedPlay,
+      pause: () => this.setPaused(true),
+    })
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.teardown())
   }
 

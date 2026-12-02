@@ -70,7 +70,7 @@ Hardcore uses `hearts: 1`. Accessibility invincible still overrides contact dama
 - High-contrast palette
 - Reduced motion
 - Larger text
-- One-button touch mode
+- One-button touch mode (planned, setting hidden until it exists)
 
 ## Achievements
 
