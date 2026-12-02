@@ -113,10 +113,10 @@ Editor: env kit `ch3_grotto`, jade variants of the wells placeables.
 
 Seen in the editor: the court plays, the old face and wisps work. Still placeholder:
 
-- Flat cream backdrop. No jade terrace, no court pillars, no west-dawn sun.
-- Terraces and rim lips use the meadow grass platform look. They should be jade stone.
-- The pool is a flat teal box. It needs a still surface line and the pale shape under it.
-- The stamp HUD uses ♥/♡, so it reads as a second heart bar. Docs ask for four stamp marks.
+- Flat cream backdrop. No court pillars yet. The west far layer and sun are in.
+- Terraces and rim lips: jade caps are in (west art family).
+- Pool: a still line and a pale shape under it (I13). Author to judge the look.
+- Stamp HUD: four stamp marks (■ holding, □ lifted) instead of hearts (I13).
 
 ## Progress
 
