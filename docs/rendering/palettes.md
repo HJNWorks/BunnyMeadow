@@ -53,3 +53,13 @@ On an Endless chunk whose `endless.bridgeTo` is set, camera sky, far wash, night
 mist fog lerp from the source palette to the destination by the player's local x. Off a
 bridge, the kit snaps to the chunk the player is in. Story does not lerp. Meadow and Tasks
 do not use this kit.
+
+## Pad caps must read
+
+Story pads get a 12 px cap in the palette's `ground` colour. Where that fails 3:1 against
+the sky behind it (seen through the night overlay), `readableCap` in
+`src/render/contrast.ts` shifts it lighter or darker in the same hue, preferring a shade
+that also reads against `far`. Stations that already read keep their colour.
+`e2e/contrast.spec.ts` measures every station and fails a station that drops below 3:1.
+Stations that are below for a stated reason (own pad art, painted layers behind the pads)
+are listed in `e2e/contrast-known.json`.

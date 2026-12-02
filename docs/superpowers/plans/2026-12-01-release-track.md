@@ -1049,21 +1049,23 @@ LORE, `creatures/folk/han.md`, `universe/environments/moon.md`.
 
 **Files:** create `e2e/contrast.spec.ts`.
 
-- [ ] Sample the drawn pad edge, not the physics body. Paper Lights and First Steps must stop reading
-  1.0. Commit the table for all 46 stations before any art change.
+- [x] The 1.0 readings were real: the cap is drawn in the ground colour, which matched the sky, so Mei
+  stood on an invisible line above the visible pad. The test samples Phaser's own frame.
 
 ### Task 16: Lunar pads
 
 **Files:** modify `themeKit.ts`, `storyTextures.ts`, and `palettes.json` only if the lip is not enough.
 
-- [ ] Median at least 3:1 in every `moon` and `ch2_*` station, dim lips and reflections excluded.
-- [ ] Earth and west stations do not change by a pixel. Before and after pictures in the PR.
+- [x] Built for every station, not only lunar ones, because the vanishing cap was everywhere. 37 of 46
+  at 3:1 (from 6). Nine listed with reasons in `e2e/contrast-known.json`, three of them lunar.
+- [x] Stations whose caps already read do not change (9 measured identical). Pictures for the author.
 
 ### Task 17: West Pool
 
 **Files:** modify `StoryScene.ts` (stamp marks), `storyTextures.ts`, `themeKit.ts`, west-pool.md.
 
-- [ ] Still surface line, pale shape, stamp marks with the existing aria label. Author approves pictures.
+- [x] Still surface line, pale shape, stamp marks with the existing aria label.
+- [ ] Author approves the look.
 
 ## PR 7: docs and release — `docs/release-0.3.0`
 

@@ -13,6 +13,9 @@ All notable changes to this project are recorded here. The format follows
   gone. The last card sends Yue and the kits home while Mei stays.
 - Touch controls for Story, Endless and Bunny Jump, a compact phone layout, and a
   turn-your-phone card (I11).
+- Readable pad tops (I13). Caps that vanished into a similar sky shift lighter or darker
+  until they read at 3:1. 37 of 46 stations do, up from 6. A contrast test guards them.
+- West Pool: stamp marks instead of a second heart bar, and a still pool surface.
 - A save that cannot be read is copied to `bunnymeadow.backup.<slot>.<time>` (newest
   three) before the game starts fresh, and the title screen says so. If no copy can be
   made, the slot is left alone for that visit.
