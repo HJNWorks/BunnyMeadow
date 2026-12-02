@@ -17,6 +17,13 @@
       "w": 200,
       "h": 60,
       "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 680,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -27,7 +34,13 @@
       "y": 870
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "star_grit",
+      "x": 480,
+      "y": 645
+    }
+  ],
   "decor": [
     {
       "kind": "crater",
@@ -37,6 +50,15 @@
       "h": 150,
       "rotation": 0,
       "asset": "crater"
+    },
+    {
+      "kind": "crater",
+      "x": 320,
+      "y": 840,
+      "w": 280,
+      "h": 110,
+      "asset": "crater",
+      "env": "ch2_dust"
     }
   ],
   "color": "#1a1814",
@@ -52,5 +74,18 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 450,
+      "y": 645
+    },
+    {
+      "x": 510,
+      "y": 645
+    },
+    {
+      "x": 700,
+      "y": 850
+    }
+  ]
 }

@@ -7,89 +7,203 @@
     {
       "x": 0,
       "y": 920,
-      "w": 240,
+      "w": 260,
       "h": 80,
       "asset": "wound"
     },
     {
-      "x": 380,
-      "y": 460,
-      "w": 30,
-      "h": 240,
+      "x": 340,
+      "y": 780,
+      "w": 150,
+      "h": 26,
+      "asset": "wound",
+      "break": {
+        "profile": "wood",
+        "hp": 1.8,
+        "sources": [
+          "stand",
+          "land"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 580,
+      "y": 640,
+      "w": 150,
+      "h": 26,
+      "asset": "wound",
+      "break": {
+        "profile": "wood",
+        "hp": 1.8,
+        "sources": [
+          "stand",
+          "land"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 780,
+      "y": 530,
+      "w": 180,
+      "h": 32,
       "asset": "wound"
     },
     {
-      "x": 300,
-      "y": -620,
-      "w": 30,
-      "h": 100,
-      "asset": "wound"
-    },
-    {
-      "x": 880,
-      "y": 560,
-      "w": 30,
-      "h": 240,
-      "asset": "wound"
-    },
-    {
-      "x": 890,
-      "y": -130,
-      "w": 30,
-      "h": 240,
-      "asset": "wound"
-    },
-    {
-      "x": 690,
-      "y": -550,
-      "w": 30,
-      "h": 240,
+      "x": 240,
+      "y": 260,
+      "w": 34,
+      "h": 320,
       "asset": "wound"
     },
     {
       "x": 520,
-      "y": 300,
-      "w": 30,
-      "h": 200,
+      "y": 160,
+      "w": 34,
+      "h": 320,
+      "asset": "wound"
+    },
+    {
+      "x": 290,
+      "y": 140,
+      "w": 160,
+      "h": 26,
+      "asset": "wound",
+      "break": {
+        "profile": "wood",
+        "hp": 1.8,
+        "sources": [
+          "stand",
+          "land"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 640,
+      "y": -80,
+      "w": 160,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 380,
+      "y": -280,
+      "w": 160,
+      "h": 26,
+      "asset": "wound",
+      "break": {
+        "profile": "wood",
+        "hp": 1.8,
+        "sources": [
+          "stand",
+          "land"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 640,
+      "y": -480,
+      "w": 150,
+      "h": 28,
+      "asset": "wound"
+    },
+    {
+      "x": 210,
+      "y": -620,
+      "w": 200,
+      "h": 36,
       "asset": "wound"
     }
   ],
   "walls": [],
-  "enemies": [],
-  "items": [
-    {
-      "id": "elixir_crumb",
-      "x": 470,
-      "y": 740
-    }
-  ],
-  "decor": [],
-  "color": "#161410",
   "ceilings": [],
   "movers": [
     {
-      "x": 400,
-      "y": 780,
-      "w": 140,
-      "h": 20,
+      "x": 360,
+      "y": 380,
+      "w": 120,
+      "h": 26,
       "axis": "x",
-      "amplitude": 140,
-      "speed": 0.7,
-      "tint": 10066176,
-      "kind": "bridge"
+      "amplitude": 90,
+      "speed": 0.9,
+      "kind": "bark"
     },
     {
-      "x": 620,
-      "y": 520,
+      "x": 500,
+      "y": -180,
       "w": 120,
-      "h": 20,
-      "axis": "y",
-      "amplitude": 80,
-      "speed": 0.5,
-      "tint": 10066176,
-      "kind": "bridge"
+      "h": 26,
+      "axis": "x",
+      "amplitude": -90,
+      "speed": 0.95,
+      "kind": "bark"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "dust_mite",
+      "x": 380,
+      "y": 260
+    },
+    {
+      "id": "cassia_grub",
+      "x": 720,
+      "y": -110
+    }
+  ],
+  "items": [
+    {
+      "id": "elixir_crumb",
+      "x": 370,
+      "y": 105
+    },
+    {
+      "id": "mooncake",
+      "x": 715,
+      "y": -515
+    }
+  ],
+  "carrots": [
+    {
+      "x": 415,
+      "y": 740
+    },
+    {
+      "x": 655,
+      "y": 600
+    },
+    {
+      "x": 460,
+      "y": -320
+    },
+    {
+      "x": 310,
+      "y": -665
+    }
+  ],
+  "decor": [
+    {
+      "kind": "wound",
+      "x": 60,
+      "y": 850,
+      "w": 140,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "heartwood",
+      "x": 180,
+      "y": -560,
+      "w": 540,
+      "h": 540,
+      "asset": "heartwood",
+      "env": "ch2_cassia"
     }
   ],
   "hazards": [],
-  "carrots": []
+  "color": "#3a2e1d"
 }

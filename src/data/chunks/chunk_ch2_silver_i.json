@@ -47,6 +47,13 @@
       "w": 280,
       "h": 60,
       "asset": "ground"
+    },
+    {
+      "x": 310,
+      "y": 430,
+      "w": 130,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -73,6 +80,24 @@
       "h": 240,
       "rotation": 0,
       "asset": "dewplate"
+    },
+    {
+      "kind": "lantern",
+      "x": 720,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 800,
+      "y": 832,
+      "w": 130,
+      "h": 28,
+      "asset": "bowl",
+      "env": "ch2_silver"
     }
   ],
   "color": "#12161c",
@@ -88,5 +113,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 375,
+      "y": 390
+    },
+    {
+      "x": 780,
+      "y": 810
+    }
+  ]
 }

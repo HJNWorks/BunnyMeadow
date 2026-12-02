@@ -61,6 +61,13 @@
         "regrow": 1.6
       },
       "asset": "skin"
+    },
+    {
+      "x": 260,
+      "y": 610,
+      "w": 140,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -92,6 +99,15 @@
       "h": 300,
       "rotation": 0,
       "asset": "dewplate"
+    },
+    {
+      "kind": "lantern",
+      "x": 100,
+      "y": 792,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
     }
   ],
   "color": "#12161c",
@@ -107,5 +123,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 330,
+      "y": 570
+    },
+    {
+      "x": 620,
+      "y": 560
+    }
+  ]
 }

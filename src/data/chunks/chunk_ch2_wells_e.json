@@ -33,6 +33,14 @@
       "h": 24,
       "asset": "ground",
       "dim": true
+    },
+    {
+      "x": 560,
+      "y": 500,
+      "w": 140,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
     }
   ],
   "walls": [],
@@ -109,5 +117,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 430,
+      "y": 810
+    },
+    {
+      "x": 630,
+      "y": 460
+    }
+  ]
 }

@@ -32,6 +32,13 @@
       "w": 280,
       "h": 60,
       "asset": "ground"
+    },
+    {
+      "x": 420,
+      "y": 560,
+      "w": 150,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -47,8 +54,33 @@
       "y": 924
     }
   ],
-  "items": [],
-  "decor": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 495,
+      "y": 525
+    }
+  ],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 760,
+      "y": 832,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 820,
+      "y": 852,
+      "w": 130,
+      "h": 28,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    }
+  ],
   "color": "#12161c",
   "ceilings": [],
   "movers": [],
@@ -62,5 +94,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 495,
+      "y": 490
+    },
+    {
+      "x": 740,
+      "y": 810
+    }
+  ]
 }

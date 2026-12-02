@@ -231,6 +231,14 @@
           "h": 24,
           "asset": "ground",
           "dim": true
+        },
+        {
+          "x": 540,
+          "y": 520,
+          "w": 140,
+          "h": 24,
+          "asset": "ground",
+          "dim": true
         }
       ],
       "walls": [],
@@ -307,7 +315,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 430,
+          "y": 820
+        },
+        {
+          "x": 610,
+          "y": 480
+        }
+      ]
     },
     "chunk_ch2_wells_d": {
       "id": "chunk_ch2_wells_d",
@@ -345,6 +362,14 @@
           "h": 24,
           "asset": "ground",
           "dim": true
+        },
+        {
+          "x": 400,
+          "y": 430,
+          "w": 150,
+          "h": 24,
+          "asset": "ground",
+          "dim": true
         }
       ],
       "walls": [],
@@ -360,6 +385,11 @@
           "id": "well_silver",
           "x": 680,
           "y": 610
+        },
+        {
+          "id": "star_grit",
+          "x": 475,
+          "y": 395
         }
       ],
       "decor": [
@@ -430,7 +460,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 475,
+          "y": 360
+        },
+        {
+          "x": 680,
+          "y": 590
+        }
+      ]
     },
     "chunk_ch2_wells_h": {
       "id": "chunk_ch2_wells_h",
@@ -468,6 +507,14 @@
           "h": 24,
           "asset": "ground",
           "dim": true
+        },
+        {
+          "x": 480,
+          "y": 440,
+          "w": 150,
+          "h": 24,
+          "asset": "ground",
+          "dim": true
         }
       ],
       "walls": [],
@@ -488,6 +535,11 @@
           "id": "mooncake",
           "x": 180,
           "y": 720
+        },
+        {
+          "id": "mooncake",
+          "x": 555,
+          "y": 405
         }
       ],
       "decor": [
@@ -566,7 +618,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 555,
+          "y": 370
+        },
+        {
+          "x": 770,
+          "y": 570
+        }
+      ]
     },
     "chunk_ch2_wells_i": {
       "id": "chunk_ch2_wells_i",
@@ -587,6 +648,13 @@
           "y": 700,
           "w": 540,
           "h": 60,
+          "asset": "ground"
+        },
+        {
+          "x": 240,
+          "y": 410,
+          "w": 140,
+          "h": 24,
           "asset": "ground"
         }
       ],
@@ -658,7 +726,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 310,
+          "y": 370
+        },
+        {
+          "x": 650,
+          "y": 650
+        }
+      ]
     }
   }
 }

@@ -54,6 +54,13 @@
       "w": 100,
       "h": 20,
       "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 580,
+      "w": 150,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -65,7 +72,26 @@
     }
   ],
   "items": [],
-  "decor": [],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 220,
+      "y": 872,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 60,
+      "y": 892,
+      "w": 130,
+      "h": 28,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    }
+  ],
   "color": "#12161c",
   "ceilings": [],
   "movers": [],
@@ -79,5 +105,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 595,
+      "y": 540
+    },
+    {
+      "x": 820,
+      "y": 780
+    }
+  ]
 }

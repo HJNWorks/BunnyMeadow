@@ -60,6 +60,24 @@
       "asset": "lantern"
     },
     {
+      "kind": "column",
+      "x": 530,
+      "y": 510,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "ch2_outer"
+    },
+    {
+      "kind": "lantern",
+      "x": 650,
+      "y": 582,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_outer"
+    },
+    {
       "kind": "moonDoor",
       "x": 1195,
       "y": 565,
@@ -133,11 +151,30 @@
           "w": 120,
           "h": 40,
           "asset": "ground"
+        },
+        {
+          "x": 520,
+          "y": 630,
+          "w": 170,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
-      "enemies": [],
-      "items": [],
+      "enemies": [
+        {
+          "id": "dust_mite",
+          "x": 660,
+          "y": 780
+        }
+      ],
+      "items": [
+        {
+          "id": "star_grit",
+          "x": 605,
+          "y": 595
+        }
+      ],
       "decor": [
         {
           "kind": "moonDoor",
@@ -165,13 +202,44 @@
           "h": 48,
           "rotation": 0,
           "asset": "lantern"
+        },
+        {
+          "kind": "column",
+          "x": 530,
+          "y": 510,
+          "w": 36,
+          "h": 120,
+          "asset": "hedge",
+          "env": "ch2_outer"
+        },
+        {
+          "kind": "lantern",
+          "x": 650,
+          "y": 582,
+          "w": 28,
+          "h": 48,
+          "asset": "lantern",
+          "env": "ch2_outer"
         }
       ],
       "color": "#151b2e",
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 440,
+          "y": 740
+        },
+        {
+          "x": 575,
+          "y": 595
+        },
+        {
+          "x": 635,
+          "y": 595
+        }
+      ]
     },
     "chunk_ch2_outer_b": {
       "id": "chunk_ch2_outer_b",
@@ -193,6 +261,20 @@
           "h": 24,
           "surface": "slick",
           "asset": "ice"
+        },
+        {
+          "x": 200,
+          "y": 560,
+          "w": 140,
+          "h": 24,
+          "asset": "ground"
+        },
+        {
+          "x": 680,
+          "y": 540,
+          "w": 160,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [
@@ -212,7 +294,13 @@
           "y": 760
         }
       ],
-      "items": [],
+      "items": [
+        {
+          "id": "mooncake",
+          "x": 760,
+          "y": 505
+        }
+      ],
       "decor": [
         {
           "kind": "moonDoor",
@@ -249,7 +337,20 @@
         }
       ],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 270,
+          "y": 520
+        },
+        {
+          "x": 520,
+          "y": 500
+        },
+        {
+          "x": 760,
+          "y": 470
+        }
+      ]
     },
     "chunk_ch2_outer_g": {
       "id": "chunk_ch2_outer_g",
@@ -307,10 +408,23 @@
           "w": 120,
           "h": 40,
           "asset": "ground"
+        },
+        {
+          "x": 520,
+          "y": 360,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
-      "enemies": [],
+      "enemies": [
+        {
+          "id": "frost_wisp",
+          "x": 600,
+          "y": 520
+        }
+      ],
       "items": [
         {
           "id": "mooncake",
@@ -351,7 +465,20 @@
       "ceilings": [],
       "movers": [],
       "hazards": [],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 110,
+          "y": 700
+        },
+        {
+          "x": 595,
+          "y": 320
+        },
+        {
+          "x": 740,
+          "y": 540
+        }
+      ]
     }
   }
 }

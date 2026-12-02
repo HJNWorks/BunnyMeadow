@@ -151,6 +151,13 @@
           "h": 24,
           "asset": "ground",
           "dim": true
+        },
+        {
+          "x": 450,
+          "y": 560,
+          "w": 140,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -221,7 +228,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 520,
+          "y": 520
+        },
+        {
+          "x": 790,
+          "y": 710
+        }
+      ]
     },
     "chunk_ch2_wells_b": {
       "id": "chunk_ch2_wells_b",
@@ -257,6 +273,13 @@
           "h": 24,
           "asset": "ground",
           "dim": true
+        },
+        {
+          "x": 350,
+          "y": 510,
+          "w": 150,
+          "h": 24,
+          "asset": "ground"
         }
       ],
       "walls": [],
@@ -277,6 +300,11 @@
           "id": "mooncake",
           "x": 340,
           "y": 740
+        },
+        {
+          "id": "mooncake",
+          "x": 425,
+          "y": 475
         }
       ],
       "decor": [
@@ -320,7 +348,16 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 425,
+          "y": 440
+        },
+        {
+          "x": 580,
+          "y": 710
+        }
+      ]
     },
     "chunk_ch2_wells_g": {
       "id": "chunk_ch2_wells_g",
@@ -349,6 +386,14 @@
           "w": 480,
           "h": 60,
           "asset": "ground"
+        },
+        {
+          "x": 250,
+          "y": 450,
+          "w": 140,
+          "h": 24,
+          "asset": "ground",
+          "dim": true
         }
       ],
       "walls": [],
@@ -419,7 +464,20 @@
           "current": 0
         }
       ],
-      "carrots": []
+      "carrots": [
+        {
+          "x": 100,
+          "y": 590
+        },
+        {
+          "x": 320,
+          "y": 410
+        },
+        {
+          "x": 660,
+          "y": 710
+        }
+      ]
     }
   }
 }

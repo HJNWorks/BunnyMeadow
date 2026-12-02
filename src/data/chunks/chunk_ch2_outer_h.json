@@ -18,6 +18,13 @@
       "h": 24,
       "surface": "slick",
       "asset": "ice"
+    },
+    {
+      "x": 260,
+      "y": 480,
+      "w": 160,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [
@@ -30,7 +37,13 @@
       "hidden": true
     }
   ],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "frost_wisp",
+      "x": 650,
+      "y": 630
+    }
+  ],
   "items": [],
   "decor": [
     {
@@ -77,5 +90,14 @@
     }
   ],
   "hazards": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 340,
+      "y": 440
+    },
+    {
+      "x": 840,
+      "y": 710
+    }
+  ]
 }

@@ -32,6 +32,13 @@
         "regrow": 1.6
       },
       "asset": "skin"
+    },
+    {
+      "x": 640,
+      "y": 620,
+      "w": 150,
+      "h": 22,
+      "asset": "ground"
     }
   ],
   "walls": [],
@@ -42,8 +49,33 @@
       "y": 924
     }
   ],
-  "items": [],
-  "decor": [],
+  "items": [
+    {
+      "id": "dew",
+      "x": 715,
+      "y": 585
+    }
+  ],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 260,
+      "y": 872,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 80,
+      "y": 892,
+      "w": 140,
+      "h": 28,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    }
+  ],
   "color": "#12161c",
   "ceilings": [],
   "movers": [],
@@ -57,5 +89,18 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 500,
+      "y": 790
+    },
+    {
+      "x": 685,
+      "y": 585
+    },
+    {
+      "x": 745,
+      "y": 585
+    }
+  ]
 }

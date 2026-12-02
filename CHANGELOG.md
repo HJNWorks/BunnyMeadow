@@ -137,6 +137,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- Chapter 2 map overhaul: rebuilt all three Cassia Wound stations from scratch to remove
+  copy-pasted layouts (restoring real healing bark and closing bark gates in Closing Gap,
+  plus cassia grubs and heartwood framing), and upgraded all 15 other Journey on Moon
+  stations with upper low-gravity balconies, branching rewards, carrot arcs, and biome decor.
+  All 18 Chapter 2 stations now pass the pad-top contrast check.
 - Chapter 3 map overhaul: redesigned all 13 West of Silver stations with distinct multi-tier
   layouts, optional high-road rewards, carrot trails, pickups, and biome decor. Removed the
   copy-paste between Blossom Rows and Green Fruit, gave Jade Mouths and Mass Above separate

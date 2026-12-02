@@ -25,11 +25,30 @@
       "w": 120,
       "h": 40,
       "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 630,
+      "w": 170,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
-  "enemies": [],
-  "items": [],
+  "enemies": [
+    {
+      "id": "dust_mite",
+      "x": 660,
+      "y": 780
+    }
+  ],
+  "items": [
+    {
+      "id": "star_grit",
+      "x": 605,
+      "y": 595
+    }
+  ],
   "decor": [
     {
       "kind": "moonDoor",
@@ -57,11 +76,42 @@
       "h": 48,
       "rotation": 0,
       "asset": "lantern"
+    },
+    {
+      "kind": "column",
+      "x": 530,
+      "y": 510,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "ch2_outer"
+    },
+    {
+      "kind": "lantern",
+      "x": 650,
+      "y": 582,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_outer"
     }
   ],
   "color": "#151b2e",
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 440,
+      "y": 740
+    },
+    {
+      "x": 575,
+      "y": 595
+    },
+    {
+      "x": 635,
+      "y": 595
+    }
+  ]
 }

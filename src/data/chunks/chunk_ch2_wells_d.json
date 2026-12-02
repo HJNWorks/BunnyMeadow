@@ -34,6 +34,14 @@
       "h": 24,
       "asset": "ground",
       "dim": true
+    },
+    {
+      "x": 400,
+      "y": 430,
+      "w": 150,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
     }
   ],
   "walls": [],
@@ -49,6 +57,11 @@
       "id": "well_silver",
       "x": 680,
       "y": 610
+    },
+    {
+      "id": "star_grit",
+      "x": 475,
+      "y": 395
     }
   ],
   "decor": [
@@ -119,5 +132,14 @@
       "current": 0
     }
   ],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 475,
+      "y": 360
+    },
+    {
+      "x": 680,
+      "y": 590
+    }
+  ]
 }

@@ -54,10 +54,23 @@
       "w": 120,
       "h": 40,
       "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 360,
+      "w": 150,
+      "h": 24,
+      "asset": "ground"
     }
   ],
   "walls": [],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "frost_wisp",
+      "x": 600,
+      "y": 520
+    }
+  ],
   "items": [
     {
       "id": "mooncake",
@@ -98,5 +111,18 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 110,
+      "y": 700
+    },
+    {
+      "x": 595,
+      "y": 320
+    },
+    {
+      "x": 740,
+      "y": 540
+    }
+  ]
 }
