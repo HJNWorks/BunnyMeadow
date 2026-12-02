@@ -8,7 +8,7 @@ Spine: [../STORY.md](../STORY.md). Folklore: [../LORE.md](../LORE.md). Path map:
 [../iterations/i7-w0-pool.md](../iterations/i7-w0-pool.md).
 
 Chapter 1 (Burrow to Moon) is playable end to end. Remaining walk length toward 18
-chunks and the Han moon collider stay later, not a numbered iteration.
+chunks stays later, not a numbered iteration. Han's moon is live (I12).
 
 Readers here are not assumed to have the codebase open.
 
@@ -179,7 +179,7 @@ levels, Guanghan. Fifteen. Burrow Eve stays lore and has none.
 ## Code later (not this lock)
 
 - Remaining palace walk toward 18 chunks.
-- Han moon collider remains a separate TODO ([chapters.md](chapters.md)).
+- Han's moon is live (I12, [chapters.md](chapters.md)).
 
 ## Build waves
 

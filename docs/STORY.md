@@ -156,7 +156,7 @@ Mei offers a mooncake and a promise: every full moon the burrow will look up and
 
 Chang'e keeps the gift. The crane carries Yue and the kits home. Mei does not ride that crane. She jumps onto Han's grown moon. That landing is the inner gate into lunar country beyond the palace. Guanghan is already on the moon. Han's moon is not first arrival from Earth.
 
-Today the grown moon is visual only. Exit is still the four epilogue cards. Chapter 2 unlocks when `moon_guanghan` is cleared. Later: collider. Jump after the gift beat.
+Live since I12: after Han settles, his moon drifts to its rest above the court and the four cards play as the gift beat. The burrow exit goes away. Landing on the moon clears `moon_guanghan` and opens Chapter 2. A fall on the way does not wake Han again.
 
 ### Epilogue (Chapter 1)
 

@@ -37,7 +37,7 @@ Chapter 2 uses `Story-Background-ch2.webp`. Chapter 3 uses `Story-Background-ch3
 Worlds are nodes. Expanding a live
 world shows its stations. Locked later worlds stay visible as dim nodes.
 
-Path progress (Chapter 1): Worlds 1–4 each expose three clearable stations (two platformers + boss or chase). Guanghan unlocks after Closing Gale. Next world (and the moon) unlock only after that world's last station is cleared. Saves that cleared W1 2/2 before Cart Chase remain on World 1 until Cart is done. Chapter 2 unlocks when `moon_guanghan` is cleared. Han's moon stays visual.
+Path progress (Chapter 1): Worlds 1–4 each expose three clearable stations (two platformers + boss or chase). Guanghan unlocks after Closing Gale. Next world (and the moon) unlock only after that world's last station is cleared. Saves that cleared W1 2/2 before Cart Chase remain on World 1 until Cart is done. Chapter 2 unlocks when `moon_guanghan` is cleared, by landing on Han's moon.
 
 ### Chapter 1 — Burrow to Moon (live)
 
@@ -89,7 +89,7 @@ Unlocks Soft Paths when Soft Paws is cleared. Station ids are stored in `progres
 
 | Level | Env | Teach | Exit | Status |
 | --- | --- | --- | --- | --- |
-| M-1 Guanghan | moon | low gravity. Palace walk then Han court. Court AABB starts the fight | Gift beat. Yue and kits go home. Mei jumps Han's moon (today: epilogue cards). `MOON_RETURN` | live. 7 walk + 2 court |
+| M-1 Guanghan | moon | low gravity. Palace walk then Han court. Court AABB starts the fight | Gift beat. Yue and kits go home. Mei jumps Han's moon (live, I12). `MOON_RETURN` | live. 7 walk + 2 court |
 
 ### Chapter 2 — Journey on Moon (three stations per world)
 

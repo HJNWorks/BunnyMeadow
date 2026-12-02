@@ -33,8 +33,8 @@ Web playable after M2: **Meadow** and **Moon Tasks** (Night Watch + Hide and See
 Story milestones M0–M5 and web iterations I1–I10 are done. Story times are local only:
 station attempts, chapter sums, and a full-story total on the path Leaderboard.
 A global board and a persistence server come later. Current phase is
-desktop and store postponed. Remaining palace walk length toward 18 chunks and
-the Han moon collider are later, not a numbered iteration. Hub:
+desktop and store postponed. Remaining palace walk length toward 18 chunks is
+later, not a numbered iteration. Han's moon is live (I12). Hub:
 [story/chapter1-overhaul.md](story/chapter1-overhaul.md).
 Desktop and store milestones (M6–M8) stay postponed. See
 [iterations/README.md](iterations/README.md).
@@ -435,6 +435,6 @@ any local commands run on Windows.
 
 ## Suggested next coding session
 
-Web iterations I1–I10 are done. Remaining palace walk length toward 18 chunks and
-the Han moon collider stay later, not a numbered iteration. Desktop milestone
+Web iterations I1–I10 are done. Remaining palace walk length toward 18 chunks stays
+later, not a numbered iteration. Han's moon is live (I12). Desktop milestone
 [M6](#m6--desktop-shell) stays postponed.
