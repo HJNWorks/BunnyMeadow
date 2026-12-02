@@ -263,6 +263,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
+- Endless bamboo tier 3 and osmanthus tier 5 held a gap no jump clears. The middle pad moved
+  closer.
 - The dev map writer (`/__bm/write`) accepts requests from the dev server's own page on
   this machine only. Any website could post to it before.
 - The commitlint config is `commitlint.config.mjs`, which the pull request check requires.

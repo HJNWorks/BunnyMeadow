@@ -25,3 +25,13 @@ in general: playstyle variability optimization problem
 evil Mei as hidden boss on first map
 
 lantern mobs?
+
+## Backlog from the release track (2026-12-02)
+
+Moved here by the author, not dropped. See [the spec](superpowers/specs/2026-12-01-release-track-design.md).
+
+- Real-phone check for touch controls (PR #6, I11): `npm run dev -- --host`, open the Network
+  address on a phone. Thumb reach, no scroll or zoom, the notch side. Emulated tests pass.
+- Native read of the German and Chinese copy added by the release track:
+  `ach.CH2_CLEAR.*`, `ach.CH3_CLEAR.*`, `title.save.backedUp`, `title.save.protected`
+  (merged), `touch.left`, `touch.right`, `touch.turn` (PR #6).
