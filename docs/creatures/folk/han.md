@@ -39,9 +39,10 @@ Shards spawn off the body along each ray so a ledge does not eat them:
   crack and fall after 5 s of contact (thin ledges are stone even if an overlay omitted
   `break`). A beam is queued again when this stage begins.
 - 0: Han is pulled into an inward spiral at his last position. An outward spiral grows a
-  large moon there (visual only, not a solid). Then settled. Exit and the four epilogue
-  cards are unchanged. Later: the moon is a contact pad. Jumping it unlocks Chapter 2
-  ([../../story/chapters.md](../../story/chapters.md)). It is not an Earth-to-moon portal.
+  large moon there. Then settled. The moon drifts to its rest (`boss.moonPad`), the four
+  epilogue cards play, and the burrow exit goes away. Mei stands on the moon to clear the
+  station and open Chapter 2 ([../../story/chapters.md](../../story/chapters.md)). It is
+  not an Earth-to-moon portal.
 
 Frost and star fans fire in short bursts, then rest about three times as long as
 the old volley cadence so Mei has a gap to eat and dash. Counts per fan are

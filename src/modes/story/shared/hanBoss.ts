@@ -1,6 +1,8 @@
 import Phaser from "phaser"
 import { getAudio } from "../../../core/audio"
 import { fireRadialShot } from "./enemyKit"
+import { HAN_MOON_HALF, HAN_MOON_TOP } from "./jumpModel"
+import { landsOn } from "./landing"
 
 const HEARTS = 5
 export const HAN_WARMTH = 5.0
@@ -105,6 +107,8 @@ export class HanFight {
   needed = HEARTS
   warmth = 0
   settled = false
+  /** The moon has reached its rest and holds Mei. */
+  moonReady = false
   private frostCd = 0.35
   private starCd = 0.7
   private frostIndex = 0
@@ -909,6 +913,42 @@ export class HanFight {
     this.moon.setPosition(this.settleX, this.settleY)
     this.moon.setDisplaySize(200 * scale, 200 * scale)
     this.moon.setAlpha(Math.min(1, 0.35 + scale))
+  }
+
+  /** After settling: the moon drifts to its rest, then holds Mei like a pad. */
+  restMoon(x: number, y: number, done: () => void): void {
+    const moon = this.moon
+    if (!moon) {
+      done()
+      return
+    }
+    const land = (): void => {
+      this.settleX = x
+      this.settleY = y
+      moon.setPosition(x, y)
+      this.scene.physics.add.existing(moon, true)
+      const body = moon.body as Phaser.Physics.Arcade.StaticBody
+      body.setSize(HAN_MOON_HALF * 2, 24, false)
+      body.setOffset(moon.width / 2 - HAN_MOON_HALF, moon.height / 2 - HAN_MOON_TOP)
+      this.platforms.add(moon)
+      this.moonReady = true
+      done()
+    }
+    if (this.reducedMotion) {
+      land()
+      return
+    }
+    this.scene.tweens.add({ targets: moon, x, y, duration: 1400, ease: "Sine.easeInOut", onComplete: land })
+  }
+
+  /** True while Mei stands on the rested moon. */
+  takeLanding(): boolean {
+    if (!this.moonReady || !this.moon) {
+      return false
+    }
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    const feet = { x: this.player.x, bottom: body.bottom, onFloor: body.blocked.down }
+    return landsOn(feet, { x: this.moon.x, top: this.moon.y - HAN_MOON_TOP, half: HAN_MOON_HALF })
   }
 
   private finishSettle(): void {

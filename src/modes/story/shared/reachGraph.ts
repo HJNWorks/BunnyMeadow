@@ -12,6 +12,8 @@ import { poolsOf, type StoryLevelDef } from "../levels"
 import { EXIT_CONTACT, EXIT_HOLE } from "./contactSizes"
 import {
   feltGravity,
+  HAN_MOON_HALF,
+  HAN_MOON_TOP,
   JUMP,
   LOW_GRAVITY,
   MEI_BODY,
@@ -104,6 +106,11 @@ export function buildReachWorld(def: StoryLevelDef): ReachWorld {
     chime: rect.asset === "chime",
   }))
   level.movers.forEach((mover, index) => pads.push(...moverPads(mover, index)))
+  // Guanghan ends on Han's grown moon, not at the burrow (finale after he settles).
+  const moonPad = def.boss?.kind === "han" && def.boss.moonPad ? assembler.worldPoint(level, def.boss.moonPad) : null
+  if (moonPad) {
+    pads.push({ id: "hanMoon", x: moonPad.x - HAN_MOON_HALF, y: moonPad.y - HAN_MOON_TOP, w: HAN_MOON_HALF * 2, h: 24, solid: true, floor: true })
+  }
   def.ride?.waypoints.forEach((point, index) => {
     const at = assembler.worldPoint(level, point)
     const ride = def.ride!
@@ -139,8 +146,12 @@ export function buildReachWorld(def: StoryLevelDef): ReachWorld {
       return feltGravity(t === null ? scale : stairGravityScale(t))
     },
     spawn: def.playerSpawn,
-    exit: portalAt ? { x: portalAt.x, y: portalAt.y - 20 } : assembler.worldPoint(level, def.exit),
-    portal: portalAt ? { dx: 56, dy: 72 } : undefined,
+    exit: moonPad
+      ? { x: moonPad.x, y: moonPad.y - HAN_MOON_TOP - 8 }
+      : portalAt
+        ? { x: portalAt.x, y: portalAt.y - 20 }
+        : assembler.worldPoint(level, def.exit),
+    portal: moonPad ? { dx: HAN_MOON_HALF, dy: 6 } : portalAt ? { dx: 56, dy: 72 } : undefined,
   }
 }
 

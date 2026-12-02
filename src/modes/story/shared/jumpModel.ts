@@ -21,6 +21,10 @@ export const JUMP = {
   maxVy: 900,
 } as const
 
+/** Han's grown moon: its top sits this far above its centre, and Mei stands within HALF of it. */
+export const HAN_MOON_TOP = 92
+export const HAN_MOON_HALF = 70
+
 /** `physics.arcade.gravity.y` in main.ts. */
 export const WORLD_GRAVITY = 1400
 export const LOW_GRAVITY = 0.42
