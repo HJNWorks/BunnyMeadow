@@ -500,6 +500,10 @@ export class StoryScene extends Phaser.Scene {
   private oldFace: OldFaceFight | null = null
   private chunkOrigins: number[] = []
   private epilogueStep = 0
+  private afterEpilogue: (() => void) | null = null
+  /** Guanghan after Han settles: his moon drifts, the gift beat plays, then Mei jumps on. */
+  private moonPhase: "none" | "drift" | "cards" | "jump" = "none"
+  private lastGround: { x: number; y: number } | null = null
   private stumbled = false
   private epilogueLines: string[] = []
   private finalePhase: "speech" | "spiral" | null = null
@@ -618,6 +622,9 @@ export class StoryScene extends Phaser.Scene {
     this.cartFlagSprite = null
     this.foxResetOnRespawn = false
     this.runMs = 0
+    this.moonPhase = "none"
+    this.lastGround = null
+    this.afterEpilogue = null
     this.physics.world.isPaused = false
 
     this.style = document.createElement("style")
@@ -1939,6 +1946,11 @@ export class StoryScene extends Phaser.Scene {
   }
 
   private retryStation(): void {
+    // Han stays settled: a fall on the way to his moon is not a new fight.
+    if (this.level.boss?.kind === "han" && this.han?.settled) {
+      this.respawn()
+      return
+    }
     if (this.level.boss?.kind === "han" || this.level.boss?.kind === "still") {
       this.scene.restart({
         levelId: this.levelId,
@@ -2305,7 +2317,7 @@ export class StoryScene extends Phaser.Scene {
     }
     if (this.level.boss.kind === "han") {
       this.hud.bossHits.hidden = true
-      if (!this.han || !this.inHanCourt()) {
+      if (!this.han || this.han.settled || !this.inHanCourt()) {
         this.hud.hanHearts.hidden = true
         return
       }
@@ -2906,7 +2918,7 @@ export class StoryScene extends Phaser.Scene {
         this.hurt({ amount: 2 })
       }
       if (!wasSettled && this.han.settled) {
-        this.hud.objective.textContent = t("story.exit.open")
+        this.hud.objective.textContent = t("story.han.moonObjective")
         getAudio().playMusic("moon")
         this.syncBossHits()
       }
@@ -3125,7 +3137,52 @@ export class StoryScene extends Phaser.Scene {
     this.hud.ledgerContinue.focus()
   }
 
-  private showEpilogue(): void {
+  private tickHanMoon(): void {
+    if (!this.han || this.editorMode === "build") {
+      return
+    }
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    if (body.blocked.down && this.inHanCourt()) {
+      this.lastGround = { x: this.player.x, y: this.player.y }
+      // On the way to the moon, a fall comes back to the last footing in the court.
+      if (this.moonPhase === "jump") {
+        this.checkpoint = { ...this.lastGround }
+      }
+    }
+    if (this.han.settled && this.moonPhase === "none") {
+      this.beginMoonBeat(this.han)
+    }
+    if (this.moonPhase === "jump" && this.han.takeLanding()) {
+      void this.finishStation()
+    }
+  }
+
+  private beginMoonBeat(han: HanFight): void {
+    this.moonPhase = "drift"
+    this.setExitEnabled(false)
+    const pad = this.level.boss?.moonPad
+    const x = pad ? (this.chunkOrigins[pad.chunk] ?? pad.chunk * 960) + pad.x : han.sprite.x
+    const y = pad ? pad.y : han.sprite.y
+    han.restMoon(x, y, () => {
+      if (this.won || this.leaving) {
+        return
+      }
+      this.moonPhase = "cards"
+      this.inDialogue = true
+      this.player.setVelocity(0, 0)
+      this.physics.world.isPaused = true
+      this.showEpilogue(() => {
+        this.inDialogue = false
+        this.physics.world.isPaused = false
+        this.moonPhase = "jump"
+        this.checkpoint = this.lastGround ? { ...this.lastGround } : { x: this.player.x, y: this.player.y }
+        this.hud.objective.textContent = t("story.han.moonObjective")
+      })
+    })
+  }
+
+  private showEpilogue(after?: () => void): void {
+    this.afterEpilogue = after ?? null
     this.epilogueLines = [
       t("story.epilogue.0"),
       t("story.epilogue.1"),
@@ -3143,6 +3200,12 @@ export class StoryScene extends Phaser.Scene {
     this.epilogueStep += 1
     if (this.epilogueStep >= this.epilogueLines.length) {
       this.hud.epilogue.hidden = true
+      const after = this.afterEpilogue
+      this.afterEpilogue = null
+      if (after) {
+        after()
+        return
+      }
       this.leaveToWorldMap()
       return
     }
@@ -3185,6 +3248,13 @@ export class StoryScene extends Phaser.Scene {
       }
       return
     }
+    await this.finishStation()
+  }
+
+  private async finishStation(): Promise<void> {
+    if (this.won || this.lost || this.leaving) {
+      return
+    }
     this.won = true
     if (this.level.boss?.kind === "old_face") {
       this.oldFace?.speakRefused()
@@ -3222,14 +3292,16 @@ export class StoryScene extends Phaser.Scene {
       // Keep the win overlay available even if save fails.
     }
 
-    if (this.level.epilogue) {
+    if (this.level.epilogue && this.moonPhase === "none") {
       this.showEpilogue()
       return
     }
 
     this.hud.title.textContent = t("story.win.title")
     this.hud.message.textContent =
-      this.level.id === "w0_controls"
+      this.moonPhase === "jump"
+        ? t("story.win.moon")
+        : this.level.id === "w0_controls"
         ? t("story.win.w0")
         : this.level.id === "w1_3_cart_chase"
           ? t("story.win.w1")
@@ -3291,6 +3363,7 @@ export class StoryScene extends Phaser.Scene {
     this.tickHeartCakeRespawns()
     this.syncItemTray()
     this.han?.tryEatCake()
+    this.tickHanMoon()
     this.stillFight?.tryEatCake()
 
     for (const hit of updateMovers(this.movers, this.player, dt)) {

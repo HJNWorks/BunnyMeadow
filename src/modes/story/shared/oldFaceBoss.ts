@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { landsOn } from "./landing"
 
 /**
  * The pool seal's old face. One body, two poses. Mei cannot hurt it.
@@ -260,11 +261,8 @@ export class OldFaceFight {
     }
     const body = this.player.body as Phaser.Physics.Arcade.Body
     const top = this.seal.y - this.seal.displayHeight * 0.45
-    const onIt =
-      body.blocked.down &&
-      Math.abs(this.player.x - this.seal.x) < 70 &&
-      Math.abs(body.bottom - top) < 18
-    if (!onIt) {
+    const feet = { x: this.player.x, bottom: body.bottom, onFloor: body.blocked.down }
+    if (!landsOn(feet, { x: this.seal.x, top, half: 70 })) {
       return false
     }
     this.boarded = true

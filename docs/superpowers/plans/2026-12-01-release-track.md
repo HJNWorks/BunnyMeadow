@@ -1024,19 +1024,21 @@ paintings to `public/*.webp`; move `MoonRabbit` to `docs/`; modify `mapArt.ts`, 
 **Files:** modify `hanBoss.ts`, `levels.ts` (`boss.moonPad?: { x: number; y: number }`),
 `moon_guanghan.json`; create `shared/landing.ts`, `landing.test.ts`.
 **Interfaces:** `landsOn(feet, top, halfWidth, vy): boolean`, shared with `oldFaceBoss.ts`;
-`HanFight.moonReady: boolean`, `HanFight.takeLanding(): boolean`.
+`HanFight.moonReady: boolean`, `HanFight.takeLanding(): boolean`, `HanFight.restMoon(x, y, done)`.
 
-- [ ] Tests for `landsOn`: from above, rising through, beside, below. Old Face behaves as before.
-- [ ] `moonPad` is reachable from the court floor by the PR 2 reach model.
+- [x] Tests for `landsOn`: from above, rising through, beside, below. Old Face behaves as before.
+- [x] `moonPad` is reachable from the court floor by the PR 2 reach model.
 
 ### Task 14: Finale flow
 
 **Files:** modify `StoryScene.ts`, i18n, `voices.json`, STORY, WORLDS, chapters, chapter1-overhaul,
 LORE, `creatures/folk/han.md`, `universe/environments/moon.md`.
 
-- [ ] Order: settle, drift, four cards, control, landing, win. Burrow exit off after settling.
-- [ ] `retryStation` and `respawn` keep a settled Han. Leaving early does not clear the station.
-- [ ] Smoke drives it: settle Han through `__bmGame`, finish the cards, fall once, land, expect
+- [x] Order: settle, drift, four cards, control, landing, win. Burrow exit off after settling.
+- [x] `retryStation` and `respawn` keep a settled Han. Leaving early does not clear the station. Found by
+  the test: with reduced motion the cards could start before Mei touched the court, so the respawn
+  point stayed at the station start. It now follows her last footing in the court.
+- [x] Smoke drives it: settle Han through `__bmGame`, finish the cards, fall once, land, expect
   `moon_guanghan` cleared and Chapter 2 open. Repeat with reduced motion. Editor Play does not save.
 
 ## PR 6: readability and West Pool (I13) — `feat/lunar-readability`
