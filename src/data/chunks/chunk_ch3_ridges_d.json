@@ -2,18 +2,115 @@
   "id": "chunk_ch3_ridges_d",
   "width": 960,
   "height": 1080,
-  "groundY": 700,
+  "groundY": 730,
   "platforms": [
-    { "x": 0, "y": 700, "w": 200, "h": 64, "asset": "ground" },
-    { "x": 320, "y": 640, "w": 140, "h": 36, "asset": "ground" },
-    { "x": 376, "y": 480, "w": 48, "h": 14, "asset": "pin" },
-    { "x": 560, "y": 600, "w": 140, "h": 36, "asset": "ground" },
-    { "x": 820, "y": 460, "w": 140, "h": 64, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 730,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 280,
+      "y": 760,
+      "w": 150,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 530,
+      "y": 740,
+      "w": 160,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 340,
+      "y": 430,
+      "w": 130,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 560,
+      "y": 390,
+      "w": 120,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 470,
+      "y": 560,
+      "w": 54,
+      "h": 14,
+      "asset": "pin"
+    },
+    {
+      "x": 700,
+      "y": 340,
+      "w": 80,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 610,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 820,
+      "y": 490,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
-  "walls": [],
+  "walls": [
+    {
+      "x": 220,
+      "y": 400,
+      "w": 36,
+      "h": 250,
+      "asset": "cliff"
+    }
+  ],
   "ceilings": [],
-  "enemies": [{ "id": "copper_sentry", "x": 400, "y": 460 }],
-  "items": [],
+  "enemies": [
+    {
+      "id": "copper_sentry",
+      "x": 495,
+      "y": 540
+    },
+    {
+      "id": "copper_sentry",
+      "x": 735,
+      "y": 320
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 620,
+      "y": 355
+    }
+  ],
+  "carrots": [
+    {
+      "x": 405,
+      "y": 390
+    },
+    {
+      "x": 590,
+      "y": 355
+    },
+    {
+      "x": 650,
+      "y": 355
+    }
+  ],
   "decor": [],
   "hazards": [],
   "color": "#efe5d0"

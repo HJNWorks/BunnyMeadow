@@ -4,18 +4,114 @@
   "height": 1080,
   "groundY": 920,
   "platforms": [
-    { "x": 0, "y": 920, "w": 960, "h": 64, "asset": "ground" },
-    { "x": 300, "y": 848, "w": 24, "h": 72, "asset": "trunk" },
-    { "x": 248, "y": 872, "w": 80, "h": 16, "asset": "branch" },
-    { "x": 220, "y": 820, "w": 184, "h": 28, "asset": "blossom" },
-    { "x": 640, "y": 760, "w": 24, "h": 160, "asset": "trunk" },
-    { "x": 560, "y": 820, "w": 80, "h": 16, "asset": "branch" },
-    { "x": 560, "y": 732, "w": 184, "h": 28, "asset": "blossom" }
+    {
+      "x": 0,
+      "y": 920,
+      "w": 360,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 270,
+      "y": 820,
+      "w": 24,
+      "h": 100,
+      "asset": "trunk"
+    },
+    {
+      "x": 205,
+      "y": 850,
+      "w": 80,
+      "h": 16,
+      "asset": "branch"
+    },
+    {
+      "x": 185,
+      "y": 792,
+      "w": 190,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 540,
+      "y": 920,
+      "w": 180,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 620,
+      "y": 740,
+      "w": 24,
+      "h": 180,
+      "asset": "trunk"
+    },
+    {
+      "x": 550,
+      "y": 810,
+      "w": 80,
+      "h": 16,
+      "asset": "branch"
+    },
+    {
+      "x": 530,
+      "y": 712,
+      "w": 200,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 800,
+      "y": 650,
+      "w": 160,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 870,
+      "y": 678,
+      "w": 24,
+      "h": 242,
+      "asset": "trunk"
+    },
+    {
+      "x": 800,
+      "y": 920,
+      "w": 160,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
-  "enemies": [],
-  "items": [],
+  "enemies": [
+    {
+      "id": "azure_bird",
+      "x": 580,
+      "y": 580
+    }
+  ],
+  "items": [
+    {
+      "id": "osmanthus_blossom",
+      "x": 880,
+      "y": 615
+    }
+  ],
+  "carrots": [
+    {
+      "x": 280,
+      "y": 750
+    },
+    {
+      "x": 455,
+      "y": 710
+    },
+    {
+      "x": 630,
+      "y": 670
+    }
+  ],
   "decor": [],
   "hazards": [],
   "color": "#f3e6dc"

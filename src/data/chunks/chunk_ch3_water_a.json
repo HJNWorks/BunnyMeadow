@@ -4,18 +4,81 @@
   "height": 1080,
   "groundY": 860,
   "platforms": [
-    { "x": 0, "y": 860, "w": 360, "h": 64, "asset": "ground" },
-    { "x": 440, "y": 860, "w": 120, "h": 40, "asset": "ground" },
-    { "x": 620, "y": 872, "w": 100, "h": 16, "asset": "reed", "break": { "profile": "reed", "hp": 0.15, "sources": ["stand"], "regrow": 2 } },
-    { "x": 780, "y": 850, "w": 120, "h": 40, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 860,
+      "w": 320,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 840,
+      "w": 130,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 610,
+      "y": 868,
+      "w": 100,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 580,
+      "y": 730,
+      "w": 120,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 780,
+      "y": 820,
+      "w": 150,
+      "h": 40,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [],
   "items": [],
+  "carrots": [
+    {
+      "x": 475,
+      "y": 790
+    },
+    {
+      "x": 615,
+      "y": 690
+    },
+    {
+      "x": 665,
+      "y": 690
+    },
+    {
+      "x": 855,
+      "y": 770
+    }
+  ],
   "decor": [],
   "hazards": [
-    { "kind": "water", "x": 360, "y": 900, "w": 600, "h": 180 }
+    {
+      "kind": "water",
+      "x": 320,
+      "y": 900,
+      "w": 640,
+      "h": 180
+    }
   ],
   "color": "#ece2cc"
 }

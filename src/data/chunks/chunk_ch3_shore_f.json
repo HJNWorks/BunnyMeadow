@@ -4,23 +4,121 @@
   "height": 1080,
   "groundY": 760,
   "platforms": [
-    { "x": 120, "y": 680, "w": 100, "h": 36, "asset": "ground" },
-    { "x": 360, "y": 760, "w": 100, "h": 36, "asset": "ground" },
-    { "x": 580, "y": 700, "w": 100, "h": 36, "asset": "ground" },
-    { "x": 800, "y": 760, "w": 160, "h": 64, "asset": "ground" }
+    {
+      "x": 90,
+      "y": 700,
+      "w": 110,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 290,
+      "y": 620,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 320,
+      "y": 800,
+      "w": 120,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 720,
+      "w": 110,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 510,
+      "y": 540,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 740,
+      "y": 760,
+      "w": 220,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [
-    { "id": "mirror_mote", "x": 530, "y": 640 }
+    {
+      "id": "mirror_mote",
+      "x": 240,
+      "y": 720
+    },
+    {
+      "id": "mirror_mote",
+      "x": 660,
+      "y": 650
+    }
   ],
-  "items": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 565,
+      "y": 505
+    }
+  ],
+  "carrots": [
+    {
+      "x": 345,
+      "y": 580
+    },
+    {
+      "x": 440,
+      "y": 560
+    },
+    {
+      "x": 660,
+      "y": 720
+    }
+  ],
   "decor": [
-    { "kind": "reflection", "x": 60, "y": 760, "w": 100, "h": 36, "asset": "reflection", "env": "ch3_shore" },
-    { "kind": "reflection", "x": 340, "y": 680, "w": 100, "h": 36, "asset": "reflection", "env": "ch3_shore" }
+    {
+      "kind": "reflection",
+      "x": 180,
+      "y": 850,
+      "w": 120,
+      "h": 24,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 450,
+      "y": 860,
+      "w": 120,
+      "h": 24,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 620,
+      "y": 850,
+      "w": 110,
+      "h": 24,
+      "asset": "ground",
+      "env": "ch3_shore"
+    }
   ],
   "hazards": [
-    { "kind": "water", "x": 0, "y": 900, "w": 800, "h": 180 }
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 740,
+      "h": 180
+    }
   ],
-  "color": "#efe4cf"
+  "color": "#ece2cc"
 }

@@ -2,20 +2,91 @@
   "id": "chunk_ch3_ridges_g",
   "width": 960,
   "height": 1080,
-  "groundY": 700,
+  "groundY": 680,
   "platforms": [
-    { "x": 0, "y": 680, "w": 160, "h": 36, "asset": "ground" },
-    { "x": 416, "y": 500, "w": 48, "h": 14, "asset": "pin" },
-    { "x": 780, "y": 640, "w": 180, "h": 64, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 670,
+      "w": 150,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 430,
+      "w": 130,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 610,
+      "y": 480,
+      "w": 54,
+      "h": 14,
+      "asset": "pin"
+    },
+    {
+      "x": 770,
+      "y": 640,
+      "w": 190,
+      "h": 64,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "movers": [
-    { "x": 260, "y": 660, "w": 140, "h": 28, "axis": "x", "amplitude": 80, "speed": 0.9, "phase": 0.25, "kind": "cloud" },
-    { "x": 520, "y": 620, "w": 140, "h": 28, "axis": "x", "amplitude": 100, "speed": 0.9, "phase": 0.75, "kind": "cloud" }
+    {
+      "x": 220,
+      "y": 630,
+      "w": 135,
+      "h": 28,
+      "axis": "y",
+      "amplitude": 95,
+      "speed": 1,
+      "phase": 0,
+      "kind": "cloud"
+    },
+    {
+      "x": 460,
+      "y": 640,
+      "w": 140,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 100,
+      "speed": 1.05,
+      "phase": 0.4,
+      "kind": "cloud"
+    }
   ],
-  "enemies": [{ "id": "copper_sentry", "x": 440, "y": 480 }],
-  "items": [],
+  "enemies": [
+    {
+      "id": "copper_sentry",
+      "x": 635,
+      "y": 460
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 475,
+      "y": 395
+    }
+  ],
+  "carrots": [
+    {
+      "x": 285,
+      "y": 500
+    },
+    {
+      "x": 445,
+      "y": 395
+    },
+    {
+      "x": 505,
+      "y": 395
+    }
+  ],
   "decor": [],
   "hazards": [],
   "color": "#efe5d0"

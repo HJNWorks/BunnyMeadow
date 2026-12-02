@@ -4,18 +4,85 @@
   "height": 1080,
   "groundY": 860,
   "platforms": [
-    { "x": 0, "y": 860, "w": 300, "h": 64, "asset": "ground" },
-    { "x": 820, "y": 820, "w": 140, "h": 40, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 860,
+      "w": 280,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 470,
+      "y": 610,
+      "w": 130,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 800,
+      "y": 800,
+      "w": 160,
+      "h": 40,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "movers": [
-    { "x": 400, "y": 830, "w": 110, "h": 36, "axis": "y", "amplitude": 80, "speed": 1.6, "phase": 0, "kind": "ford" },
-    { "x": 620, "y": 830, "w": 110, "h": 36, "axis": "y", "amplitude": 80, "speed": 1.6, "phase": 0.25, "kind": "ford" }
+    {
+      "x": 360,
+      "y": 780,
+      "w": 110,
+      "h": 34,
+      "axis": "y",
+      "amplitude": 110,
+      "speed": 1.5,
+      "phase": 0,
+      "kind": "ford"
+    },
+    {
+      "x": 620,
+      "y": 780,
+      "w": 110,
+      "h": 34,
+      "axis": "y",
+      "amplitude": 110,
+      "speed": 1.5,
+      "phase": 0.5,
+      "kind": "ford"
+    }
   ],
   "enemies": [],
-  "items": [],
+  "items": [
+    {
+      "id": "dew",
+      "x": 535,
+      "y": 575
+    }
+  ],
+  "carrots": [
+    {
+      "x": 415,
+      "y": 640
+    },
+    {
+      "x": 510,
+      "y": 575
+    },
+    {
+      "x": 560,
+      "y": 575
+    }
+  ],
   "decor": [],
-  "hazards": [{ "kind": "water", "x": 300, "y": 900, "w": 660, "h": 180 }],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 280,
+      "y": 900,
+      "w": 680,
+      "h": 180
+    }
+  ],
   "color": "#ece2cc"
 }

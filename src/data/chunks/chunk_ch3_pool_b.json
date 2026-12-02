@@ -4,17 +4,67 @@
   "height": 1080,
   "groundY": 860,
   "platforms": [
-    { "x": 40, "y": 710, "w": 160, "h": 28, "asset": "ground" },
-    { "x": 340, "y": 780, "w": 130, "h": 28, "asset": "ground" },
-    { "x": 600, "y": 860, "w": 320, "h": 64, "asset": "ground" }
+    {
+      "x": 40,
+      "y": 710,
+      "w": 160,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 340,
+      "y": 780,
+      "w": 130,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 600,
+      "y": 860,
+      "w": 320,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 690,
+      "y": 710,
+      "w": 140,
+      "h": 26,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "enemies": [],
   "items": [],
-  "decor": [],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 630,
+      "y": 836,
+      "w": 120,
+      "h": 24,
+      "asset": "rim",
+      "env": "ch3_pool"
+    },
+    {
+      "kind": "rim",
+      "x": 780,
+      "y": 836,
+      "w": 120,
+      "h": 24,
+      "asset": "rim",
+      "env": "ch3_pool"
+    }
+  ],
   "hazards": [
-    { "kind": "water", "x": 0, "y": 940, "w": 560, "h": 140 }
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 940,
+      "w": 560,
+      "h": 140
+    }
   ],
   "color": "#efe6d4"
 }

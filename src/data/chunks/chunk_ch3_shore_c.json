@@ -5,23 +5,37 @@
   "groundY": 820,
   "platforms": [
     {
-      "x": 180,
-      "y": 780,
-      "w": 120,
+      "x": 100,
+      "y": 750,
+      "w": 130,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 440,
-      "y": 760,
+      "x": 320,
+      "y": 680,
+      "w": 140,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 510,
+      "y": 570,
+      "w": 110,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 540,
+      "y": 770,
       "w": 100,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 820,
-      "y": 820,
-      "w": 140,
+      "x": 740,
+      "y": 800,
+      "w": 220,
       "h": 64,
       "asset": "ground"
     }
@@ -29,18 +43,55 @@
   "walls": [],
   "ceilings": [],
   "enemies": [],
-  "items": [],
-  "decor": [],
-  "hazards": [
+  "items": [
     {
-      "x": 0,
-      "y": 900,
-      "w": 820,
-      "h": 180,
-      "kind": "water"
+      "id": "mooncake",
+      "x": 565,
+      "y": 535
     }
   ],
-  "color": "#efe4cf",
-  "movers": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 265,
+      "y": 675
+    },
+    {
+      "x": 475,
+      "y": 605
+    },
+    {
+      "x": 670,
+      "y": 700
+    }
+  ],
+  "decor": [
+    {
+      "kind": "reflection",
+      "x": 240,
+      "y": 906,
+      "w": 140,
+      "h": 20,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 490,
+      "y": 906,
+      "w": 160,
+      "h": 20,
+      "asset": "ground",
+      "env": "ch3_shore"
+    }
+  ],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 740,
+      "h": 180
+    }
+  ],
+  "color": "#ece2cc"
 }

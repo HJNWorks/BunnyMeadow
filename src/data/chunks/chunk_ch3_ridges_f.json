@@ -4,17 +4,100 @@
   "height": 1080,
   "groundY": 760,
   "platforms": [
-    { "x": 0, "y": 760, "w": 260, "h": 64, "asset": "ground" },
-    { "x": 0, "y": 380, "w": 40, "h": 380, "asset": "cliff" }
+    {
+      "x": 0,
+      "y": 760,
+      "w": 250,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 0,
+      "y": 380,
+      "w": 40,
+      "h": 380,
+      "asset": "cliff"
+    },
+    {
+      "x": 780,
+      "y": 670,
+      "w": 180,
+      "h": 48,
+      "asset": "ground"
+    },
+    {
+      "x": 830,
+      "y": 500,
+      "w": 54,
+      "h": 14,
+      "asset": "pin"
+    }
   ],
   "walls": [],
   "ceilings": [],
   "movers": [
-    { "x": 360, "y": 720, "w": 140, "h": 28, "axis": "x", "amplitude": 90, "speed": 0.9, "phase": 0, "kind": "cloud" },
-    { "x": 640, "y": 680, "w": 140, "h": 28, "axis": "x", "amplitude": 90, "speed": 0.9, "phase": 0.5, "kind": "cloud" }
+    {
+      "x": 350,
+      "y": 720,
+      "w": 135,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 85,
+      "speed": 0.9,
+      "phase": 0,
+      "kind": "cloud"
+    },
+    {
+      "x": 580,
+      "y": 690,
+      "w": 135,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 85,
+      "speed": 0.95,
+      "phase": 0.5,
+      "kind": "cloud"
+    },
+    {
+      "x": 450,
+      "y": 560,
+      "w": 120,
+      "h": 26,
+      "axis": "y",
+      "amplitude": 80,
+      "speed": 1.1,
+      "phase": 0.2,
+      "kind": "cloud"
+    }
   ],
-  "enemies": [],
-  "items": [],
+  "enemies": [
+    {
+      "id": "copper_sentry",
+      "x": 855,
+      "y": 480
+    }
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 510,
+      "y": 450
+    }
+  ],
+  "carrots": [
+    {
+      "x": 410,
+      "y": 670
+    },
+    {
+      "x": 510,
+      "y": 500
+    },
+    {
+      "x": 640,
+      "y": 640
+    }
+  ],
   "decor": [],
   "hazards": [],
   "color": "#efe5d0"

@@ -4,13 +4,34 @@
   "world": 2,
   "index": 1,
   "name": "Stone Ford",
-  "chunks": ["chunk_ch3_water_a", "chunk_ch3_water_b", "chunk_ch3_water_c"],
-  "playerSpawn": { "x": 140, "y": 800 },
-  "moonPool": { "chunk": 1, "x": 870, "y": 780, "line": "Only the stones hold." },
-  "moonPools": [
-    { "chunk": 1, "x": 870, "y": 780, "line": "Only the stones hold." }
+  "chunks": [
+    "chunk_ch3_water_a",
+    "chunk_ch3_water_b",
+    "chunk_ch3_water_c"
   ],
-  "exit": { "chunk": 2, "x": 920, "y": 800 },
+  "playerSpawn": {
+    "x": 140,
+    "y": 800
+  },
+  "moonPool": {
+    "chunk": 1,
+    "x": 855,
+    "y": 780,
+    "line": "Only the stones hold."
+  },
+  "moonPools": [
+    {
+      "chunk": 1,
+      "x": 855,
+      "y": 780,
+      "line": "Only the stones hold."
+    }
+  ],
+  "exit": {
+    "chunk": 2,
+    "x": 900,
+    "y": 780
+  },
   "moonLine": "",
   "objective": "Nothing floats here. Trust only stone.",
   "env": "ch3_water",

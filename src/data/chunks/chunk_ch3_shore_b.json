@@ -5,23 +5,37 @@
   "groundY": 820,
   "platforms": [
     {
-      "x": 100,
-      "y": 800,
+      "x": 70,
+      "y": 760,
       "w": 140,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 380,
-      "y": 760,
+      "x": 310,
+      "y": 700,
+      "w": 130,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 480,
+      "y": 590,
+      "w": 130,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 780,
       "w": 120,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 660,
-      "y": 820,
-      "w": 300,
+      "x": 700,
+      "y": 800,
+      "w": 260,
       "h": 64,
       "asset": "ground"
     }
@@ -30,17 +44,48 @@
   "ceilings": [],
   "enemies": [],
   "items": [],
-  "decor": [],
-  "hazards": [
+  "carrots": [
     {
-      "x": 0,
-      "y": 900,
-      "w": 960,
-      "h": 180,
-      "kind": "water"
+      "x": 250,
+      "y": 690
+    },
+    {
+      "x": 515,
+      "y": 550
+    },
+    {
+      "x": 575,
+      "y": 550
     }
   ],
-  "color": "#efe4cf",
-  "movers": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "reflection",
+      "x": 210,
+      "y": 906,
+      "w": 130,
+      "h": 20,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 460,
+      "y": 906,
+      "w": 150,
+      "h": 20,
+      "asset": "ground",
+      "env": "ch3_shore"
+    }
+  ],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 0,
+      "y": 900,
+      "w": 700,
+      "h": 180
+    }
+  ],
+  "color": "#ece2cc"
 }
