@@ -26,11 +26,12 @@ Web playable after M2: **Meadow** and **Moon Tasks** (Night Watch + Hide and See
 | Web iteration I8 | done (meadow through river density) |
 | Web iteration I9 | done (festival + Cloud Stair) |
 | Web iteration I10 | done (Guanghan palace walk) |
+| Release track (I11 to I13) | done, not tagged: hygiene, test gates, load size, touch, Han's moon, readable pads ([spec](superpowers/specs/2026-12-01-release-track-design.md)) |
 | M6–M8 desktop + store | postponed to the end, after the web iterations |
 
 ## Current phase
 
-Story milestones M0–M5 and web iterations I1–I10 are done. Story times are local only:
+Story milestones M0–M5, web iterations I1–I10 and the release track (I11–I13) are done. Story times are local only:
 station attempts, chapter sums, and a full-story total on the path Leaderboard.
 A global board and a persistence server come later. Current phase is
 desktop and store postponed. Remaining palace walk length toward 18 chunks is
@@ -435,6 +436,6 @@ any local commands run on Windows.
 
 ## Suggested next coding session
 
-Web iterations I1–I10 are done. Remaining palace walk length toward 18 chunks stays
+Web iterations I1–I13 are done. Open items: [TODO.md](TODO.md). Remaining palace walk length toward 18 chunks stays
 later, not a numbered iteration. Han's moon is live (I12). Desktop milestone
 [M6](#m6--desktop-shell) stays postponed.

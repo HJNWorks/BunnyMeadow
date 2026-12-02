@@ -1071,7 +1071,8 @@ LORE, `creatures/folk/han.md`, `universe/environments/moon.md`.
 
 ### Task 18: Docs
 
-- [ ] README status, `docs/TODO.md`, docs index, ROADMAP snapshot, iterations I11 to I13, CHANGELOG 0.3.0.
+- [x] README status, `docs/TODO.md`, docs index, ROADMAP snapshot, iterations I11 to I13. The CHANGELOG
+  stays under Unreleased until the version is tagged.
 
 ### Task 19: Release, on the author's word only
 

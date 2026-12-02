@@ -10,9 +10,11 @@ Play on GitHub Pages: [hjnworks.github.io/BunnyMeadow](https://hjnworks.github.i
 
 ## Status
 
-Version 0.1.0. Story milestones M0-M5 are done: Meadow arcade, Moon Tasks, the full
-Story through the moon finale, and Endless are web-playable. I1 (seeded biome route) and
-I2 (slots, items, goat) are in the tree. The next version tag waits until I3-I4 land.
+Version 0.2.0, with the release track since merged and not yet tagged. Meadow, Moon Tasks,
+all three Story chapters (46 stations) and Endless are web-playable, also by touch on phones
+in landscape. Chapter 1 ends on Han's moon. CI checks that every station and Endless chunk
+can be crossed, opens every station in a browser, and keeps pad tops readable. Desktop and
+Steam (M6 to M8) come after the web build. Open work: [docs/TODO.md](docs/TODO.md).
 
 ## Develop
 
