@@ -11,6 +11,8 @@ All notable changes to this project are recorded here. The format follows
 - Han's moon (I12). After Han settles, his moon drifts to rest above the court, the four
   cards play, and Mei jumps onto it to clear Guanghan and open Chapter 2. The burrow exit is
   gone. The last card sends Yue and the kits home while Mei stays.
+- Touch controls for Story, Endless and Bunny Jump, a compact phone layout, and a
+  turn-your-phone card (I11).
 - A save that cannot be read is copied to `bunnymeadow.backup.<slot>.<time>` (newest
   three) before the game starts fresh, and the title screen says so. If no copy can be
   made, the slot is left alone for that visit.
@@ -132,6 +134,7 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
+- The one-button touch setting is hidden. It did nothing.
 - Map paintings are WebP (9.3 MB to 1.1 MB). The title waits for Chapter 1's painting only,
   the others load when it is idle. The built site goes from 23 MB to 4 MB.
 - "Dev: unlock all" shows only in `npm run dev` and with `?dev=1` in the URL. Elsewhere a

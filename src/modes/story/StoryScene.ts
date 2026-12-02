@@ -24,6 +24,7 @@ import { getAudio, musicIdForEnv } from "../../core/audio"
 import { mountDomShell, requireEl } from "../../ui/DomShell"
 import { attachPlayfieldFrame, measureChromeInsets, EDITOR_BOTTOM_CHROME, EDITOR_TOP_CHROME, mountPlayfieldHud, placeBelowStoryChrome, STORY_TOP_CHROME } from "../../ui/playfieldFrame"
 import { equippedDashDef, PhaserDashFx } from "../../fx/dash"
+import { mountTouchControls } from "../../ui/TouchControls"
 import { ControlCoach, CONTROL_COACH_CSS, type CoachAction } from "../../ui/ControlCoach"
 import { ITEM_TRAY_CSS, bindItemTray, renderItemTray, type TrayBuff } from "../../ui/ItemTray"
 import { STORY_TICKER_CSS, bindStoryTicker, type StoryTicker } from "../../ui/StoryTicker"
@@ -1402,6 +1403,13 @@ export class StoryScene extends Phaser.Scene {
     )
     const playHud = requireEl<HTMLElement>(shell.root, "[data-ui=playHud]")
     mountPlayfieldHud(this, playHud)
+    mountTouchControls(this, {
+      jump: true,
+      active: () =>
+        this.editorMode !== "build" &&
+        !this.paused && !this.won && !this.lost && !this.inDialogue && !this.finalePhase,
+      pause: () => this.setPaused(true),
+    })
     this.syncHearts()
     ;(window as unknown as { __bmStory?: () => Record<string, number | boolean | string> }).__bmStory = () => ({
       x: this.player?.x ?? 0,

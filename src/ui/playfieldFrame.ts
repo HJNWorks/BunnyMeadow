@@ -68,6 +68,10 @@ export function measureChromeInsets(options: {
     if (!el) {
       continue
     }
+    // Floating chrome (compact phone layout) sits on the playfield and takes no room.
+    if (getComputedStyle(el).position === "fixed") {
+      continue
+    }
     const rect = el.getBoundingClientRect()
     top = Math.max(top, rect.bottom + padTop)
   }

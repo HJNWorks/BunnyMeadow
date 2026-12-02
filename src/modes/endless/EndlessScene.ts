@@ -1,6 +1,7 @@
 import Phaser from "phaser"
 import { getDifficulty, listDifficultyIds } from "../../core/difficulty"
 import { getInput } from "../../core/input"
+import { mountTouchControls } from "../../ui/TouchControls"
 import type { DifficultyId } from "../../core/save"
 import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
@@ -418,6 +419,11 @@ export class EndlessScene extends Phaser.Scene {
         side: 20,
       }),
     )
+    mountTouchControls(this, {
+      jump: true,
+      active: () => this.state === "playing" && !this.paused && !this.ended,
+      pause: () => this.setPaused(true),
+    })
     this.updateHud()
   }
 

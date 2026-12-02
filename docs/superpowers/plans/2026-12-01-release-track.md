@@ -1001,7 +1001,7 @@ paintings to `public/*.webp`; move `MoonRabbit` to `docs/`; modify `mapArt.ts`, 
 **Interfaces:** `setVirtual(action: "left" | "right" | "jump" | "dash", down: boolean): void`,
 `clearVirtual(): void`.
 
-- [ ] Tests: hold gives `moveX` every snapshot; jump press is one edge with `jumpHeld` until release
+- [x] Tests: hold gives `moveX` every snapshot; jump press is one edge with `jumpHeld` until release
   (glide); keyboard plus touch does not double; blur, `stop()` and `clearKeys()` release everything.
 
 ### Task 12: Buttons and layout
@@ -1009,11 +1009,13 @@ paintings to `public/*.webp`; move `MoonRabbit` to `docs/`; modify `mapArt.ts`, 
 **Files:** create `src/ui/TouchControls.ts`, `TouchControls.test.ts`; modify `StoryScene.ts`,
 `EndlessScene.ts`, `BunnyJumpScene.ts`, `ControlCoach.ts`, `playfieldFrame.ts`, `SettingsScene.ts`,
 `menu.css`, i18n.
-**Interfaces:** `mountTouchControls(scene, { jump: boolean }): { setVisible(on: boolean): void }`.
+**Interfaces:** `mountTouchControls(scene, { jump, active, pause }): void`. Built with a per-frame `active()`
+instead of `setVisible`, so no scene can forget a state. Tested in Playwright with real touch events
+instead of a DOM unit test.
 
-- [ ] Targets at least 56 px, safe-area insets, pointer capture, labels for screen readers.
-- [ ] Compact landscape header, portrait card, touch hints, one-button setting hidden.
-- [ ] Smoke on 844x390 with touch: hold right moves Mei, jump leaves the ground, dash covers ground,
+- [x] Targets at least 56 px, safe-area insets, pointer capture, labels for screen readers.
+- [x] Compact landscape header, portrait card, touch hints, one-button setting hidden.
+- [x] Smoke on 844x390 with touch: hold right moves Mei, jump leaves the ground, dash covers ground,
   pause hides the buttons, a cancelled pointer stops her. Story, Endless and Bunny Jump.
 - [ ] Author check on a real phone (`npm run dev -- --host`) before merge. `docs/iterations/i11-*.md`.
 

@@ -14,8 +14,12 @@ export type InputSnapshot = {
 
 type Listener = () => void
 
+/** On-screen buttons. */
+export type VirtualAction = "left" | "right" | "jump" | "dash"
+
 export class InputBus {
   private keys = new Set<string>()
+  private virtual = new Set<VirtualAction>()
   private bindings: Bindings = { ...DEFAULT_BINDINGS }
   private edge = {
     dash: false,
@@ -54,6 +58,7 @@ export class InputBus {
 
   private onBlur = (): void => {
     this.keys.clear()
+    this.clearVirtual()
   }
 
   private started = false
@@ -77,10 +82,31 @@ export class InputBus {
     removeEventListener("keyup", this.onKeyUp)
     removeEventListener("blur", this.onBlur)
     this.keys.clear()
+    this.clearVirtual()
   }
 
   setBindings(bindings: Bindings): void {
     this.bindings = bindings
+  }
+
+  setVirtual(action: VirtualAction, down: boolean): void {
+    if (!down) {
+      this.virtual.delete(action)
+      return
+    }
+    if (this.virtual.has(action)) {
+      return
+    }
+    this.virtual.add(action)
+    if (action === "jump") this.edge.jump = true
+    if (action === "dash") this.edge.dash = true
+  }
+
+  /** Buttons that are still down count as released, and their presses are forgotten. */
+  clearVirtual(): void {
+    if (this.virtual.delete("jump")) this.edge.jump = false
+    if (this.virtual.delete("dash")) this.edge.dash = false
+    this.virtual.clear()
   }
 
   private anyKey(codes: string[]): boolean {
@@ -130,7 +156,8 @@ export class InputBus {
     this.pollGamepadEdges()
     const axis = this.gamepadAxis()
     const moveX =
-      Number(this.anyKey(this.bindings.moveRight)) - Number(this.anyKey(this.bindings.moveLeft)) ||
+      Number(this.anyKey(this.bindings.moveRight) || this.virtual.has("right")) -
+        Number(this.anyKey(this.bindings.moveLeft) || this.virtual.has("left")) ||
       axis.x
     const moveY =
       Number(this.anyKey(this.bindings.moveDown)) - Number(this.anyKey(this.bindings.moveUp)) ||
@@ -142,7 +169,7 @@ export class InputBus {
       moveY: Math.max(-1, Math.min(1, moveY)),
       dashPressed: this.edge.dash,
       jumpPressed: this.edge.jump,
-      jumpHeld: this.anyKey(this.bindings.jump) || jumpHeldPad,
+      jumpHeld: this.anyKey(this.bindings.jump) || this.virtual.has("jump") || jumpHeldPad,
       pausePressed: this.edge.pause,
       confirmPressed: this.edge.confirm,
       cancelPressed: this.edge.cancel,
@@ -157,6 +184,7 @@ export class InputBus {
 
   clearKeys(): void {
     this.keys.clear()
+    this.clearVirtual()
   }
 }
 
