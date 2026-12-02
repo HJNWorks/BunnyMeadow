@@ -34,4 +34,10 @@ Moved here by the author, not dropped. See [the spec](superpowers/specs/2026-12-
   address on a phone. Thumb reach, no scroll or zoom, the notch side. Emulated tests pass.
 - Native read of the German and Chinese copy added by the release track:
   `ach.CH2_CLEAR.*`, `ach.CH3_CLEAR.*`, `title.save.backedUp`, `title.save.protected`
-  (merged), `touch.left`, `touch.right`, `touch.turn` (PR #6).
+  `touch.left`, `touch.right`, `touch.turn`, `story.han.moonObjective`, `story.win.moon`,
+  `story.epilogue.3` (and its `voices.json` text).
+- Art for the nine stations in `e2e/contrast-known.json`: raft and log tops, pins and cliffs,
+  crowns, the mortar and stair paintings behind the pads.
+- West Pool court pillars.
+- Version 0.3.0 tag and release, on the author's word. Delete the merged branch
+  `cursor/ink-feather-brush-path-8c56` then.

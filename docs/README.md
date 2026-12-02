@@ -27,7 +27,7 @@ docs/
   GDD.md               game design overview (hub)
   STORY.md             narrative spine (Chapter 1 live)
   story/
-    chapters.md        Chapter 1 live, Chapter 2 first stations, Chapter 3 West of Silver planned
+    chapters.md        Chapters 1 to 3 live (46 stations)
     chapter1-overhaul.md  Chapter 1 docs lock (I6). Station briefs, lore gates
     chapter2-map-prompt.md  paste-ready Chapter 2 painting prompt
     chapter3-map-prompt.md  paste-ready Chapter 3 painting prompt
