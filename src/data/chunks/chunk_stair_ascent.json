@@ -7,69 +7,104 @@
     {
       "x": 0,
       "y": 620,
-      "w": 120,
+      "w": 130,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 200,
-      "y": 530,
-      "w": 110,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 400,
-      "y": 460,
-      "w": 110,
+      "x": 370,
+      "y": 480,
+      "w": 130,
       "h": 24,
       "surface": "slick",
       "asset": "ice"
     },
     {
-      "x": 620,
-      "y": 400,
-      "w": 120,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 800,
-      "y": 400,
-      "w": 160,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
       "x": 360,
       "y": 310,
-      "w": 130,
+      "w": 140,
       "h": 24,
-      "asset": "ice",
-      "surface": "slick"
+      "surface": "slick",
+      "asset": "ice"
+    },
+    {
+      "x": 790,
+      "y": 400,
+      "w": 170,
+      "h": 28,
+      "asset": "ground"
     }
   ],
   "walls": [],
   "enemies": [
     {
       "id": "gale_magpie",
-      "x": 480,
-      "y": 300
+      "x": 560,
+      "y": 240
     },
     {
       "id": "frost_wisp",
-      "x": 700,
-      "y": 340
+      "x": 720,
+      "y": 320
     }
   ],
   "color": "#8aa8c8",
   "ceilings": [],
-  "movers": [],
+  "movers": [
+    {
+      "x": 190,
+      "y": 550,
+      "w": 130,
+      "h": 18,
+      "axis": "y",
+      "amplitude": 48,
+      "speed": 1.3,
+      "tint": 13158624,
+      "kind": "bridge"
+    },
+    {
+      "x": 580,
+      "y": 430,
+      "w": 130,
+      "h": 18,
+      "axis": "x",
+      "amplitude": 44,
+      "speed": 1.3,
+      "tint": 13158624,
+      "kind": "bridge"
+    }
+  ],
   "hazards": [],
   "decor": [
     {
+      "kind": "lantern",
+      "x": 45,
+      "y": 572,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "column",
+      "x": 415,
+      "y": 340,
+      "w": 36,
+      "h": 140,
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 465,
+      "y": 262,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
       "kind": "hedge",
-      "x": 860,
+      "x": 865,
       "y": 280,
       "w": 36,
       "h": 120,
@@ -80,22 +115,22 @@
   "items": [
     {
       "id": "mooncake",
-      "x": 425,
+      "x": 415,
       "y": 275
     }
   ],
   "carrots": [
     {
       "x": 255,
-      "y": 480
+      "y": 465
     },
     {
-      "x": 425,
-      "y": 240
+      "x": 645,
+      "y": 385
     },
     {
-      "x": 880,
-      "y": 350
+      "x": 865,
+      "y": 355
     }
   ]
 }

@@ -7,42 +7,42 @@
     {
       "x": 0,
       "y": 820,
-      "w": 160,
+      "w": 180,
       "h": 24,
       "asset": "ground"
     },
     {
       "x": 220,
       "y": 740,
-      "w": 120,
+      "w": 140,
       "h": 24,
       "asset": "ground"
     },
     {
       "x": 420,
       "y": 660,
-      "w": 130,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 640,
-      "y": 600,
-      "w": 120,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 820,
-      "y": 620,
-      "w": 140,
+      "w": 150,
       "h": 24,
       "asset": "ground"
     },
     {
       "x": 380,
       "y": 510,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 630,
+      "y": 590,
       "w": 130,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 810,
+      "y": 620,
+      "w": 150,
       "h": 24,
       "asset": "ground"
     }
@@ -51,19 +51,19 @@
   "enemies": [
     {
       "id": "frost_hare",
-      "x": 480,
-      "y": 620
+      "x": 495,
+      "y": 644
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 280,
-      "y": 708
+      "x": 270,
+      "y": 705
     },
     {
       "id": "dew",
-      "x": 445,
+      "x": 455,
       "y": 475
     }
   ],
@@ -73,21 +73,45 @@
       "x": 40,
       "y": 772,
       "w": 24,
-      "h": 40
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 240,
+      "y": 644,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe",
+      "env": "cloudsea"
     },
     {
       "kind": "lantern",
-      "x": 460,
-      "y": 612,
+      "x": 495,
+      "y": 462,
       "w": 24,
-      "h": 40
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
     },
     {
       "kind": "lantern",
-      "x": 860,
+      "x": 680,
+      "y": 542,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 880,
       "y": 572,
       "w": 24,
-      "h": 40
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
     }
   ],
   "color": "#8aa8c8",
@@ -96,16 +120,16 @@
   "hazards": [],
   "carrots": [
     {
-      "x": 280,
-      "y": 690
+      "x": 340,
+      "y": 695
     },
     {
-      "x": 445,
-      "y": 440
+      "x": 545,
+      "y": 465
     },
     {
-      "x": 700,
-      "y": 550
+      "x": 705,
+      "y": 545
     }
   ]
 }

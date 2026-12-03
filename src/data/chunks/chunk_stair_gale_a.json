@@ -14,14 +14,14 @@
     {
       "x": 260,
       "y": 800,
-      "w": 90,
+      "w": 110,
       "h": 24,
       "asset": "ground"
     },
     {
       "x": 440,
       "y": 700,
-      "w": 90,
+      "w": 100,
       "h": 24,
       "surface": "slick",
       "asset": "ice"
@@ -29,7 +29,7 @@
     {
       "x": 700,
       "y": 600,
-      "w": 90,
+      "w": 100,
       "h": 24,
       "surface": "slick",
       "asset": "ice"
@@ -46,25 +46,25 @@
   "enemies": [
     {
       "id": "frost_wisp",
-      "x": 300,
-      "y": 740
+      "x": 310,
+      "y": 730
     },
     {
       "id": "frost_wisp",
-      "x": 560,
-      "y": 600
+      "x": 585,
+      "y": 570
     },
     {
       "id": "ice_spit",
-      "x": 740,
-      "y": 568
+      "x": 750,
+      "y": 584
     }
   ],
   "items": [
     {
       "id": "glide",
       "x": 140,
-      "y": 868
+      "y": 865
     }
   ],
   "movers": [
@@ -83,6 +83,55 @@
   "color": "#6a88b0",
   "ceilings": [],
   "hazards": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 25,
+      "y": 780,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 285,
+      "y": 752,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "column",
+      "x": 470,
+      "y": 560,
+      "w": 36,
+      "h": 140,
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 890,
+      "y": 472,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 315,
+      "y": 755
+    },
+    {
+      "x": 610,
+      "y": 605
+    },
+    {
+      "x": 910,
+      "y": 475
+    }
+  ]
 }

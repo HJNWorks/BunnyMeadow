@@ -12,18 +12,28 @@
       "asset": "ground"
     },
     {
-      "x": 20,
-      "y": 760,
-      "w": 200,
-      "h": 28,
+      "x": 40,
+      "y": 780,
+      "w": 180,
+      "h": 26,
       "break": {
         "profile": "stone"
       },
       "asset": "ground"
     },
     {
-      "x": 310,
-      "y": 840,
+      "x": 290,
+      "y": 640,
+      "w": 170,
+      "h": 26,
+      "break": {
+        "profile": "stone"
+      },
+      "asset": "ground"
+    },
+    {
+      "x": 540,
+      "y": 790,
       "w": 150,
       "h": 24,
       "break": {
@@ -32,20 +42,10 @@
       "asset": "ground"
     },
     {
-      "x": 550,
-      "y": 760,
-      "w": 200,
-      "h": 28,
-      "break": {
-        "profile": "stone"
-      },
-      "asset": "ground"
-    },
-    {
-      "x": 840,
-      "y": 840,
-      "w": 120,
-      "h": 24,
+      "x": 740,
+      "y": 610,
+      "w": 180,
+      "h": 26,
       "break": {
         "profile": "stone"
       },
@@ -58,7 +58,60 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
+  "decor": [
+    {
+      "kind": "moonDoor",
+      "x": 20,
+      "y": 680,
+      "w": 240,
+      "h": 300,
+      "asset": "moondoor"
+    },
+    {
+      "kind": "lantern",
+      "x": 245,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "column",
+      "x": 470,
+      "y": 740,
+      "w": 44,
+      "h": 240
+    },
+    {
+      "kind": "lantern",
+      "x": 680,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 782,
+      "y": 514,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe"
+    }
+  ],
   "items": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 130,
+      "y": 735
+    },
+    {
+      "x": 375,
+      "y": 595
+    },
+    {
+      "x": 615,
+      "y": 745
+    }
+  ]
 }

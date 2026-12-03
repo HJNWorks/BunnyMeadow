@@ -12,9 +12,9 @@
       "asset": "ground"
     },
     {
-      "x": 80,
-      "y": 840,
-      "w": 160,
+      "x": 70,
+      "y": 820,
+      "w": 170,
       "h": 24,
       "break": {
         "profile": "stone"
@@ -22,20 +22,20 @@
       "asset": "ground"
     },
     {
-      "x": 330,
-      "y": 760,
-      "w": 200,
-      "h": 28,
+      "x": 290,
+      "y": 710,
+      "w": 190,
+      "h": 26,
       "break": {
         "profile": "stone"
       },
       "asset": "ground"
     },
     {
-      "x": 620,
-      "y": 840,
-      "w": 340,
-      "h": 24,
+      "x": 760,
+      "y": 780,
+      "w": 180,
+      "h": 26,
       "break": {
         "profile": "stone"
       },
@@ -48,7 +48,60 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [],
+  "decor": [
+    {
+      "kind": "column",
+      "x": 20,
+      "y": 740,
+      "w": 44,
+      "h": 240
+    },
+    {
+      "kind": "lantern",
+      "x": 150,
+      "y": 772,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 596,
+      "y": 860,
+      "w": 48,
+      "h": 120,
+      "asset": "dewplate"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 715,
+      "y": 680,
+      "w": 240,
+      "h": 300,
+      "asset": "moondoor"
+    },
+    {
+      "kind": "lantern",
+      "x": 820,
+      "y": 732,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    }
+  ],
   "items": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 155,
+      "y": 775
+    },
+    {
+      "x": 385,
+      "y": 665
+    },
+    {
+      "x": 850,
+      "y": 735
+    }
+  ]
 }

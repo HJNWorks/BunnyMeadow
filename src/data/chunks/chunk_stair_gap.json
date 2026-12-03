@@ -12,34 +12,19 @@
       "asset": "ground"
     },
     {
-      "x": 220,
+      "x": 210,
       "y": 340,
-      "w": 110,
-      "h": 24,
-      "surface": "slick",
-      "asset": "ice"
-    },
-    {
-      "x": 420,
-      "y": 280,
-      "w": 110,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 640,
-      "y": 240,
       "w": 120,
       "h": 24,
       "surface": "slick",
       "asset": "ice"
     },
     {
-      "x": 820,
-      "y": 220,
-      "w": 140,
-      "h": 28,
-      "asset": "ground"
+      "x": 410,
+      "y": 280,
+      "w": 120,
+      "h": 24,
+      "asset": "bridge"
     },
     {
       "x": 390,
@@ -47,21 +32,36 @@
       "w": 130,
       "h": 24,
       "asset": "ground"
+    },
+    {
+      "x": 620,
+      "y": 240,
+      "w": 130,
+      "h": 24,
+      "surface": "slick",
+      "asset": "ice"
+    },
+    {
+      "x": 800,
+      "y": 220,
+      "w": 160,
+      "h": 28,
+      "asset": "ground"
     }
   ],
   "walls": [],
   "enemies": [
     {
       "id": "gale_magpie",
-      "x": 500,
-      "y": 160
+      "x": 610,
+      "y": 105
     }
   ],
   "items": [
     {
       "id": "osmanthus_blossom",
-      "x": 260,
-      "y": 308
+      "x": 270,
+      "y": 305
     }
   ],
   "color": "#8aa8c8",
@@ -70,8 +70,35 @@
   "hazards": [],
   "decor": [
     {
+      "kind": "lantern",
+      "x": 55,
+      "y": 352,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 420,
+      "y": 184,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 665,
+      "y": 192,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
       "kind": "hedge",
-      "x": 890,
+      "x": 895,
       "y": 100,
       "w": 36,
       "h": 120,
@@ -81,16 +108,16 @@
   ],
   "carrots": [
     {
-      "x": 275,
-      "y": 290
+      "x": 110,
+      "y": 355
     },
     {
       "x": 455,
-      "y": 110
+      "y": 108
     },
     {
       "x": 700,
-      "y": 190
+      "y": 195
     }
   ]
 }

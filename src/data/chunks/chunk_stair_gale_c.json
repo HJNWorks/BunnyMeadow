@@ -38,7 +38,7 @@
       "y": -540,
       "w": 240,
       "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     },
     {
       "x": 620,
@@ -60,7 +60,7 @@
       "y": -1005,
       "w": 220,
       "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     },
     {
       "x": 24,
@@ -82,7 +82,7 @@
       "y": -1470,
       "w": 240,
       "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     },
     {
       "x": 620,
@@ -173,7 +173,7 @@
     {
       "id": "frost_wisp",
       "x": 700,
-      "y": -1680
+      "y": -1690
     },
     {
       "id": "gale_magpie",
@@ -183,27 +183,73 @@
   ],
   "decor": [
     {
+      "kind": "lantern",
+      "x": 60,
+      "y": 32,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
       "kind": "column",
-      "x": 70,
-      "y": -2860,
-      "w": 40,
-      "h": 180,
+      "x": 765,
+      "y": -215,
+      "w": 36,
+      "h": 140,
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 80,
+      "y": -588,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 680,
+      "y": -1101,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 85,
+      "y": -1828,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
       "env": "moon"
     },
     {
       "kind": "column",
-      "x": 860,
-      "y": -2920,
-      "w": 40,
-      "h": 200,
+      "x": 770,
+      "y": -2385,
+      "w": 38,
+      "h": 140,
       "env": "moon"
     },
     {
       "kind": "lantern",
       "x": 700,
-      "y": -2920,
+      "y": -2913,
       "w": 28,
       "h": 48,
+      "asset": "lantern",
+      "env": "moon"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 35,
+      "y": -3220,
+      "w": 200,
+      "h": 200,
+      "asset": "moondoor",
       "env": "moon"
     }
   ],
@@ -211,6 +257,53 @@
   "ceilings": [],
   "movers": [],
   "hazards": [],
-  "items": [],
-  "carrots": []
+  "items": [
+    {
+      "id": "osmanthus_blossom",
+      "x": 730,
+      "y": -1355
+    }
+  ],
+  "carrots": [
+    {
+      "x": 140,
+      "y": 35
+    },
+    {
+      "x": 730,
+      "y": -120
+    },
+    {
+      "x": 140,
+      "y": -585
+    },
+    {
+      "x": 440,
+      "y": -640
+    },
+    {
+      "x": 730,
+      "y": -1050
+    },
+    {
+      "x": 140,
+      "y": -1515
+    },
+    {
+      "x": 440,
+      "y": -1720
+    },
+    {
+      "x": 730,
+      "y": -2290
+    },
+    {
+      "x": 140,
+      "y": -2755
+    },
+    {
+      "x": 730,
+      "y": -2910
+    }
+  ]
 }
