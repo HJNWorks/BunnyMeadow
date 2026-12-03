@@ -15,13 +15,13 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 0,
-    "y": 830
+    "x": 96,
+    "y": 944
   },
   "exit": {
     "chunk": 3,
     "x": 870,
-    "y": 830
+    "y": 824
   },
   "moonLine": "Ride the silver water. Soft paws on soft wood.",
   "objective": "Hop the floating logs. The river carries you gently.",
@@ -29,8 +29,8 @@
   "moonPools": [
     {
       "chunk": 2,
-      "x": 0,
-      "y": 830
+      "x": 96,
+      "y": 944
     }
   ]
 }

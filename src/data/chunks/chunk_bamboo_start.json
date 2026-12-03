@@ -21,15 +21,29 @@
     {
       "x": 180,
       "y": 860,
-      "w": 120,
-      "h": 28,
+      "w": 130,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 360,
-      "y": 760,
-      "w": 100,
-      "h": 28,
+      "x": 320,
+      "y": 745,
+      "w": 110,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 715,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 740,
+      "y": 825,
+      "w": 140,
+      "h": 26,
       "asset": "ground"
     }
   ],
@@ -38,41 +52,91 @@
       "x": 440,
       "y": 620,
       "w": 40,
-      "h": 360,
+      "h": 460,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [
     {
       "id": "frog",
-      "x": 650,
-      "y": 920
+      "x": 680,
+      "y": 966
     }
   ],
-  "color": "#8fad6a",
-  "ceilings": [],
   "movers": [],
   "hazards": [],
+  "carrots": [
+    {
+      "x": 245,
+      "y": 820
+    },
+    {
+      "x": 375,
+      "y": 705
+    },
+    {
+      "x": 810,
+      "y": 785
+    }
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 605,
+      "y": 678
+    }
+  ],
   "decor": [
     {
-      "kind": "hedge",
-      "x": 440,
-      "y": 620,
-      "w": 40,
-      "h": 360,
+      "kind": "grass",
+      "x": 38,
+      "y": 964,
+      "w": 84,
+      "h": 16,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "ground",
+      "env": "bamboo"
+    },
+    {
+      "kind": "vine",
+      "x": 345,
+      "y": 906,
+      "w": 28,
+      "h": 74,
+      "rotation": 0,
+      "env": "bamboo"
+    },
+    {
+      "kind": "log",
+      "x": 548,
+      "y": 960,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "bamboo"
     },
     {
       "kind": "hedge",
-      "x": 440,
-      "y": 620,
-      "w": 40,
-      "h": 360,
+      "x": 768,
+      "y": 896,
+      "w": 38,
+      "h": 84,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "hedge",
+      "env": "bamboo"
+    },
+    {
+      "kind": "grass",
+      "x": 852,
+      "y": 964,
+      "w": 76,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "bamboo"
     }
   ],
-  "items": [],
-  "carrots": []
+  "color": "#8fad6a"
 }

@@ -5,30 +5,37 @@
   "name": "Raft Gauntlet",
   "chunks": [
     "chunk_raft_a",
-    "chunk_raft_b"
+    "chunk_raft_b",
+    "chunk_raft_c",
+    "chunk_raft_d"
   ],
   "playerSpawn": {
-    "x": 120,
+    "x": 96,
     "y": 860
   },
   "moonPool": {
-    "chunk": 0,
-    "x": 120,
-    "y": 870
+    "chunk": 2,
+    "x": 150,
+    "y": 874
   },
   "exit": {
-    "chunk": 1,
-    "x": 860,
-    "y": 870
+    "chunk": 3,
+    "x": 870,
+    "y": 760
   },
   "moonLine": "The heron watches the silver current. Soft dash, soft win.",
-  "objective": "Cross the rafts. Two herons stoop. The burrow does not wait for a win.",
+  "objective": "Cross the rafts. Three herons stoop. The burrow does not wait for a win.",
   "sky": "#4f7684",
   "moonPools": [
     {
       "chunk": 0,
-      "x": 120,
-      "y": 870
+      "x": 115,
+      "y": 864
+    },
+    {
+      "chunk": 2,
+      "x": 150,
+      "y": 874
     }
   ]
 }

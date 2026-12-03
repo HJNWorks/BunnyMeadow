@@ -12,98 +12,168 @@
       "asset": "ground"
     },
     {
-      "x": 270,
-      "y": 860,
-      "w": 210,
-      "h": 36,
+      "x": 80,
+      "y": 865,
+      "w": 145,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 260,
+      "y": 755,
+      "w": 160,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 700,
-      "y": 800,
-      "w": 140,
-      "h": 36,
-      "asset": "ground"
+      "x": 540,
+      "y": 580,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
     },
     {
-      "x": 60,
+      "x": 540,
       "y": 850,
-      "w": 150,
+      "w": 180,
       "h": 28,
       "asset": "ground"
     },
     {
-      "x": 490,
-      "y": 740,
-      "w": 150,
+      "x": 820,
+      "y": 780,
+      "w": 220,
       "h": 28,
-      "asset": "ground"
+      "asset": "bridge"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "goat",
-      "x": 440,
+      "x": 630,
       "y": 830
+    }
+  ],
+  "movers": [
+    {
+      "x": 420,
+      "y": 680,
+      "w": 130,
+      "h": 24,
+      "axis": "x",
+      "amplitude": 65,
+      "speed": 1.2,
+      "kind": "bridge"
+    },
+    {
+      "x": 725,
+      "y": 690,
+      "w": 110,
+      "h": 24,
+      "axis": "y",
+      "amplitude": 55,
+      "speed": 1.15,
+      "kind": "log",
+      "tint": 10066176
+    }
+  ],
+  "hazards": [],
+  "carrots": [
+    {
+      "x": 150,
+      "y": 825
+    },
+    {
+      "x": 485,
+      "y": 640
+    },
+    {
+      "x": 630,
+      "y": 790
+    },
+    {
+      "x": 780,
+      "y": 650
+    },
+    {
+      "x": 865,
+      "y": 740
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 565,
-      "y": 705
+      "x": 340,
+      "y": 715
+    },
+    {
+      "id": "osmanthus_seed",
+      "x": 615,
+      "y": 542
     }
   ],
-  "color": "#a8c88a",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
   "decor": [
     {
       "kind": "grass",
-      "x": 180,
+      "x": 90,
       "y": 964,
-      "w": 80,
+      "w": 84,
       "h": 16,
+      "rotation": 0,
       "asset": "ground",
       "env": "orchard"
     },
     {
       "kind": "hedge",
-      "x": 610,
-      "y": 860,
+      "x": 310,
+      "y": 880,
       "w": 36,
-      "h": 120,
+      "h": 100,
+      "rotation": 0,
       "asset": "hedge",
       "env": "orchard"
     },
     {
-      "kind": "burrow",
-      "x": 880,
-      "y": 930,
-      "w": 80,
-      "h": 50,
-      "asset": "exit",
-      "env": "meadow"
+      "kind": "log",
+      "x": 740,
+      "y": 960,
+      "w": 90,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "orchard"
+    },
+    {
+      "kind": "lantern",
+      "x": 985,
+      "y": 736,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "orchard"
+    },
+    {
+      "kind": "kit",
+      "x": 1012,
+      "y": 932,
+      "w": 36,
+      "h": 48,
+      "rotation": 0,
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 1065,
+      "y": 890,
+      "w": 36,
+      "h": 90,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "orchard"
     }
   ],
-  "carrots": [
-    {
-      "x": 135,
-      "y": 810
-    },
-    {
-      "x": 375,
-      "y": 810
-    },
-    {
-      "x": 565,
-      "y": 670
-    },
-    {
-      "x": 770,
-      "y": 750
-    }
-  ]
+  "color": "#a8c88a"
 }

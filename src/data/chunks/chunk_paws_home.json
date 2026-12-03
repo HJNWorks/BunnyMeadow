@@ -12,10 +12,24 @@
       "asset": "ground"
     },
     {
-      "x": 420,
+      "x": 250,
       "y": 880,
-      "w": 200,
-      "h": 28,
+      "w": 140,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 430,
+      "y": 780,
+      "w": 170,
+      "h": 26,
+      "asset": "bridge"
+    },
+    {
+      "x": 300,
+      "y": 980,
+      "w": 360,
+      "h": 100,
       "asset": "ground"
     },
     {
@@ -27,46 +41,82 @@
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "fox",
-      "x": 510,
-      "y": 840
+      "x": 480,
+      "y": 962
     }
   ],
+  "movers": [],
+  "hazards": [],
+  "carrots": [
+    {
+      "x": 320,
+      "y": 840
+    },
+    {
+      "x": 515,
+      "y": 740
+    },
+    {
+      "x": 745,
+      "y": 940
+    }
+  ],
+  "items": [],
   "decor": [
     {
       "kind": "grass",
-      "x": 30,
+      "x": 130,
       "y": 964,
       "w": 80,
       "h": 16,
       "rotation": 0,
-      "asset": "ground"
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "log",
+      "x": 330,
+      "y": 960,
+      "w": 82,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "meadow"
     },
     {
       "kind": "hedge",
-      "x": 690,
-      "y": 860,
-      "w": 28,
-      "h": 120,
+      "x": 588,
+      "y": 904,
+      "w": 34,
+      "h": 76,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "hedge",
+      "env": "meadow"
+    },
+    {
+      "kind": "lantern",
+      "x": 765,
+      "y": 936,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "meadow"
     },
     {
       "kind": "burrow",
-      "x": 780,
-      "y": 880,
-      "w": 120,
-      "h": 100,
+      "x": 805,
+      "y": 885,
+      "w": 110,
+      "h": 95,
       "rotation": 0,
-      "asset": "exit"
+      "asset": "exit",
+      "env": "meadow"
     }
   ],
-  "color": "#b7ce88",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
-  "items": [],
-  "carrots": []
+  "color": "#b7ce88"
 }

@@ -5,135 +5,150 @@
   "groundY": 980,
   "platforms": [
     {
-      "x": 120,
-      "y": 880,
-      "w": 110,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 280,
-      "y": 800,
-      "w": 120,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 480,
-      "y": 800,
-      "w": 130,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 700,
-      "y": 880,
-      "w": 120,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 930,
+      "x": 0,
       "y": 980,
-      "w": 420,
+      "w": 210,
       "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 50,
+      "y": 845,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 270,
+      "y": 745,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 270,
+      "y": 540,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 520,
+      "y": 640,
+      "w": 170,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 980,
+      "w": 440,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 790,
+      "y": 780,
+      "w": 170,
+      "h": 24,
       "asset": "ground"
     }
   ],
   "walls": [
     {
-      "x": 400,
-      "y": 820,
-      "w": 28,
-      "h": 160,
+      "x": 220,
+      "y": 520,
+      "w": 36,
+      "h": 560,
       "asset": "hedge"
     },
     {
-      "x": 620,
-      "y": 860,
-      "w": 28,
-      "h": 120,
+      "x": 460,
+      "y": 560,
+      "w": 36,
+      "h": 520,
+      "asset": "hedge"
+    },
+    {
+      "x": 740,
+      "y": 680,
+      "w": 36,
+      "h": 300,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [
     {
       "id": "squirrel",
-      "x": 520,
-      "y": 760
+      "x": 585,
+      "y": 622
+    }
+  ],
+  "movers": [],
+  "hazards": [],
+  "carrots": [
+    {
+      "x": 120,
+      "y": 805
+    },
+    {
+      "x": 355,
+      "y": 705
+    },
+    {
+      "x": 865,
+      "y": 740
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 340,
-      "y": 768
+      "x": 355,
+      "y": 502
     }
   ],
   "decor": [
     {
-      "kind": "hedge",
-      "x": 400,
-      "y": 820,
-      "w": 28,
-      "h": 160,
+      "kind": "grass",
+      "x": 65,
+      "y": 964,
+      "w": 84,
+      "h": 16,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "ground",
+      "env": "orchard"
     },
     {
-      "kind": "hedge",
-      "x": 620,
-      "y": 860,
-      "w": 28,
-      "h": 120,
-      "rotation": 0,
-      "asset": "hedge"
-    },
-    {
-      "kind": "hedge",
-      "x": 400,
-      "y": 820,
-      "w": 28,
-      "h": 160
-    },
-    {
-      "kind": "vine",
-      "x": 620,
-      "y": 860,
+      "kind": "lantern",
+      "x": 284,
+      "y": 496,
       "w": 24,
-      "h": 120
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "orchard"
+    },
+    {
+      "kind": "log",
+      "x": 560,
+      "y": 960,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "orchard"
     },
     {
       "kind": "grass",
-      "x": 280,
-      "y": 784,
-      "w": 120,
-      "h": 16
-    },
-    {
-      "kind": "grass",
-      "x": 480,
-      "y": 784,
-      "w": 130,
-      "h": 16
+      "x": 840,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "orchard"
     }
   ],
-  "color": "#d2dc9a",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
-  "carrots": [
-    {
-      "x": 280,
-      "y": 760
-    },
-    {
-      "x": 540,
-      "y": 760
-    },
-    {
-      "x": 790,
-      "y": 760
-    }
-  ]
+  "color": "#d2dc9a"
 }

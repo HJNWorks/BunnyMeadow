@@ -13,14 +13,14 @@
   },
   "moonPool": {
     "chunk": 0,
-    "x": 940,
-    "y": 940,
+    "x": 960,
+    "y": 944,
     "line": "Fox Hu runs. The basket waits at home."
   },
   "exit": {
     "chunk": 1,
-    "x": 760,
-    "y": 760
+    "x": 920,
+    "y": 740
   },
   "moonLine": "Fox Hu runs. The basket waits at home.",
   "objective": "Beat Fox Hu's cart to the burrow basket.",
@@ -30,7 +30,7 @@
     "speed": 150
   },
   "cartFlag": {
-    "x": 2370,
+    "x": 2340,
     "y": 930
   },
   "boss": {
@@ -39,8 +39,8 @@
   "moonPools": [
     {
       "chunk": 0,
-      "x": 940,
-      "y": 940,
+      "x": 960,
+      "y": 944,
       "line": "Fox Hu runs. The basket waits at home."
     }
   ]

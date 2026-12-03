@@ -5,248 +5,148 @@
   "groundY": 980,
   "platforms": [
     {
-      "x": 680,
+      "x": 0,
       "y": 980,
-      "w": 280,
+      "w": 310,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 360,
+      "y": 900,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 580,
+      "y": 980,
+      "w": 380,
       "h": 100,
       "asset": "ground"
     },
     {
       "x": 0,
-      "y": 980,
-      "w": 680,
-      "h": 100,
-      "asset": "ground"
+      "y": 675,
+      "w": 220,
+      "h": 28,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "x": 290,
+      "y": 560,
+      "w": 240,
+      "h": 26,
+      "asset": "bridge"
+    },
+    {
+      "x": 610,
+      "y": 665,
+      "w": 210,
+      "h": 26,
+      "asset": "ground",
+      "env": "meadow"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
-      "id": "bees",
-      "x": 280,
-      "y": 630
+      "id": "tortoise",
+      "x": 160,
+      "y": 966
     },
     {
       "id": "hedgehog",
-      "x": 90,
-      "y": 670
-    },
-    {
-      "id": "hedgehog",
-      "x": 550,
-      "y": 670
-    },
-    {
-      "id": "hedgehog",
-      "x": 290,
-      "y": 970
+      "x": 760,
+      "y": 964
     },
     {
       "id": "bees",
-      "x": 390,
-      "y": 590
-    },
-    {
-      "id": "bees",
-      "x": 490,
+      "x": 255,
       "y": 600
+    },
+    {
+      "id": "bees",
+      "x": 570,
+      "y": 530
     }
   ],
-  "color": "#bed593",
-  "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [
+  "carrots": [
     {
-      "kind": "grass",
       "x": 110,
-      "y": 660,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
+      "y": 635
     },
     {
-      "kind": "grass",
-      "x": 210,
-      "y": 670,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
+      "x": 445,
+      "y": 860
     },
     {
-      "kind": "grass",
-      "x": 330,
-      "y": 650,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 450,
-      "y": 660,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 580,
-      "y": 660,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 310,
-      "y": 960,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 410,
-      "y": 970,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 530,
-      "y": 950,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 510,
-      "y": 970,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 630,
-      "y": 950,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 660,
-      "y": 970,
-      "w": 80,
-      "h": 20,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 760,
-      "y": 980,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 880,
-      "y": 960,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 860,
-      "y": 980,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 80,
-      "y": 950,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 60,
-      "y": 970,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
-      "kind": "grass",
-      "x": 180,
-      "y": 950,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
+      "x": 715,
+      "y": 625
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 430,
-      "y": 670
+      "x": 410,
+      "y": 522
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 290,
-      "y": 780
+      "kind": "grass",
+      "x": 45,
+      "y": 659,
+      "w": 90,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
     },
     {
-      "x": 520,
-      "y": 740
+      "kind": "hedge",
+      "x": 230,
+      "y": 900,
+      "w": 36,
+      "h": 80,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "meadow"
     },
     {
-      "x": 760,
-      "y": 780
+      "kind": "log",
+      "x": 620,
+      "y": 960,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 660,
+      "y": 649,
+      "w": 90,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 850,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
     }
-  ]
+  ],
+  "color": "#bed593"
 }

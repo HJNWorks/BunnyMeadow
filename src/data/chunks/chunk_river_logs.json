@@ -7,121 +7,136 @@
     {
       "x": 0,
       "y": 980,
-      "w": 120,
-      "h": 100,
-      "asset": "ground"
-    },
-    {
-      "x": 840,
-      "y": 980,
-      "w": 120,
-      "h": 100,
-      "asset": "ground"
-    },
-    {
-      "x": 410,
-      "y": 680,
       "w": 140,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 365,
+      "y": 740,
+      "w": 145,
       "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 555,
+      "y": 600,
+      "w": 155,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 820,
+      "y": 980,
+      "w": 140,
+      "h": 100,
       "asset": "ground"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "crow",
-      "x": 480,
-      "y": 620
+      "x": 635,
+      "y": 520
+    },
+    {
+      "id": "carp",
+      "x": 300,
+      "y": 1000
     }
   ],
   "movers": [
     {
-      "x": 180,
-      "y": 880,
+      "x": 185,
+      "y": 870,
       "w": 130,
       "h": 28,
       "axis": "y",
-      "amplitude": 50,
-      "speed": 1.4,
-      "tint": 10066176
-    },
-    {
-      "x": 400,
-      "y": 860,
-      "w": 130,
-      "h": 28,
-      "axis": "x",
-      "amplitude": 90,
-      "speed": 1.1,
-      "tint": 10066176
-    },
-    {
-      "x": 640,
-      "y": 820,
-      "w": 130,
-      "h": 28,
-      "axis": "y",
-      "amplitude": 60,
+      "amplitude": 55,
       "speed": 1.3,
+      "kind": "log",
       "tint": 10066176
-    }
-  ],
-  "items": [
-    {
-      "id": "mooncake",
-      "x": 245,
-      "y": 848
     },
     {
-      "id": "osmanthus_seed",
-      "x": 880,
-      "y": 940
+      "x": 695,
+      "y": 790,
+      "w": 125,
+      "h": 28,
+      "axis": "y",
+      "amplitude": 65,
+      "speed": 1.15,
+      "kind": "log",
+      "tint": 10066176
     }
   ],
   "hazards": [
     {
-      "x": 120,
+      "x": 140,
       "y": 980,
-      "w": 720,
+      "w": 680,
       "h": 100,
       "kind": "water",
       "current": 55
     }
   ],
-  "color": "#6b94a0",
-  "ceilings": [],
+  "carrots": [
+    {
+      "x": 250,
+      "y": 805
+    },
+    {
+      "x": 760,
+      "y": 725
+    },
+    {
+      "x": 885,
+      "y": 940
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 438,
+      "y": 702
+    },
+    {
+      "id": "osmanthus_seed",
+      "x": 632,
+      "y": 562
+    }
+  ],
   "decor": [
     {
-      "kind": "grass",
-      "x": 20,
-      "y": 964,
-      "w": 80,
-      "h": 16,
-      "asset": "ground",
+      "kind": "vine",
+      "x": 96,
+      "y": 910,
+      "w": 26,
+      "h": 70,
+      "rotation": 0,
       "env": "riverbank"
     },
     {
-      "kind": "grass",
-      "x": 860,
-      "y": 964,
-      "w": 80,
-      "h": 16,
-      "asset": "ground",
+      "kind": "lantern",
+      "x": 566,
+      "y": 556,
+      "w": 22,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "riverbank"
+    },
+    {
+      "kind": "hedge",
+      "x": 918,
+      "y": 904,
+      "w": 34,
+      "h": 76,
+      "rotation": 0,
+      "asset": "hedge",
       "env": "riverbank"
     }
   ],
-  "carrots": [
-    {
-      "x": 245,
-      "y": 790
-    },
-    {
-      "x": 480,
-      "y": 640
-    },
-    {
-      "x": 705,
-      "y": 730
-    }
-  ]
+  "color": "#6b94a0"
 }
