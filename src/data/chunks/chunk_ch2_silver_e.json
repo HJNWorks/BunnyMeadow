@@ -19,7 +19,7 @@
       "asset": "ground"
     },
     {
-      "x": 40,
+      "x": 120,
       "y": 760,
       "w": 100,
       "h": 18,
@@ -45,7 +45,7 @@
   "items": [
     {
       "id": "heart_cake",
-      "x": 90,
+      "x": 170,
       "y": 728
     }
   ],
@@ -64,8 +64,17 @@
   ],
   "decor": [
     {
+      "kind": "dewPlate",
+      "x": 10,
+      "y": 580,
+      "w": 100,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    },
+    {
       "kind": "lantern",
-      "x": 70,
+      "x": 250,
       "y": 812,
       "w": 28,
       "h": 48,
@@ -73,17 +82,8 @@
       "env": "ch2_silver"
     },
     {
-      "kind": "dewPlate",
-      "x": 40,
-      "y": 560,
-      "w": 110,
-      "h": 280,
-      "asset": "dewplate",
-      "env": "ch2_silver"
-    },
-    {
       "kind": "column",
-      "x": 445,
+      "x": 447,
       "y": 738,
       "w": 36,
       "h": 122,
@@ -97,7 +97,6 @@
       "y": 812,
       "w": 28,
       "h": 48,
-      "rotation": 0,
       "asset": "lantern",
       "env": "ch2_silver"
     },
@@ -107,7 +106,6 @@
       "y": 832,
       "w": 120,
       "h": 28,
-      "rotation": 0,
       "asset": "bowl",
       "env": "ch2_silver"
     }

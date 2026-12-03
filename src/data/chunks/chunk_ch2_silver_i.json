@@ -67,51 +67,14 @@
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 820,
+      "x": 855,
       "y": 828
     }
   ],
   "decor": [
     {
-      "kind": "dewPlate",
-      "x": 740,
-      "y": 620,
-      "w": 96,
-      "h": 240,
-      "rotation": 0,
-      "asset": "dewplate"
-    },
-    {
       "kind": "lantern",
-      "x": 720,
-      "y": 812,
-      "w": 28,
-      "h": 48,
-      "asset": "lantern",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "bowl",
-      "x": 800,
-      "y": 832,
-      "w": 130,
-      "h": 28,
-      "asset": "bowl",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "reflection",
-      "x": 130,
-      "y": 916,
-      "w": 150,
-      "h": 20,
-      "rotation": 0,
-      "asset": "reflection",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "lantern",
-      "x": 335,
+      "x": 314,
       "y": 592,
       "w": 28,
       "h": 48,
@@ -121,13 +84,31 @@
     },
     {
       "kind": "column",
-      "x": 360,
-      "y": 452,
+      "x": 332,
+      "y": 658,
       "w": 36,
-      "h": 468,
+      "h": 422,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 695,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 735,
+      "y": 620,
+      "w": 96,
+      "h": 240,
+      "rotation": 0,
+      "asset": "dewplate"
     }
   ],
   "color": "#12161c",
@@ -149,8 +130,8 @@
       "y": 390
     },
     {
-      "x": 780,
-      "y": 810
+      "x": 180,
+      "y": 650
     }
   ]
 }

@@ -82,8 +82,8 @@
   "items": [
     {
       "id": "mooncake",
-      "x": 550,
-      "y": 690
+      "x": 522,
+      "y": 685
     },
     {
       "id": "dew",
@@ -94,51 +94,52 @@
   "decor": [
     {
       "kind": "lantern",
-      "x": 560,
-      "y": 752,
+      "x": 352,
+      "y": 462,
       "w": 28,
       "h": 48,
+      "rotation": 0,
       "asset": "lantern",
       "env": "ch2_silver"
     },
     {
-      "kind": "reflection",
-      "x": 110,
-      "y": 916,
-      "w": 160,
-      "h": 20,
-      "rotation": 0,
-      "asset": "reflection",
-      "env": "ch2_silver"
-    },
-    {
       "kind": "column",
-      "x": 400,
-      "y": 532,
+      "x": 452,
+      "y": 530,
       "w": 36,
-      "h": 388,
+      "h": 550,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch2_silver"
     },
     {
-      "kind": "bowl",
-      "x": 510,
-      "y": 692,
-      "w": 80,
-      "h": 28,
+      "kind": "column",
+      "x": 532,
+      "y": 738,
+      "w": 36,
+      "h": 342,
       "rotation": 0,
-      "asset": "bowl",
+      "asset": "hedge",
       "env": "ch2_silver"
     },
     {
-      "kind": "reflection",
-      "x": 680,
-      "y": 916,
-      "w": 150,
-      "h": 20,
+      "kind": "lantern",
+      "x": 568,
+      "y": 672,
+      "w": 28,
+      "h": 48,
       "rotation": 0,
-      "asset": "reflection",
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 916,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
       "env": "ch2_silver"
     }
   ],

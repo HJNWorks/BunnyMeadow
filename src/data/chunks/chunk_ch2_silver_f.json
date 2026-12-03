@@ -4,11 +4,41 @@
   "height": 1080,
   "groundY": 1040,
   "platforms": [
-    { "x": 0, "y": 860, "w": 840, "h": 48, "asset": "ground" },
-    { "x": 140, "y": 760, "w": 110, "h": 18, "asset": "ground" },
-    { "x": 350, "y": 660, "w": 130, "h": 18, "asset": "ground" },
-    { "x": 640, "y": 620, "w": 130, "h": 18, "asset": "ground" },
-    { "x": 800, "y": 740, "w": 110, "h": 18, "asset": "ground" }
+    {
+      "x": 0,
+      "y": 860,
+      "w": 960,
+      "h": 48,
+      "asset": "ground"
+    },
+    {
+      "x": 140,
+      "y": 760,
+      "w": 110,
+      "h": 18,
+      "asset": "ground"
+    },
+    {
+      "x": 350,
+      "y": 660,
+      "w": 130,
+      "h": 18,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 750,
+      "w": 110,
+      "h": 18,
+      "asset": "ground"
+    },
+    {
+      "x": 640,
+      "y": 620,
+      "w": 130,
+      "h": 18,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "enemies": [],
@@ -17,18 +47,77 @@
   "ceilings": [],
   "movers": [],
   "hazards": [
-    { "x": 0, "y": 920, "w": 700, "h": 140, "kind": "water", "current": 0 }
+    {
+      "x": 0,
+      "y": 920,
+      "w": 700,
+      "h": 140,
+      "kind": "water",
+      "current": 0
+    }
   ],
   "decor": [
-    { "kind": "bowl", "x": 140, "y": 832, "w": 120, "h": 28, "rotation": 0, "asset": "bowl", "env": "ch2_silver" },
-    { "kind": "lantern", "x": 310, "y": 812, "w": 28, "h": 48, "rotation": 0, "asset": "lantern", "env": "ch2_silver" },
-    { "kind": "column", "x": 397, "y": 678, "w": 36, "h": 182, "rotation": 0, "asset": "hedge", "env": "ch2_silver" },
-    { "kind": "dewPlate", "x": 810, "y": 560, "w": 110, "h": 280, "asset": "dewplate", "env": "ch2_silver" },
-    { "kind": "lantern", "x": 850, "y": 812, "w": 28, "h": 48, "asset": "lantern", "env": "ch2_silver" }
+    {
+      "kind": "bowl",
+      "x": 140,
+      "y": 832,
+      "w": 120,
+      "h": 28,
+      "rotation": 0,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 310,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 397,
+      "y": 678,
+      "w": 36,
+      "h": 182,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 755,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 825,
+      "y": 580,
+      "w": 110,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    }
   ],
   "carrots": [
-    { "x": 195, "y": 715 },
-    { "x": 415, "y": 615 },
-    { "x": 705, "y": 575 }
+    {
+      "x": 195,
+      "y": 715
+    },
+    {
+      "x": 415,
+      "y": 615
+    },
+    {
+      "x": 705,
+      "y": 575
+    }
   ]
 }

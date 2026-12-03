@@ -4,36 +4,142 @@
   "height": 1080,
   "groundY": 920,
   "platforms": [
-    { "x": 40, "y": 540, "w": 150, "h": 24, "asset": "ground", "dim": true },
-    { "x": 230, "y": 820, "w": 180, "h": 28, "asset": "ground" },
-    { "x": 450, "y": 640, "w": 150, "h": 24, "asset": "ground", "dim": true },
-    { "x": 640, "y": 740, "w": 320, "h": 60, "asset": "ground" },
-    { "x": 520, "y": 420, "w": 160, "h": 24, "asset": "ground" }
+    {
+      "x": 40,
+      "y": 540,
+      "w": 150,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 230,
+      "y": 820,
+      "w": 180,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 450,
+      "y": 640,
+      "w": 150,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 640,
+      "y": 740,
+      "w": 320,
+      "h": 60,
+      "asset": "ground"
+    },
+    {
+      "x": 520,
+      "y": 420,
+      "w": 160,
+      "h": 24,
+      "asset": "ground"
+    }
   ],
   "walls": [],
   "ceilings": [
-    { "x": 0, "y": 170, "w": 960, "h": 90, "asset": "cave" }
+    {
+      "x": 0,
+      "y": 170,
+      "w": 960,
+      "h": 90,
+      "asset": "cave"
+    }
   ],
   "movers": [],
   "hazards": [
-    { "x": 0, "y": 960, "w": 340, "h": 140, "kind": "water", "current": 0 }
+    {
+      "x": 0,
+      "y": 960,
+      "w": 340,
+      "h": 140,
+      "kind": "water",
+      "current": 0
+    }
   ],
   "enemies": [
-    { "id": "silver_bat", "x": 320, "y": 460 }
+    {
+      "id": "silver_bat",
+      "x": 320,
+      "y": 460
+    }
   ],
   "items": [],
   "carrots": [
-    { "x": 115, "y": 495 },
-    { "x": 600, "y": 375 },
-    { "x": 760, "y": 695 }
+    {
+      "x": 115,
+      "y": 495
+    },
+    {
+      "x": 600,
+      "y": 375
+    },
+    {
+      "x": 525,
+      "y": 595
+    }
   ],
   "decor": [
-    { "kind": "reflection", "x": 40, "y": 700, "w": 150, "h": 24, "rotation": 0, "asset": "reflection" },
-    { "kind": "reflection", "x": 450, "y": 790, "w": 150, "h": 24, "rotation": 0, "asset": "reflection" },
-    { "kind": "falseMouth", "x": 270, "y": 720, "w": 100, "h": 80, "rotation": 0, "asset": "cave" },
-    { "kind": "stalactite", "x": 150, "y": 250, "w": 50, "h": 140, "rotation": 0, "asset": "stalactite" },
-    { "kind": "stalactite", "x": 720, "y": 250, "w": 50, "h": 110, "rotation": 0, "asset": "stalactite" },
-    { "kind": "wellhead", "x": 660, "y": 652, "w": 180, "h": 90, "rotation": 0, "asset": "wellhead" }
+    {
+      "kind": "reflection",
+      "x": 40,
+      "y": 700,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "reflection",
+      "x": 450,
+      "y": 790,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "falseMouth",
+      "x": 270,
+      "y": 720,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave"
+    },
+    {
+      "kind": "stalactite",
+      "x": 150,
+      "y": 250,
+      "w": 50,
+      "h": 140,
+      "rotation": 0,
+      "asset": "stalactite"
+    },
+    {
+      "kind": "stalactite",
+      "x": 720,
+      "y": 250,
+      "w": 50,
+      "h": 110,
+      "rotation": 0,
+      "asset": "stalactite"
+    },
+    {
+      "kind": "wellhead",
+      "x": 660,
+      "y": 652,
+      "w": 180,
+      "h": 90,
+      "rotation": 0,
+      "asset": "wellhead"
+    }
   ],
   "color": "#0c1014"
 }

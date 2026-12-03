@@ -7,20 +7,59 @@
     {
       "x": 0,
       "y": 900,
-      "w": 160,
-      "h": 16,
-      "break": { "profile": "silver", "hp": 0.8, "sources": ["still"], "regrow": 1.6 },
-      "asset": "skin"
-    },
-    { "x": 200, "y": 760, "w": 150, "h": 24, "asset": "ground" },
-    { "x": 360, "y": 540, "w": 180, "h": 24, "asset": "ground" },
-    { "x": 580, "y": 680, "w": 140, "h": 24, "asset": "ground" },
-    {
-      "x": 760,
-      "y": 840,
       "w": 180,
       "h": 16,
-      "break": { "profile": "silver", "hp": 0.8, "sources": ["still"], "regrow": 1.6 },
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      },
+      "asset": "skin"
+    },
+    {
+      "x": 180,
+      "y": 900,
+      "w": 600,
+      "h": 180,
+      "asset": "ground"
+    },
+    {
+      "x": 200,
+      "y": 760,
+      "w": 150,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 360,
+      "y": 540,
+      "w": 180,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 580,
+      "y": 680,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 780,
+      "y": 840,
+      "w": 160,
+      "h": 16,
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      },
       "asset": "skin"
     }
   ],
@@ -28,26 +67,102 @@
   "ceilings": [],
   "movers": [],
   "hazards": [
-    { "x": 0, "y": 904, "w": 180, "h": 160, "kind": "water", "current": 0 },
-    { "x": 780, "y": 904, "w": 180, "h": 160, "kind": "water", "current": 0 }
+    {
+      "x": 0,
+      "y": 904,
+      "w": 180,
+      "h": 160,
+      "kind": "water",
+      "current": 0
+    },
+    {
+      "x": 780,
+      "y": 904,
+      "w": 180,
+      "h": 160,
+      "kind": "water",
+      "current": 0
+    }
   ],
   "enemies": [
-    { "id": "star_wisp", "x": 640, "y": 560 }
+    {
+      "id": "star_wisp",
+      "x": 640,
+      "y": 560
+    }
   ],
   "items": [
-    { "id": "well_silver", "x": 450, "y": 505 }
+    {
+      "id": "well_silver",
+      "x": 450,
+      "y": 505
+    }
   ],
   "carrots": [
-    { "x": 275, "y": 715 },
-    { "x": 650, "y": 635 },
-    { "x": 850, "y": 795 }
+    {
+      "x": 275,
+      "y": 715
+    },
+    {
+      "x": 650,
+      "y": 635
+    },
+    {
+      "x": 860,
+      "y": 795
+    }
   ],
   "decor": [
-    { "kind": "reflection", "x": 10, "y": 916, "w": 140, "h": 20, "rotation": 0, "asset": "reflection", "env": "ch2_silver" },
-    { "kind": "lantern", "x": 230, "y": 712, "w": 28, "h": 48, "rotation": 0, "asset": "lantern", "env": "ch2_silver" },
-    { "kind": "column", "x": 430, "y": 560, "w": 36, "h": 360, "rotation": 0, "asset": "hedge", "env": "ch2_silver" },
-    { "kind": "bowl", "x": 600, "y": 652, "w": 110, "h": 28, "rotation": 0, "asset": "bowl", "env": "ch2_silver" },
-    { "kind": "lantern", "x": 680, "y": 632, "w": 28, "h": 48, "rotation": 0, "asset": "lantern", "env": "ch2_silver" }
+    {
+      "kind": "bowl",
+      "x": 220,
+      "y": 872,
+      "w": 120,
+      "h": 28,
+      "rotation": 0,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 365,
+      "y": 852,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 432,
+      "y": 562,
+      "w": 36,
+      "h": 348,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 560,
+      "y": 852,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 620,
+      "y": 872,
+      "w": 120,
+      "h": 28,
+      "rotation": 0,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    }
   ],
   "color": "#12161c"
 }

@@ -92,6 +92,35 @@
   ],
   "decor": [
     {
+      "kind": "column",
+      "x": 102,
+      "y": 858,
+      "w": 36,
+      "h": 222,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 164,
+      "y": 792,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 487,
+      "y": 778,
+      "w": 36,
+      "h": 302,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
       "kind": "dewPlate",
       "x": 560,
       "y": 600,
@@ -102,36 +131,7 @@
     },
     {
       "kind": "lantern",
-      "x": 100,
-      "y": 792,
-      "w": 28,
-      "h": 48,
-      "asset": "lantern",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "bowl",
-      "x": 60,
-      "y": 812,
-      "w": 110,
-      "h": 28,
-      "rotation": 0,
-      "asset": "bowl",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "reflection",
-      "x": 250,
-      "y": 916,
-      "w": 160,
-      "h": 20,
-      "rotation": 0,
-      "asset": "reflection",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "lantern",
-      "x": 780,
+      "x": 808,
       "y": 732,
       "w": 28,
       "h": 48,
@@ -159,7 +159,7 @@
       "y": 570
     },
     {
-      "x": 790,
+      "x": 758,
       "y": 735
     }
   ]
