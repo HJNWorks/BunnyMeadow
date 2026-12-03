@@ -2,96 +2,133 @@
   "id": "chunk_ch3_ridges_e",
   "width": 960,
   "height": 1080,
-  "groundY": 490,
+  "groundY": 660,
   "platforms": [
     {
       "x": 0,
-      "y": 490,
-      "w": 170,
+      "y": 260,
+      "w": 140,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 250,
-      "y": 540,
+      "x": 210,
+      "y": 380,
       "w": 150,
-      "h": 36,
+      "h": 32,
       "asset": "ground"
     },
     {
-      "x": 260,
-      "y": 360,
-      "w": 120,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 490,
-      "y": 460,
-      "w": 150,
-      "h": 36,
-      "asset": "ground"
-    },
-    {
-      "x": 520,
-      "y": 320,
+      "x": 380,
+      "y": 240,
       "w": 54,
       "h": 14,
       "asset": "pin"
     },
     {
-      "x": 670,
-      "y": 260,
+      "x": 430,
+      "y": 500,
+      "w": 150,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 560,
+      "y": 340,
+      "w": 120,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 690,
+      "y": 440,
       "w": 54,
       "h": 14,
       "asset": "pin"
     },
     {
       "x": 750,
-      "y": 400,
+      "y": 660,
       "w": 210,
       "h": 64,
       "asset": "ground"
     }
   ],
-  "walls": [
-    {
-      "x": 440,
-      "y": 260,
-      "w": 36,
-      "h": 180,
-      "asset": "cliff"
-    }
-  ],
-  "ceilings": [],
+  "walls": [],
   "enemies": [
     {
       "id": "copper_sentry",
-      "x": 545,
-      "y": 300
+      "x": 407,
+      "y": 222
     },
     {
       "id": "copper_sentry",
-      "x": 695,
-      "y": 240
+      "x": 717,
+      "y": 422
     }
   ],
-  "items": [],
   "carrots": [
     {
-      "x": 320,
-      "y": 320
+      "x": 285,
+      "y": 335
     },
     {
-      "x": 565,
-      "y": 420
+      "x": 505,
+      "y": 455
     },
     {
-      "x": 800,
-      "y": 350
+      "x": 830,
+      "y": 615
     }
   ],
-  "decor": [],
-  "hazards": [],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 620,
+      "y": 295
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 6,
+      "y": 242,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "hedge",
+      "x": 216,
+      "y": 320,
+      "w": 42,
+      "h": 60,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "column",
+      "x": 436,
+      "y": 382,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "hedge",
+      "x": 902,
+      "y": 592,
+      "w": 46,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    }
+  ],
   "color": "#efe5d0"
 }

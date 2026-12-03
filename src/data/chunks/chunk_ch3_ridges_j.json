@@ -1,0 +1,150 @@
+{
+  "id": "chunk_ch3_ridges_j",
+  "width": 960,
+  "height": 1080,
+  "groundY": 380,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 360,
+      "w": 130,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 350,
+      "y": 510,
+      "w": 135,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 450,
+      "y": 320,
+      "w": 125,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 610,
+      "y": 260,
+      "w": 54,
+      "h": 14,
+      "asset": "pin"
+    },
+    {
+      "x": 750,
+      "y": 380,
+      "w": 210,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 910,
+      "y": 60,
+      "w": 40,
+      "h": 320,
+      "asset": "cliff"
+    }
+  ],
+  "walls": [],
+  "movers": [
+    {
+      "x": 185,
+      "y": 420,
+      "w": 125,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 60,
+      "speed": 0.95,
+      "kind": "cloud",
+      "phase": 0.1
+    },
+    {
+      "x": 590,
+      "y": 430,
+      "w": 125,
+      "h": 28,
+      "axis": "y",
+      "amplitude": 75,
+      "speed": 1.05,
+      "kind": "cloud",
+      "phase": 0.55
+    }
+  ],
+  "enemies": [
+    {
+      "id": "copper_sentry",
+      "x": 637,
+      "y": 242
+    }
+  ],
+  "carrots": [
+    {
+      "x": 250,
+      "y": 375
+    },
+    {
+      "x": 418,
+      "y": 465
+    },
+    {
+      "x": 652,
+      "y": 360
+    },
+    {
+      "x": 790,
+      "y": 335
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 512,
+      "y": 275
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 6,
+      "y": 342,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "column",
+      "x": 356,
+      "y": 392,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 760,
+      "y": 222,
+      "w": 140,
+      "h": 155,
+      "rotation": 0,
+      "asset": "chimeframe",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "vine",
+      "x": 884,
+      "y": 100,
+      "w": 24,
+      "h": 130,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    }
+  ],
+  "color": "#efe5d0"
+}

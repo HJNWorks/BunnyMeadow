@@ -20,9 +20,9 @@
     },
     {
       "x": 160,
-      "y": 40,
+      "y": 30,
       "w": 40,
-      "h": 120,
+      "h": 130,
       "asset": "cliff"
     },
     {
@@ -83,41 +83,94 @@
     }
   ],
   "walls": [],
-  "ceilings": [],
   "enemies": [
     {
       "id": "copper_sentry",
-      "x": 445,
-      "y": -190
+      "x": 447,
+      "y": -188
     },
     {
       "id": "copper_sentry",
-      "x": 585,
-      "y": -40
+      "x": 587,
+      "y": -38
+    }
+  ],
+  "carrots": [
+    {
+      "x": 287,
+      "y": 90
+    },
+    {
+      "x": 335,
+      "y": -85
+    },
+    {
+      "x": 510,
+      "y": -115
+    },
+    {
+      "x": 667,
+      "y": -150
     }
   ],
   "items": [
     {
       "id": "mooncake",
       "x": 240,
-      "y": -225
+      "y": -235
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 335,
-      "y": -80
+      "kind": "hedge",
+      "x": 16,
+      "y": 132,
+      "w": 46,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
     },
     {
-      "x": 500,
-      "y": -120
+      "kind": "vine",
+      "x": 202,
+      "y": 55,
+      "w": 24,
+      "h": 110,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
     },
     {
-      "x": 665,
-      "y": -150
+      "kind": "column",
+      "x": 286,
+      "y": -158,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 755,
+      "y": -280,
+      "w": 135,
+      "h": 155,
+      "rotation": 0,
+      "asset": "chimeframe",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "lantern",
+      "x": 768,
+      "y": -168,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_ridges"
     }
   ],
-  "decor": [],
-  "hazards": [],
   "color": "#efe5d0"
 }

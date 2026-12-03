@@ -1,0 +1,137 @@
+{
+  "id": "chunk_ch3_grotto_h",
+  "width": 960,
+  "height": 1080,
+  "groundY": 820,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 540,
+      "w": 160,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 225,
+      "y": 630,
+      "w": 185,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 480,
+      "y": 730,
+      "w": 190,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 740,
+      "y": 820,
+      "w": 220,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "hazards": [
+    {
+      "kind": "drop",
+      "drop": "stalactite",
+      "x": 260,
+      "y": 227,
+      "w": 40,
+      "h": 403
+    },
+    {
+      "kind": "drop",
+      "drop": "stalactite",
+      "x": 365,
+      "y": 227,
+      "w": 40,
+      "h": 403
+    }
+  ],
+  "enemies": [
+    {
+      "id": "jade_mite",
+      "x": 585,
+      "y": 625
+    }
+  ],
+  "carrots": [
+    {
+      "x": 315,
+      "y": 585
+    },
+    {
+      "x": 575,
+      "y": 685
+    },
+    {
+      "x": 790,
+      "y": 775
+    }
+  ],
+  "decor": [
+    {
+      "kind": "stalactite",
+      "x": 140,
+      "y": 225,
+      "w": 60,
+      "h": 120,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "stalactite",
+      "x": 410,
+      "y": 225,
+      "w": 58,
+      "h": 110,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "column",
+      "x": 486,
+      "y": 612,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "lantern",
+      "x": 755,
+      "y": 772,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "rim",
+      "x": 902,
+      "y": 802,
+      "w": 52,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_grotto"
+    }
+  ],
+  "color": "#16241f",
+  "ceilings": [
+    {
+      "x": 0,
+      "y": 140,
+      "w": 470,
+      "h": 85
+    }
+  ]
+}

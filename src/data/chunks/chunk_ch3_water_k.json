@@ -1,0 +1,146 @@
+{
+  "id": "chunk_ch3_water_k",
+  "width": 960,
+  "height": 1080,
+  "groundY": 820,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 820,
+      "w": 160,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 240,
+      "y": 740,
+      "w": 130,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 430,
+      "y": 620,
+      "w": 150,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 280,
+      "y": 868,
+      "w": 90,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 460,
+      "y": 820,
+      "w": 220,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 780,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [
+    {
+      "x": 690,
+      "y": 540,
+      "w": 36,
+      "h": 180
+    }
+  ],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 160,
+      "y": 900,
+      "w": 300,
+      "h": 180
+    }
+  ],
+  "enemies": [
+    {
+      "id": "ford_crab",
+      "x": 570,
+      "y": 805
+    }
+  ],
+  "carrots": [
+    {
+      "x": 305,
+      "y": 695
+    },
+    {
+      "x": 570,
+      "y": 765
+    },
+    {
+      "x": 850,
+      "y": 735
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 505,
+      "y": 575
+    }
+  ],
+  "decor": [
+    {
+      "kind": "column",
+      "x": 20,
+      "y": 696,
+      "w": 32,
+      "h": 124,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "rim",
+      "x": 246,
+      "y": 722,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 436,
+      "y": 502,
+      "w": 40,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "wellhead",
+      "x": 830,
+      "y": 700,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "wellhead",
+      "env": "ch3_water"
+    }
+  ],
+  "color": "#ece2cc"
+}

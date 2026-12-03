@@ -1,0 +1,136 @@
+{
+  "id": "chunk_ch3_water_j",
+  "width": 960,
+  "height": 1080,
+  "groundY": 460,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 820,
+      "w": 150,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 205,
+      "y": 720,
+      "w": 210,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 455,
+      "y": 868,
+      "w": 95,
+      "h": 16,
+      "asset": "reed",
+      "break": {
+        "profile": "reed",
+        "hp": 0.15,
+        "sources": [
+          "stand"
+        ],
+        "regrow": 3.5
+      }
+    },
+    {
+      "x": 440,
+      "y": 610,
+      "w": 150,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 610,
+      "y": 510,
+      "w": 130,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 460,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 150,
+      "y": 900,
+      "w": 540,
+      "h": 180
+    }
+  ],
+  "enemies": [
+    {
+      "id": "ford_crab",
+      "x": 310,
+      "y": 705
+    }
+  ],
+  "carrots": [
+    {
+      "x": 255,
+      "y": 665
+    },
+    {
+      "x": 515,
+      "y": 565
+    },
+    {
+      "x": 675,
+      "y": 465
+    },
+    {
+      "x": 810,
+      "y": 415
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 6,
+      "y": 802,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "reflection",
+      "x": 250,
+      "y": 906,
+      "w": 140,
+      "h": 22,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "dewPlate",
+      "x": 544,
+      "y": 492,
+      "w": 40,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "column",
+      "x": 916,
+      "y": 336,
+      "w": 32,
+      "h": 124,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_water"
+    }
+  ],
+  "color": "#ece2cc"
+}

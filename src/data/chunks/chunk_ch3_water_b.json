@@ -2,19 +2,26 @@
   "id": "chunk_ch3_water_b",
   "width": 960,
   "height": 1080,
-  "groundY": 830,
+  "groundY": 820,
   "platforms": [
     {
-      "x": 70,
+      "x": 0,
+      "y": 820,
+      "w": 130,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 175,
       "y": 830,
       "w": 220,
       "h": 40,
       "asset": "ground"
     },
     {
-      "x": 360,
+      "x": 425,
       "y": 868,
-      "w": 100,
+      "w": 95,
       "h": 16,
       "asset": "reed",
       "break": {
@@ -27,77 +34,117 @@
       }
     },
     {
-      "x": 510,
-      "y": 820,
-      "w": 160,
+      "x": 350,
+      "y": 710,
+      "w": 130,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 525,
+      "y": 800,
+      "w": 205,
       "h": 40,
       "asset": "ground"
     },
     {
-      "x": 260,
-      "y": 710,
-      "w": 120,
-      "h": 32,
+      "x": 540,
+      "y": 690,
+      "w": 130,
+      "h": 28,
       "asset": "ground"
     },
     {
-      "x": 480,
-      "y": 640,
-      "w": 140,
-      "h": 32,
-      "asset": "ground"
-    },
-    {
-      "x": 750,
-      "y": 800,
-      "w": 210,
+      "x": 770,
+      "y": 820,
+      "w": 190,
       "h": 64,
       "asset": "ground"
     }
   ],
   "walls": [],
-  "ceilings": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 130,
+      "y": 900,
+      "w": 640,
+      "h": 180
+    }
+  ],
   "enemies": [
     {
       "id": "ford_crab",
-      "x": 180,
-      "y": 800
+      "x": 285,
+      "y": 815
     },
     {
       "id": "ford_crab",
-      "x": 580,
-      "y": 790
+      "x": 628,
+      "y": 785
+    }
+  ],
+  "carrots": [
+    {
+      "x": 285,
+      "y": 775
+    },
+    {
+      "x": 415,
+      "y": 665
+    },
+    {
+      "x": 740,
+      "y": 750
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 550,
-      "y": 605
+      "x": 605,
+      "y": 645
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 320,
-      "y": 670
+      "kind": "rim",
+      "x": 181,
+      "y": 812,
+      "w": 52,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_water"
     },
     {
-      "x": 510,
-      "y": 605
+      "kind": "reflection",
+      "x": 390,
+      "y": 906,
+      "w": 140,
+      "h": 22,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_water"
     },
     {
-      "x": 590,
-      "y": 605
-    }
-  ],
-  "decor": [],
-  "hazards": [
+      "kind": "rim",
+      "x": 531,
+      "y": 782,
+      "w": 49,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_water"
+    },
     {
-      "kind": "water",
-      "x": 0,
-      "y": 900,
-      "w": 750,
-      "h": 180
+      "kind": "dewPlate",
+      "x": 908,
+      "y": 695,
+      "w": 44,
+      "h": 125,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_water"
     }
   ],
   "color": "#ece2cc"

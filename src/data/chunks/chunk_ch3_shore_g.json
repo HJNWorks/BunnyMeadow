@@ -1,0 +1,117 @@
+{
+  "id": "chunk_ch3_shore_g",
+  "width": 960,
+  "height": 1080,
+  "groundY": 800,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 470,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 210,
+      "y": 570,
+      "w": 150,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 420,
+      "y": 670,
+      "w": 140,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 250,
+      "y": 780,
+      "w": 140,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 740,
+      "y": 800,
+      "w": 220,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 390,
+      "y": 900,
+      "w": 350,
+      "h": 180
+    }
+  ],
+  "carrots": [
+    {
+      "x": 285,
+      "y": 525
+    },
+    {
+      "x": 650,
+      "y": 685
+    },
+    {
+      "x": 790,
+      "y": 755
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 490,
+      "y": 625
+    }
+  ],
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 10,
+      "y": 405,
+      "w": 44,
+      "h": 65,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 430,
+      "y": 906,
+      "w": 120,
+      "h": 22,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "reflection",
+      "x": 590,
+      "y": 906,
+      "w": 120,
+      "h": 22,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "column",
+      "x": 912,
+      "y": 675,
+      "w": 34,
+      "h": 125,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_shore"
+    }
+  ],
+  "color": "#ece2cc"
+}

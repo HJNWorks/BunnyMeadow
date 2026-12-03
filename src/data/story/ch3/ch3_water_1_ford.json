@@ -7,32 +7,33 @@
   "chunks": [
     "chunk_ch3_water_a",
     "chunk_ch3_water_b",
-    "chunk_ch3_water_c"
+    "chunk_ch3_water_c",
+    "chunk_ch3_water_j"
   ],
   "playerSpawn": {
-    "x": 140,
+    "x": 110,
     "y": 800
   },
   "moonPool": {
-    "chunk": 1,
+    "chunk": 2,
     "x": 855,
-    "y": 780,
+    "y": 802,
     "line": "Only the stones hold."
   },
   "moonPools": [
     {
-      "chunk": 1,
+      "chunk": 2,
       "x": 855,
-      "y": 780,
+      "y": 802,
       "line": "Only the stones hold."
     }
   ],
   "exit": {
-    "chunk": 2,
-    "x": 900,
-    "y": 780
+    "chunk": 3,
+    "x": 870,
+    "y": 420
   },
-  "moonLine": "",
+  "moonLine": "Not even a feather floats here. Trust only stone.",
   "objective": "Nothing floats here. Trust only stone.",
   "env": "ch3_water",
   "sky": "#efe5d0",

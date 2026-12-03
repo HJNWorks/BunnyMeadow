@@ -1,0 +1,135 @@
+{
+  "id": "chunk_ch3_peach_g",
+  "width": 960,
+  "height": 1080,
+  "groundY": 900,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 700,
+      "w": 160,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 210,
+      "y": 600,
+      "w": 185,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 180,
+      "y": 860,
+      "w": 230,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 450,
+      "y": 730,
+      "w": 185,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 470,
+      "y": 900,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 720,
+      "y": 900,
+      "w": 240,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [
+    {
+      "x": 290,
+      "y": 628,
+      "w": 24,
+      "h": 232
+    },
+    {
+      "x": 530,
+      "y": 758,
+      "w": 24,
+      "h": 142
+    }
+  ],
+  "enemies": [
+    {
+      "id": "azure_bird",
+      "x": 560,
+      "y": 560
+    }
+  ],
+  "carrots": [
+    {
+      "x": 375,
+      "y": 690
+    },
+    {
+      "x": 540,
+      "y": 685
+    },
+    {
+      "x": 785,
+      "y": 855
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 300,
+      "y": 555
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 6,
+      "y": 682,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "hedge",
+      "x": 205,
+      "y": 792,
+      "w": 46,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "lantern",
+      "x": 585,
+      "y": 852,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 735,
+      "y": 660,
+      "w": 210,
+      "h": 240,
+      "rotation": 0,
+      "asset": "moondoor",
+      "env": "ch3_peach"
+    }
+  ],
+  "color": "#f3e6dc"
+}

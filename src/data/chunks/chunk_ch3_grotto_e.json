@@ -2,142 +2,167 @@
   "id": "chunk_ch3_grotto_e",
   "width": 960,
   "height": 1080,
-  "groundY": 780,
+  "groundY": 840,
   "platforms": [
     {
-      "x": 20,
+      "x": 0,
       "y": 840,
-      "w": 220,
+      "w": 210,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 260,
+      "y": 750,
+      "w": 150,
       "h": 32,
       "asset": "ground"
     },
     {
-      "x": 310,
-      "y": 860,
-      "w": 240,
-      "h": 32,
-      "asset": "ground"
-    },
-    {
-      "x": 110,
+      "x": 455,
       "y": 660,
       "w": 150,
-      "h": 26,
+      "h": 32,
       "asset": "ground"
     },
     {
-      "x": 350,
-      "y": 610,
-      "w": 160,
-      "h": 26,
-      "asset": "ground"
-    },
-    {
-      "x": 610,
-      "y": 780,
-      "w": 240,
-      "h": 48,
-      "asset": "ground"
-    },
-    {
-      "x": 880,
-      "y": 720,
-      "w": 80,
+      "x": 290,
+      "y": 540,
+      "w": 140,
       "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 565,
+      "y": 540,
+      "w": 130,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 740,
+      "y": 510,
+      "w": 220,
+      "h": 64,
       "asset": "ground"
     }
   ],
-  "walls": [],
+  "walls": [
+    {
+      "x": 215,
+      "y": 620,
+      "w": 34,
+      "h": 140
+    },
+    {
+      "x": 650,
+      "y": 640,
+      "w": 36,
+      "h": 240
+    }
+  ],
   "ceilings": [
     {
       "x": 0,
-      "y": 200,
+      "y": 140,
       "w": 960,
-      "h": 90,
-      "asset": "cave"
-    }
-  ],
-  "enemies": [
-    {
-      "id": "jade_mite",
-      "x": 310,
-      "y": 630
-    }
-  ],
-  "items": [
-    {
-      "id": "well_silver",
-      "x": 430,
-      "y": 575
-    }
-  ],
-  "carrots": [
-    {
-      "x": 185,
-      "y": 620
-    },
-    {
-      "x": 395,
-      "y": 575
-    },
-    {
-      "x": 465,
-      "y": 575
-    }
-  ],
-  "decor": [
-    {
-      "kind": "stalactite",
-      "x": 60,
-      "y": 290,
-      "w": 58,
-      "h": 105,
-      "asset": "stalactite",
-      "env": "ch3_grotto"
-    },
-    {
-      "kind": "falseMouth",
-      "x": 260,
-      "y": 490,
-      "w": 100,
-      "h": 80,
-      "asset": "cave",
-      "env": "ch3_grotto"
-    },
-    {
-      "kind": "stalactite",
-      "x": 700,
-      "y": 290,
-      "w": 62,
-      "h": 110,
-      "asset": "stalactite",
-      "env": "ch3_grotto"
+      "h": 85
     }
   ],
   "hazards": [
     {
       "kind": "drop",
       "drop": "stalactite",
-      "x": 140,
-      "y": 292,
+      "x": 315,
+      "y": 227,
       "w": 40,
-      "h": 548
+      "h": 523
     },
     {
       "kind": "drop",
       "drop": "stalactite",
-      "x": 370,
-      "y": 292,
+      "x": 510,
+      "y": 227,
       "w": 40,
-      "h": 568
+      "h": 433
     },
     {
       "kind": "drop",
       "drop": "stalactite",
-      "x": 480,
-      "y": 292,
+      "x": 615,
+      "y": 227,
       "w": 40,
-      "h": 568
+      "h": 313
+    }
+  ],
+  "enemies": [
+    {
+      "id": "jade_mite",
+      "x": 435,
+      "y": 590
+    }
+  ],
+  "carrots": [
+    {
+      "x": 335,
+      "y": 705
+    },
+    {
+      "x": 530,
+      "y": 615
+    },
+    {
+      "x": 630,
+      "y": 495
+    }
+  ],
+  "items": [
+    {
+      "id": "well_silver",
+      "x": 360,
+      "y": 495
+    }
+  ],
+  "decor": [
+    {
+      "kind": "stalactite",
+      "x": 80,
+      "y": 225,
+      "w": 58,
+      "h": 110,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "falseMouth",
+      "x": 240,
+      "y": 425,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "stalactite",
+      "x": 730,
+      "y": 225,
+      "w": 60,
+      "h": 115,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "column",
+      "x": 912,
+      "y": 386,
+      "w": 32,
+      "h": 124,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_grotto"
     }
   ],
   "color": "#16241f"

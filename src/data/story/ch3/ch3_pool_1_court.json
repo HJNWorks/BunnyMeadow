@@ -4,10 +4,35 @@
   "world": 6,
   "index": 1,
   "name": "Court",
-  "chunks": ["chunk_ch3_pool_a", "chunk_ch3_pool_b"],
-  "playerSpawn": { "x": 180, "y": 800 },
-  "exit": { "chunk": 1, "x": 760, "y": 800 },
-  "moonLine": "",
+  "chunks": [
+    "chunk_ch3_pool_a",
+    "chunk_ch3_pool_b",
+    "chunk_ch3_pool_c"
+  ],
+  "playerSpawn": {
+    "x": 130,
+    "y": 800
+  },
+  "moonPool": {
+    "chunk": 0,
+    "x": 825,
+    "y": 782,
+    "line": "Still water. Stand on each rim."
+  },
+  "moonPools": [
+    {
+      "chunk": 0,
+      "x": 825,
+      "y": 782,
+      "line": "Still water. Stand on each rim."
+    }
+  ],
+  "exit": {
+    "chunk": 2,
+    "x": 820,
+    "y": 780
+  },
+  "moonLine": "Still water under west light. Stand on each rim, then leave the peach.",
   "objective": "Stand still on each rim lip. Then refuse the peach.",
   "env": "ch3_pool",
   "sky": "#f3ead8",
@@ -15,14 +40,36 @@
   "weather": "none",
   "boss": {
     "kind": "old_face",
-    "x": 900,
-    "y": 860,
-    "court": { "chunk": 0, "x": 460, "y": 500, "w": 1080, "h": 580 },
+    "x": 1860,
+    "y": 850,
+    "court": {
+      "chunk": 1,
+      "x": 120,
+      "y": 420,
+      "w": 1520,
+      "h": 660
+    },
     "cuts": [
-      { "chunk": 0, "x": 500, "y": 814 },
-      { "chunk": 0, "x": 720, "y": 724 },
-      { "chunk": 1, "x": 120, "y": 724 },
-      { "chunk": 1, "x": 400, "y": 794 }
+      {
+        "chunk": 1,
+        "x": 370,
+        "y": 804
+      },
+      {
+        "chunk": 1,
+        "x": 720,
+        "y": 704
+      },
+      {
+        "chunk": 2,
+        "x": 120,
+        "y": 704
+      },
+      {
+        "chunk": 2,
+        "x": 420,
+        "y": 804
+      }
     ]
   }
 }

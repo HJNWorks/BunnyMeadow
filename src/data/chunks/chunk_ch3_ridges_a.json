@@ -54,9 +54,9 @@
       "asset": "cliff"
     },
     {
-      "x": 160,
+      "x": 180,
       "y": 470,
-      "w": 150,
+      "w": 140,
       "h": 36,
       "asset": "ground"
     },
@@ -96,41 +96,111 @@
       "asset": "ground"
     }
   ],
-  "walls": [],
-  "ceilings": [],
+  "walls": [
+    {
+      "x": 110,
+      "y": 300,
+      "w": 36,
+      "h": 260
+    },
+    {
+      "x": 525,
+      "y": 540,
+      "w": 36,
+      "h": 380
+    }
+  ],
   "enemies": [
     {
       "id": "copper_sentry",
-      "x": 635,
-      "y": 470
+      "x": 637,
+      "y": 472
+    }
+  ],
+  "carrots": [
+    {
+      "x": 227,
+      "y": 800
+    },
+    {
+      "x": 367,
+      "y": 720
+    },
+    {
+      "x": 227,
+      "y": 640
+    },
+    {
+      "x": 387,
+      "y": 360
+    },
+    {
+      "x": 617,
+      "y": 290
+    },
+    {
+      "x": 747,
+      "y": 220
     }
   ],
   "items": [
     {
       "id": "dew",
       "x": 95,
-      "y": 585
+      "y": 575
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 225,
-      "y": 800
+      "kind": "lantern",
+      "x": 135,
+      "y": 872,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_ridges"
     },
     {
-      "x": 365,
-      "y": 720
+      "kind": "vine",
+      "x": 444,
+      "y": 420,
+      "w": 24,
+      "h": 130,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
     },
     {
-      "x": 225,
-      "y": 640
+      "kind": "hedge",
+      "x": 645,
+      "y": 852,
+      "w": 48,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
     },
     {
-      "x": 615,
-      "y": 290
+      "kind": "rim",
+      "x": 816,
+      "y": 182,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "vine",
+      "x": 565,
+      "y": 610,
+      "w": 24,
+      "h": 120,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_ridges"
     }
   ],
-  "decor": [],
-  "hazards": [],
   "color": "#efe5d0"
 }
