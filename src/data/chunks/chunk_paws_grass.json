@@ -7,75 +7,123 @@
     {
       "x": 0,
       "y": 980,
-      "w": 440,
+      "w": 220,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 560,
-      "y": 880,
-      "w": 260,
-      "h": 28,
+      "x": 220,
+      "y": 910,
+      "w": 320,
+      "h": 170,
       "asset": "ground"
     },
     {
-      "x": 860,
+      "x": 540,
       "y": 980,
-      "w": 100,
+      "w": 190,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 565,
+      "y": 815,
+      "w": 140,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 766,
+      "y": 980,
+      "w": 194,
       "h": 100,
       "asset": "ground"
     }
   ],
-  "walls": [],
-  "enemies": [
+  "walls": [
     {
-      "id": "hedgehog",
-      "x": 680,
-      "y": 840
-    }
-  ],
-  "carrots": [
-    {
-      "x": 180,
-      "y": 948
-    },
-    {
-      "x": 230,
-      "y": 948
-    }
-  ],
-  "decor": [
-    {
-      "kind": "grass",
-      "x": 70,
-      "y": 964,
-      "w": 100,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground"
-    },
-    {
-      "kind": "hedge",
-      "x": 390,
+      "x": 730,
       "y": 900,
       "w": 36,
       "h": 80,
-      "rotation": 0,
       "asset": "hedge"
+    }
+  ],
+  "ceilings": [],
+  "enemies": [
+    {
+      "id": "hedgehog",
+      "x": 390,
+      "y": 894
+    }
+  ],
+  "movers": [],
+  "hazards": [],
+  "carrots": [
+    {
+      "x": 195,
+      "y": 940
+    },
+    {
+      "x": 380,
+      "y": 830
+    },
+    {
+      "x": 635,
+      "y": 775
+    }
+  ],
+  "items": [],
+  "decor": [
+    {
+      "kind": "burrow",
+      "x": 14,
+      "y": 888,
+      "w": 84,
+      "h": 92,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "meadow"
+    },
+    {
+      "kind": "kit",
+      "x": 135,
+      "y": 932,
+      "w": 36,
+      "h": 48,
+      "rotation": 0,
+      "env": "meadow"
     },
     {
       "kind": "grass",
-      "x": 600,
-      "y": 864,
-      "w": 90,
+      "x": 255,
+      "y": 894,
+      "w": 84,
       "h": 16,
       "rotation": 0,
-      "asset": "ground"
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "log",
+      "x": 565,
+      "y": 960,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 835,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
     }
   ],
-  "color": "#c5d48a",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
-  "items": []
+  "color": "#c5d48a"
 }

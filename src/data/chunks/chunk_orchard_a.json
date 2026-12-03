@@ -7,77 +7,141 @@
     {
       "x": 0,
       "y": 980,
-      "w": 290,
+      "w": 320,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 140,
-      "y": 900,
-      "w": 150,
-      "h": 28,
+      "x": 180,
+      "y": 875,
+      "w": 130,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 300,
-      "y": 820,
-      "w": 110,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 480,
-      "y": 820,
-      "w": 150,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 680,
-      "y": 900,
-      "w": 150,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 680,
-      "y": 990,
-      "w": 510,
+      "x": 400,
+      "y": 980,
+      "w": 560,
       "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 420,
+      "y": 765,
+      "w": 140,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 620,
+      "y": 665,
+      "w": 150,
+      "h": 26,
+      "asset": "bridge"
+    },
+    {
+      "x": 810,
+      "y": 745,
+      "w": 150,
+      "h": 26,
       "asset": "ground"
     }
   ],
   "walls": [
     {
-      "x": 420,
-      "y": 850,
+      "x": 340,
+      "y": 740,
       "w": 36,
-      "h": 130,
+      "h": 240,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [
     {
       "id": "crow",
-      "x": 540,
-      "y": 760
+      "x": 520,
+      "y": 660
+    },
+    {
+      "id": "hedgehog",
+      "x": 720,
+      "y": 964
     }
   ],
-  "color": "#c5d48a",
-  "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [
+  "carrots": [
     {
-      "kind": "hedge",
-      "x": 420,
-      "y": 850,
-      "w": 36,
-      "h": 130,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 245,
+      "y": 835
+    },
+    {
+      "x": 490,
+      "y": 725
+    },
+    {
+      "x": 695,
+      "y": 625
     }
   ],
-  "items": [],
-  "carrots": []
+  "items": [
+    {
+      "id": "dew",
+      "x": 540,
+      "y": 944
+    }
+  ],
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 65,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "vine",
+      "x": 276,
+      "y": 807,
+      "w": 24,
+      "h": 68,
+      "rotation": 0,
+      "env": "orchard"
+    },
+    {
+      "kind": "log",
+      "x": 425,
+      "y": 960,
+      "w": 86,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 635,
+      "y": 900,
+      "w": 36,
+      "h": 80,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "grass",
+      "x": 845,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "orchard"
+    }
+  ],
+  "color": "#c5d48a"
 }

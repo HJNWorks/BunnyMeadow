@@ -5,117 +5,144 @@
   "groundY": 980,
   "platforms": [
     {
-      "x": 280,
+      "x": 70,
+      "y": 890,
+      "w": 130,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 250,
       "y": 980,
       "w": 220,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 790,
-      "y": 870,
-      "w": 170,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
       "x": 530,
       "y": 720,
-      "w": 130,
+      "w": 135,
       "h": 24,
+      "asset": "log"
+    },
+    {
+      "x": 760,
+      "y": 860,
+      "w": 200,
+      "h": 220,
       "asset": "ground"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "carp",
-      "x": 90,
+      "x": 120,
       "y": 1000
     },
     {
       "id": "carp",
-      "x": 620,
+      "x": 595,
       "y": 1000
     },
     {
       "id": "carp",
-      "x": 770,
-      "y": 1000
-    },
-    {
-      "id": "carp",
-      "x": 700,
+      "x": 715,
       "y": 1000
     }
   ],
   "movers": [
     {
-      "x": 590,
-      "y": 910,
-      "w": 130,
+      "x": 530,
+      "y": 890,
+      "w": 140,
       "h": 28,
       "axis": "x",
       "amplitude": 55,
       "speed": 1.05,
-      "tint": 10066176
+      "kind": "raft"
     }
   ],
   "hazards": [
     {
       "x": 0,
       "y": 980,
-      "w": 280,
+      "w": 250,
       "h": 100,
       "kind": "water",
       "current": 40
     },
     {
-      "x": 500,
+      "x": 470,
       "y": 980,
-      "w": 460,
+      "w": 290,
       "h": 100,
       "kind": "water",
-      "current": 40
-    }
-  ],
-  "color": "#5f8794",
-  "ceilings": [],
-  "decor": [
-    {
-      "kind": "grass",
-      "x": 310,
-      "y": 964,
-      "w": 80,
-      "h": 16,
-      "asset": "ground",
-      "env": "riverbank"
-    },
-    {
-      "kind": "log",
-      "x": 810,
-      "y": 850,
-      "w": 110,
-      "h": 20,
-      "asset": "log",
-      "env": "riverbank"
-    }
-  ],
-  "items": [
-    {
-      "id": "mooncake",
-      "x": 595,
-      "y": 685
+      "current": 42
     }
   ],
   "carrots": [
     {
-      "x": 390,
-      "y": 930
+      "x": 135,
+      "y": 850
     },
     {
-      "x": 595,
-      "y": 650
+      "x": 360,
+      "y": 940
+    },
+    {
+      "x": 640,
+      "y": 825
     }
-  ]
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 598,
+      "y": 682
+    }
+  ],
+  "decor": [
+    {
+      "kind": "vine",
+      "x": 85,
+      "y": 824,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
+      "kind": "grass",
+      "x": 285,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "riverbank"
+    },
+    {
+      "kind": "lantern",
+      "x": 790,
+      "y": 816,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "riverbank"
+    },
+    {
+      "kind": "burrow",
+      "x": 830,
+      "y": 768,
+      "w": 106,
+      "h": 92,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "riverbank"
+    }
+  ],
+  "color": "#5f8794"
 }

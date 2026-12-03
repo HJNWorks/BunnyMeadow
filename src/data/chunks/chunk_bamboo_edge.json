@@ -12,11 +12,18 @@
       "asset": "ground"
     },
     {
-      "x": 140,
-      "y": 860,
-      "w": 110,
+      "x": 135,
+      "y": 855,
+      "w": 120,
       "h": 24,
       "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 750,
+      "w": 160,
+      "h": 24,
+      "asset": "bridge"
     },
     {
       "x": 720,
@@ -27,31 +34,33 @@
     },
     {
       "x": 760,
-      "y": 880,
-      "w": 120,
+      "y": 865,
+      "w": 130,
       "h": 24,
       "asset": "ground"
     }
   ],
   "walls": [
     {
-      "x": 80,
+      "x": 75,
       "y": 700,
       "w": 36,
       "h": 280,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [],
   "movers": [
     {
-      "x": 400,
-      "y": 980,
-      "w": 130,
+      "x": 420,
+      "y": 945,
+      "w": 140,
       "h": 28,
       "axis": "x",
-      "amplitude": 50,
+      "amplitude": 65,
       "speed": 1.05,
+      "kind": "log",
       "tint": 10066176
     }
   ],
@@ -65,28 +74,76 @@
       "current": 36
     }
   ],
-  "items": [],
-  "color": "#6b9458",
-  "ceilings": [],
-  "decor": [
+  "carrots": [
     {
-      "kind": "hedge",
-      "x": 80,
-      "y": 700,
-      "w": 36,
-      "h": 280,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 195,
+      "y": 815
     },
     {
-      "kind": "hedge",
-      "x": 80,
-      "y": 700,
-      "w": 36,
-      "h": 280,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 485,
+      "y": 890
+    },
+    {
+      "x": 825,
+      "y": 825
     }
   ],
-  "carrots": []
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 490,
+      "y": 712
+    }
+  ],
+  "decor": [
+    {
+      "kind": "vine",
+      "x": 148,
+      "y": 789,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "bamboo"
+    },
+    {
+      "kind": "grass",
+      "x": 150,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "bamboo"
+    },
+    {
+      "kind": "vine",
+      "x": 425,
+      "y": 684,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "bamboo"
+    },
+    {
+      "kind": "log",
+      "x": 745,
+      "y": 960,
+      "w": 90,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "bamboo"
+    },
+    {
+      "kind": "grass",
+      "x": 865,
+      "y": 964,
+      "w": 78,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "bamboo"
+    }
+  ],
+  "color": "#6b9458"
 }

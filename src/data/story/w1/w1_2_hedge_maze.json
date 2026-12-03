@@ -16,12 +16,12 @@
   "moonPool": {
     "chunk": 2,
     "x": 100,
-    "y": 920
+    "y": 944
   },
   "exit": {
     "chunk": 3,
-    "x": 890,
-    "y": 940
+    "x": 880,
+    "y": 930
   },
   "moonLine": "Hedges hold secrets. Bounce, little hopper.",
   "objective": "Climb the ledges. Bounce off hedges to keep hopping.",
@@ -30,7 +30,7 @@
     {
       "chunk": 2,
       "x": 100,
-      "y": 920
+      "y": 944
     }
   ]
 }

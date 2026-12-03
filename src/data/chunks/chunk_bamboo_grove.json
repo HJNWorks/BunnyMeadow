@@ -12,37 +12,37 @@
       "asset": "ground"
     },
     {
-      "x": 200,
+      "x": 180,
       "y": 860,
-      "w": 100,
+      "w": 120,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 200,
+      "x": 180,
       "y": 720,
-      "w": 100,
+      "w": 120,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 420,
-      "y": 690,
+      "x": 400,
+      "y": 675,
+      "w": 160,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 660,
+      "y": 860,
       "w": 120,
       "h": 24,
       "asset": "ground"
     },
     {
       "x": 660,
-      "y": 860,
-      "w": 100,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 660,
       "y": 720,
-      "w": 100,
+      "w": 120,
       "h": 24,
       "asset": "ground"
     },
@@ -70,65 +70,90 @@
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [
     {
       "id": "frog",
-      "x": 80,
-      "y": 930
+      "x": 100,
+      "y": 966
     },
     {
       "id": "squirrel",
-      "x": 470,
-      "y": 670
+      "x": 480,
+      "y": 657
     },
     {
       "id": "goat",
-      "x": 840,
-      "y": 930
+      "x": 865,
+      "y": 960
     }
   ],
-  "color": "#7fa35c",
-  "ceilings": [],
   "movers": [],
   "hazards": [],
-  "decor": [
+  "carrots": [
     {
-      "kind": "hedge",
-      "x": 320,
-      "y": 580,
-      "w": 40,
-      "h": 400,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 240,
+      "y": 820
     },
     {
-      "kind": "hedge",
-      "x": 600,
-      "y": 540,
-      "w": 40,
-      "h": 440,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 480,
+      "y": 610
     },
     {
-      "kind": "hedge",
-      "x": 320,
-      "y": 580,
-      "w": 40,
-      "h": 400,
-      "rotation": 0,
-      "asset": "hedge"
-    },
-    {
-      "kind": "hedge",
-      "x": 600,
-      "y": 540,
-      "w": 40,
-      "h": 440,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 720,
+      "y": 680
     }
   ],
   "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 35,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "bamboo"
+    },
+    {
+      "kind": "vine",
+      "x": 195,
+      "y": 654,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "bamboo"
+    },
+    {
+      "kind": "vine",
+      "x": 525,
+      "y": 609,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "bamboo"
+    },
+    {
+      "kind": "log",
+      "x": 795,
+      "y": 960,
+      "w": 84,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "bamboo"
+    },
+    {
+      "kind": "grass",
+      "x": 885,
+      "y": 964,
+      "w": 68,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "bamboo"
+    }
+  ],
+  "color": "#7fa35c"
 }

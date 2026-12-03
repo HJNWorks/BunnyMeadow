@@ -14,12 +14,12 @@
   "moonPool": {
     "chunk": 1,
     "x": 220,
-    "y": 940
+    "y": 944
   },
   "exit": {
     "chunk": 1,
     "x": 860,
-    "y": 920
+    "y": 930
   },
   "moonLine": "Follow the blossoms. Each night I will light a pool for you.",
   "objective": "Reach the puddle. Hear the Moon. Reach the tiny exit.",
@@ -32,7 +32,7 @@
     {
       "chunk": 1,
       "x": 220,
-      "y": 940
+      "y": 944
     }
   ]
 }

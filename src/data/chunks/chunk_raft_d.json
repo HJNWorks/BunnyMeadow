@@ -1,0 +1,139 @@
+{
+  "id": "chunk_raft_d",
+  "width": 960,
+  "height": 1080,
+  "groundY": 980,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 940,
+      "w": 160,
+      "h": 140,
+      "asset": "ground"
+    },
+    {
+      "x": 420,
+      "y": 660,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 615,
+      "y": 745,
+      "w": 135,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 760,
+      "y": 800,
+      "w": 200,
+      "h": 280,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "ceilings": [],
+  "enemies": [
+    {
+      "id": "carp",
+      "x": 390,
+      "y": 990
+    },
+    {
+      "id": "carp",
+      "x": 620,
+      "y": 990
+    }
+  ],
+  "movers": [
+    {
+      "x": 225,
+      "y": 830,
+      "w": 140,
+      "h": 28,
+      "axis": "y",
+      "amplitude": 75,
+      "speed": 1.15,
+      "kind": "raft"
+    }
+  ],
+  "hazards": [
+    {
+      "x": 160,
+      "y": 960,
+      "w": 600,
+      "h": 120,
+      "kind": "water",
+      "current": 42
+    }
+  ],
+  "carrots": [
+    {
+      "x": 295,
+      "y": 750
+    },
+    {
+      "x": 495,
+      "y": 620
+    },
+    {
+      "x": 680,
+      "y": 705
+    }
+  ],
+  "items": [],
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 35,
+      "y": 924,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "riverbank"
+    },
+    {
+      "kind": "vine",
+      "x": 438,
+      "y": 594,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
+      "kind": "log",
+      "x": 635,
+      "y": 725,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "riverbank"
+    },
+    {
+      "kind": "lantern",
+      "x": 795,
+      "y": 756,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "riverbank"
+    },
+    {
+      "kind": "burrow",
+      "x": 835,
+      "y": 708,
+      "w": 106,
+      "h": 92,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "riverbank"
+    }
+  ],
+  "color": "#4f7684"
+}

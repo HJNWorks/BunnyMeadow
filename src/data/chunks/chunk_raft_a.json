@@ -5,6 +5,7 @@
   "groundY": 980,
   "platforms": [],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "heron",
@@ -25,43 +26,49 @@
       "h": 28,
       "axis": "x",
       "amplitude": 0,
-      "speed": 0
+      "speed": 0,
+      "kind": "raft"
     },
     {
-      "x": 270,
+      "x": 275,
       "y": 870,
       "w": 150,
       "h": 28,
       "axis": "x",
-      "amplitude": 75,
-      "speed": 1.1
+      "amplitude": 65,
+      "speed": 1.05,
+      "kind": "raft"
     },
     {
       "x": 500,
-      "y": 730,
-      "w": 130,
-      "h": 24,
-      "axis": "x",
-      "amplitude": 60,
-      "speed": 1
+      "y": 740,
+      "w": 135,
+      "h": 26,
+      "axis": "y",
+      "amplitude": 45,
+      "speed": 1.15,
+      "kind": "log",
+      "tint": 10066176
     },
     {
       "x": 520,
-      "y": 870,
+      "y": 885,
       "w": 150,
       "h": 28,
       "axis": "y",
-      "amplitude": 55,
-      "speed": 1.25
+      "amplitude": 40,
+      "speed": 1.2,
+      "kind": "raft"
     },
     {
       "x": 760,
-      "y": 880,
-      "w": 150,
+      "y": 870,
+      "w": 155,
       "h": 28,
       "axis": "x",
       "amplitude": 50,
-      "speed": 1.05
+      "speed": 1,
+      "kind": "raft"
     }
   ],
   "hazards": [
@@ -74,38 +81,66 @@
       "current": 28
     }
   ],
-  "color": "#5f8794",
-  "ceilings": [],
-  "decor": [
+  "carrots": [
     {
-      "kind": "log",
-      "x": 60,
-      "y": 880,
-      "w": 100,
-      "h": 20,
-      "asset": "log",
-      "env": "riverbank"
+      "x": 350,
+      "y": 820
+    },
+    {
+      "x": 565,
+      "y": 675
+    },
+    {
+      "x": 835,
+      "y": 820
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 565,
-      "y": 695
+      "x": 595,
+      "y": 825
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 345,
-      "y": 820
+      "kind": "log",
+      "x": 58,
+      "y": 880,
+      "w": 96,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "riverbank"
     },
     {
-      "x": 565,
-      "y": 660
+      "kind": "lantern",
+      "x": 172,
+      "y": 856,
+      "w": 24,
+      "h": 42,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "riverbank"
     },
     {
-      "x": 835,
-      "y": 830
+      "kind": "vine",
+      "x": 460,
+      "y": 892,
+      "w": 28,
+      "h": 72,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
+      "kind": "vine",
+      "x": 745,
+      "y": 896,
+      "w": 26,
+      "h": 68,
+      "rotation": 0,
+      "env": "riverbank"
     }
-  ]
+  ],
+  "color": "#5f8794"
 }

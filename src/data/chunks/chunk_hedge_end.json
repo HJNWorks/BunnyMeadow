@@ -5,72 +5,156 @@
   "groundY": 980,
   "platforms": [
     {
-      "x": 120,
+      "x": 0,
+      "y": 770,
+      "w": 160,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 0,
       "y": 980,
-      "w": 840,
+      "w": 180,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 120,
-      "y": 900,
+      "x": 450,
+      "y": 650,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 640,
+      "y": 845,
       "w": 140,
-      "h": 28,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 300,
-      "y": 850,
-      "w": 130,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 480,
-      "y": 850,
-      "w": 140,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 660,
-      "y": 900,
-      "w": 140,
-      "h": 28,
+      "x": 520,
+      "y": 980,
+      "w": 440,
+      "h": 100,
       "asset": "ground"
     }
   ],
   "walls": [
     {
-      "x": 440,
-      "y": 860,
+      "x": 470,
+      "y": 740,
       "w": 36,
-      "h": 120,
+      "h": 240,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [
     {
       "id": "crow",
       "x": 540,
-      "y": 790
+      "y": 560
+    },
+    {
+      "id": "boar",
+      "x": 665,
+      "y": 962
     }
   ],
-  "color": "#c5d48a",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
-  "decor": [
+  "movers": [
     {
-      "kind": "hedge",
-      "x": 440,
-      "y": 860,
-      "w": 36,
-      "h": 120,
-      "rotation": 0,
-      "asset": "hedge"
+      "x": 250,
+      "y": 815,
+      "w": 135,
+      "h": 24,
+      "axis": "x",
+      "amplitude": 65,
+      "speed": 1.05,
+      "kind": "bridge"
+    },
+    {
+      "x": 240,
+      "y": 910,
+      "w": 130,
+      "h": 24,
+      "axis": "y",
+      "amplitude": 40,
+      "speed": 1.15,
+      "kind": "log",
+      "tint": 10066176
+    }
+  ],
+  "hazards": [],
+  "carrots": [
+    {
+      "x": 85,
+      "y": 730
+    },
+    {
+      "x": 315,
+      "y": 765
+    },
+    {
+      "x": 535,
+      "y": 610
+    },
+    {
+      "x": 710,
+      "y": 805
     }
   ],
   "items": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 35,
+      "y": 964,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "orchard"
+    },
+    {
+      "kind": "vine",
+      "x": 465,
+      "y": 584,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "orchard"
+    },
+    {
+      "kind": "hedge",
+      "x": 565,
+      "y": 900,
+      "w": 36,
+      "h": 80,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "orchard"
+    },
+    {
+      "kind": "lantern",
+      "x": 775,
+      "y": 936,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "orchard"
+    },
+    {
+      "kind": "burrow",
+      "x": 830,
+      "y": 886,
+      "w": 108,
+      "h": 94,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "orchard"
+    }
+  ],
+  "color": "#c5d48a"
 }

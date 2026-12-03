@@ -1,0 +1,168 @@
+{
+  "id": "chunk_raft_c",
+  "width": 960,
+  "height": 1080,
+  "groundY": 980,
+  "platforms": [
+    {
+      "x": 60,
+      "y": 910,
+      "w": 240,
+      "h": 170,
+      "asset": "ground"
+    },
+    {
+      "x": 270,
+      "y": 790,
+      "w": 135,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 380,
+      "y": 565,
+      "w": 165,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 565,
+      "y": 785,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 770,
+      "y": 920,
+      "w": 190,
+      "h": 160,
+      "asset": "ground"
+    }
+  ],
+  "walls": [
+    {
+      "x": 215,
+      "y": 790,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge"
+    }
+  ],
+  "ceilings": [],
+  "enemies": [
+    {
+      "id": "heron",
+      "x": 470,
+      "y": 420
+    },
+    {
+      "id": "carp",
+      "x": 480,
+      "y": 990
+    }
+  ],
+  "movers": [
+    {
+      "x": 580,
+      "y": 895,
+      "w": 135,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 45,
+      "speed": 1.05,
+      "kind": "raft"
+    }
+  ],
+  "hazards": [
+    {
+      "x": 0,
+      "y": 960,
+      "w": 60,
+      "h": 120,
+      "kind": "water",
+      "current": 36
+    },
+    {
+      "x": 300,
+      "y": 960,
+      "w": 470,
+      "h": 120,
+      "kind": "water",
+      "current": 38
+    }
+  ],
+  "carrots": [
+    {
+      "x": 275,
+      "y": 865
+    },
+    {
+      "x": 640,
+      "y": 745
+    },
+    {
+      "x": 855,
+      "y": 880
+    }
+  ],
+  "items": [
+    {
+      "id": "osmanthus_seed",
+      "x": 462,
+      "y": 526
+    }
+  ],
+  "decor": [
+    {
+      "kind": "grass",
+      "x": 85,
+      "y": 894,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "riverbank"
+    },
+    {
+      "kind": "vine",
+      "x": 395,
+      "y": 499,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
+      "kind": "log",
+      "x": 585,
+      "y": 765,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "riverbank"
+    },
+    {
+      "kind": "hedge",
+      "x": 795,
+      "y": 840,
+      "w": 36,
+      "h": 80,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "riverbank"
+    },
+    {
+      "kind": "grass",
+      "x": 865,
+      "y": 904,
+      "w": 80,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "riverbank"
+    }
+  ],
+  "color": "#557d8a"
+}

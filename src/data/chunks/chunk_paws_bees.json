@@ -12,65 +12,136 @@
       "asset": "ground"
     },
     {
-      "x": 360,
+      "x": 210,
       "y": 900,
-      "w": 150,
+      "w": 140,
       "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     },
     {
       "x": 600,
-      "y": 820,
+      "y": 770,
       "w": 150,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 820,
+      "x": 760,
       "y": 980,
-      "w": 140,
+      "w": 200,
       "h": 100,
       "asset": "ground"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [
     {
       "id": "bees",
-      "x": 270,
+      "x": 380,
+      "y": 790
+    }
+  ],
+  "movers": [
+    {
+      "x": 410,
+      "y": 860,
+      "w": 130,
+      "h": 26,
+      "axis": "x",
+      "amplitude": 45,
+      "speed": 1,
+      "kind": "log",
+      "tint": 10066176
+    },
+    {
+      "x": 610,
+      "y": 910,
+      "w": 120,
+      "h": 26,
+      "axis": "y",
+      "amplitude": 32,
+      "speed": 1.1,
+      "kind": "log",
+      "tint": 10066176
+    }
+  ],
+  "hazards": [
+    {
+      "x": 180,
+      "y": 990,
+      "w": 580,
+      "h": 90,
+      "kind": "water",
+      "current": 20
+    }
+  ],
+  "carrots": [
+    {
+      "x": 110,
+      "y": 940
+    },
+    {
+      "x": 280,
       "y": 860
+    },
+    {
+      "x": 475,
+      "y": 815
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 670,
-      "y": 788
+      "x": 675,
+      "y": 734
+    },
+    {
+      "id": "dew",
+      "x": 860,
+      "y": 944
     }
   ],
   "decor": [
     {
       "kind": "grass",
-      "x": 380,
-      "y": 884,
-      "w": 100,
+      "x": 30,
+      "y": 964,
+      "w": 90,
       "h": 16,
       "rotation": 0,
-      "asset": "ground"
+      "asset": "ground",
+      "env": "meadow"
     },
     {
-      "kind": "grass",
-      "x": 620,
-      "y": 804,
-      "w": 100,
-      "h": 16,
+      "kind": "vine",
+      "x": 220,
+      "y": 836,
+      "w": 24,
+      "h": 64,
       "rotation": 0,
-      "asset": "ground"
+      "env": "meadow"
+    },
+    {
+      "kind": "hedge",
+      "x": 615,
+      "y": 700,
+      "w": 32,
+      "h": 70,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "meadow"
+    },
+    {
+      "kind": "log",
+      "x": 785,
+      "y": 960,
+      "w": 92,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "meadow"
     }
   ],
-  "color": "#bed593",
-  "ceilings": [],
-  "movers": [],
-  "hazards": [],
-  "carrots": []
+  "color": "#bed593"
 }

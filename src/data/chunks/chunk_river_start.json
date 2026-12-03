@@ -7,80 +7,106 @@
     {
       "x": 0,
       "y": 980,
-      "w": 320,
+      "w": 300,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 720,
-      "y": 980,
-      "w": 240,
-      "h": 100,
-      "asset": "ground"
-    },
-    {
-      "x": 430,
-      "y": 790,
-      "w": 130,
+      "x": 410,
+      "y": 810,
+      "w": 160,
       "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 700,
+      "y": 980,
+      "w": 260,
+      "h": 100,
       "asset": "ground"
     }
   ],
   "walls": [],
+  "ceilings": [],
   "enemies": [],
   "movers": [
     {
-      "x": 460,
-      "y": 970,
+      "x": 430,
+      "y": 950,
       "w": 140,
       "h": 28,
       "axis": "x",
-      "amplitude": 70,
-      "speed": 1.2,
+      "amplitude": 65,
+      "speed": 1.15,
+      "kind": "log",
       "tint": 10066176
     }
   ],
   "hazards": [
     {
-      "x": 320,
+      "x": 300,
       "y": 980,
       "w": 400,
-      "h": 110,
+      "h": 100,
       "kind": "water",
       "current": 40
     }
   ],
-  "color": "#7aa0a8",
-  "ceilings": [],
+  "carrots": [
+    {
+      "x": 230,
+      "y": 940
+    },
+    {
+      "x": 490,
+      "y": 768
+    },
+    {
+      "x": 775,
+      "y": 940
+    }
+  ],
+  "items": [],
   "decor": [
     {
       "kind": "grass",
-      "x": 120,
+      "x": 65,
       "y": 964,
-      "w": 80,
+      "w": 84,
       "h": 16,
+      "rotation": 0,
       "asset": "ground",
       "env": "riverbank"
     },
     {
+      "kind": "vine",
+      "x": 425,
+      "y": 744,
+      "w": 24,
+      "h": 66,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
       "kind": "log",
-      "x": 760,
+      "x": 735,
       "y": 960,
-      "w": 120,
+      "w": 100,
       "h": 20,
+      "rotation": 0,
       "asset": "log",
+      "env": "riverbank"
+    },
+    {
+      "kind": "grass",
+      "x": 865,
+      "y": 964,
+      "w": 78,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
       "env": "riverbank"
     }
   ],
-  "items": [],
-  "carrots": [
-    {
-      "x": 495,
-      "y": 750
-    },
-    {
-      "x": 530,
-      "y": 910
-    }
-  ]
+  "color": "#7aa0a8"
 }

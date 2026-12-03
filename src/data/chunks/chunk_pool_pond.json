@@ -7,99 +7,173 @@
     {
       "x": 0,
       "y": 980,
-      "w": 960,
+      "w": 320,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 90,
+      "y": 865,
+      "w": 120,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 240,
+      "y": 760,
+      "w": 130,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 95,
+      "y": 650,
+      "w": 130,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 250,
+      "y": 545,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 370,
+      "y": 900,
+      "w": 150,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 560,
+      "y": 840,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 680,
+      "y": 980,
+      "w": 280,
       "h": 100,
       "asset": "ground"
     }
   ],
   "walls": [
     {
-      "x": 260,
-      "y": 770,
-      "w": 48,
-      "h": 110,
+      "x": 36,
+      "y": 860,
+      "w": 36,
+      "h": 120,
       "asset": "hedge"
     },
     {
-      "x": 80,
-      "y": 870,
-      "w": 48,
-      "h": 110,
-      "asset": "hedge"
-    },
-    {
-      "x": 80,
-      "y": 620,
-      "w": 48,
-      "h": 110,
-      "asset": "hedge"
-    },
-    {
-      "x": 260,
-      "y": 530,
-      "w": 48,
-      "h": 110,
+      "x": 700,
+      "y": 880,
+      "w": 36,
+      "h": 100,
       "asset": "hedge"
     }
   ],
+  "ceilings": [],
   "enemies": [],
+  "movers": [],
+  "hazards": [
+    {
+      "x": 320,
+      "y": 990,
+      "w": 360,
+      "h": 90,
+      "kind": "water",
+      "current": 12
+    }
+  ],
   "carrots": [
     {
-      "x": 280,
-      "y": 740
+      "x": 150,
+      "y": 825
     },
     {
-      "x": 100,
-      "y": 580
+      "x": 305,
+      "y": 720
+    },
+    {
+      "x": 445,
+      "y": 860
+    },
+    {
+      "x": 630,
+      "y": 800
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 280,
-      "y": 500
+      "x": 325,
+      "y": 508
     }
   ],
   "decor": [
     {
-      "kind": "hedge",
-      "x": 260,
-      "y": 760,
-      "w": 48,
-      "h": 120,
+      "kind": "grass",
+      "x": 96,
+      "y": 964,
+      "w": 84,
+      "h": 16,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "ground",
+      "env": "meadow"
     },
     {
-      "kind": "hedge",
-      "x": 80,
-      "y": 860,
-      "w": 48,
-      "h": 120,
+      "kind": "kit",
+      "x": 270,
+      "y": 932,
+      "w": 36,
+      "h": 48,
       "rotation": 0,
-      "asset": "hedge"
+      "env": "meadow"
     },
     {
-      "kind": "hedge",
-      "x": 80,
-      "y": 610,
-      "w": 48,
-      "h": 120,
+      "kind": "vine",
+      "x": 258,
+      "y": 481,
+      "w": 24,
+      "h": 64,
       "rotation": 0,
-      "asset": "hedge"
+      "env": "meadow"
     },
     {
-      "kind": "hedge",
-      "x": 260,
-      "y": 520,
-      "w": 48,
-      "h": 120,
+      "kind": "log",
+      "x": 405,
+      "y": 882,
+      "w": 80,
+      "h": 18,
       "rotation": 0,
-      "asset": "hedge"
+      "asset": "log",
+      "env": "meadow"
+    },
+    {
+      "kind": "lantern",
+      "x": 760,
+      "y": 936,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "meadow"
+    },
+    {
+      "kind": "burrow",
+      "x": 815,
+      "y": 888,
+      "w": 96,
+      "h": 92,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "meadow"
     }
   ],
-  "color": "#9bb56e",
-  "ceilings": [],
-  "movers": [],
-  "hazards": []
+  "color": "#9bb56e"
 }

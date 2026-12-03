@@ -16,13 +16,13 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 240,
-    "y": 830
+    "x": 100,
+    "y": 944
   },
   "exit": {
     "chunk": 4,
-    "x": 900,
-    "y": 940
+    "x": 890,
+    "y": 930
   },
   "moonLine": "She is safe above the clouds. Climb when the water turns silver.",
   "objective": "Climb the bamboo shafts. Bounce off the green walls.",
@@ -31,8 +31,8 @@
   "moonPools": [
     {
       "chunk": 2,
-      "x": 240,
-      "y": 830
+      "x": 100,
+      "y": 944
     }
   ]
 }

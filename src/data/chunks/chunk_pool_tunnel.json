@@ -7,8 +7,22 @@
     {
       "x": 0,
       "y": 980,
-      "w": 300,
+      "w": 280,
       "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 260,
+      "y": 890,
+      "w": 130,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 580,
+      "y": 780,
+      "w": 140,
+      "h": 26,
       "asset": "ground"
     },
     {
@@ -20,33 +34,120 @@
     }
   ],
   "walls": [],
-  "ceilings": [],
+  "ceilings": [
+    {
+      "x": 0,
+      "y": 500,
+      "w": 320,
+      "h": 64
+    },
+    {
+      "x": 340,
+      "y": 470,
+      "w": 300,
+      "h": 56
+    }
+  ],
   "enemies": [],
   "movers": [
     {
-      "x": 330,
-      "y": 900,
-      "w": 140,
-      "h": 28,
+      "x": 420,
+      "y": 845,
+      "w": 130,
+      "h": 26,
       "axis": "y",
-      "amplitude": 90,
-      "speed": 1.15,
-      "tint": 6978880
-    },
-    {
-      "x": 540,
-      "y": 860,
-      "w": 140,
-      "h": 28,
-      "axis": "y",
-      "amplitude": 70,
+      "amplitude": 60,
       "speed": 1.05,
+      "kind": "log",
       "tint": 6978880
     }
   ],
-  "color": "#4a5a38",
   "hazards": [],
-  "decor": [],
-  "items": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 220,
+      "y": 940
+    },
+    {
+      "x": 325,
+      "y": 850
+    },
+    {
+      "x": 485,
+      "y": 760
+    },
+    {
+      "x": 650,
+      "y": 740
+    }
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 830,
+      "y": 942
+    }
+  ],
+  "decor": [
+    {
+      "kind": "burrow",
+      "x": 16,
+      "y": 885,
+      "w": 92,
+      "h": 95,
+      "rotation": 0,
+      "asset": "exit",
+      "env": "meadow"
+    },
+    {
+      "kind": "kit",
+      "x": 170,
+      "y": 932,
+      "w": 36,
+      "h": 48,
+      "rotation": 0,
+      "env": "meadow"
+    },
+    {
+      "kind": "grass",
+      "x": 270,
+      "y": 874,
+      "w": 84,
+      "h": 16,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "hedge",
+      "x": 670,
+      "y": 716,
+      "w": 32,
+      "h": 64,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "meadow"
+    },
+    {
+      "kind": "log",
+      "x": 745,
+      "y": 960,
+      "w": 96,
+      "h": 20,
+      "rotation": 0,
+      "asset": "log",
+      "env": "meadow"
+    },
+    {
+      "kind": "lantern",
+      "x": 900,
+      "y": 934,
+      "w": 26,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "meadow"
+    }
+  ],
+  "color": "#4a5a38"
 }
