@@ -5,71 +5,113 @@
   "groundY": 860,
   "platforms": [
     {
-      "x": 40,
+      "x": 0,
       "y": 860,
-      "w": 360,
+      "w": 320,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 170,
-      "y": 710,
-      "w": 140,
-      "h": 26,
+      "x": 360,
+      "y": 770,
+      "w": 180,
+      "h": 36,
       "asset": "ground"
     },
     {
-      "x": 430,
-      "y": 800,
+      "x": 250,
+      "y": 650,
       "w": 150,
       "h": 28,
       "asset": "ground"
     },
     {
-      "x": 640,
-      "y": 710,
-      "w": 160,
+      "x": 560,
+      "y": 690,
+      "w": 140,
       "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 620,
+      "y": 800,
+      "w": 340,
+      "h": 64,
       "asset": "ground"
     }
   ],
   "walls": [],
-  "ceilings": [],
-  "enemies": [],
+  "carrots": [
+    {
+      "x": 450,
+      "y": 725
+    },
+    {
+      "x": 630,
+      "y": 645
+    },
+    {
+      "x": 735,
+      "y": 755
+    }
+  ],
   "items": [
     {
-      "id": "mooncake",
-      "x": 240,
-      "y": 675
+      "id": "dew",
+      "x": 325,
+      "y": 605
     }
   ],
   "decor": [
     {
-      "kind": "rim",
-      "x": 70,
-      "y": 836,
-      "w": 130,
-      "h": 24,
-      "asset": "rim",
+      "kind": "moonDoor",
+      "x": 14,
+      "y": 620,
+      "w": 200,
+      "h": 240,
+      "rotation": 0,
+      "asset": "moondoor",
+      "env": "ch3_pool"
+    },
+    {
+      "kind": "bowl",
+      "x": 236,
+      "y": 834,
+      "w": 66,
+      "h": 26,
+      "rotation": 0,
+      "asset": "bowl",
       "env": "ch3_pool"
     },
     {
       "kind": "rim",
-      "x": 260,
-      "y": 836,
-      "w": 120,
-      "h": 24,
+      "x": 372,
+      "y": 752,
+      "w": 48,
+      "h": 18,
+      "rotation": 0,
       "asset": "rim",
       "env": "ch3_pool"
-    }
-  ],
-  "hazards": [
+    },
     {
-      "kind": "water",
-      "x": 420,
-      "y": 940,
-      "w": 540,
-      "h": 140
+      "kind": "dewPlate",
+      "x": 492,
+      "y": 652,
+      "w": 40,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_pool"
+    },
+    {
+      "kind": "column",
+      "x": 912,
+      "y": 682,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_pool"
     }
   ],
   "color": "#efe6d4"

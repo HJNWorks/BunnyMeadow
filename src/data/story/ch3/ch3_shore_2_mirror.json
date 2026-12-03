@@ -4,14 +4,36 @@
   "world": 1,
   "index": 2,
   "name": "Mirror Sky",
-  "chunks": ["chunk_ch3_shore_d", "chunk_ch3_shore_e", "chunk_ch3_shore_f"],
-  "playerSpawn": { "x": 140, "y": 800 },
-  "moonPool": { "chunk": 1, "x": 870, "y": 740, "line": "Jade holds. Silver is only sky." },
-  "moonPools": [
-    { "chunk": 1, "x": 870, "y": 740, "line": "Jade holds. Silver is only sky." }
+  "chunks": [
+    "chunk_ch3_shore_d",
+    "chunk_ch3_shore_e",
+    "chunk_ch3_shore_f",
+    "chunk_ch3_shore_h"
   ],
-  "exit": { "chunk": 2, "x": 900, "y": 720 },
-  "moonLine": "",
+  "playerSpawn": {
+    "x": 110,
+    "y": 550
+  },
+  "moonPool": {
+    "chunk": 2,
+    "x": 845,
+    "y": 742,
+    "line": "Jade holds. Silver is only sky."
+  },
+  "moonPools": [
+    {
+      "chunk": 2,
+      "x": 845,
+      "y": 742,
+      "line": "Jade holds. Silver is only sky."
+    }
+  ],
+  "exit": {
+    "chunk": 3,
+    "x": 860,
+    "y": 440
+  },
+  "moonLine": "Jade holds a paw. Silver is only the sky looking back.",
   "objective": "Some stones are only the sky. Land on jade.",
   "env": "ch3_shore",
   "sky": "#f1e6cf",

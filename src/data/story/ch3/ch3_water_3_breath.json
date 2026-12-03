@@ -7,32 +7,34 @@
   "chunks": [
     "chunk_ch3_water_g",
     "chunk_ch3_water_h",
-    "chunk_ch3_water_i"
+    "chunk_ch3_water_i",
+    "chunk_ch3_water_m",
+    "chunk_ch3_water_n"
   ],
   "playerSpawn": {
-    "x": 140,
-    "y": 800
+    "x": 110,
+    "y": 760
   },
   "moonPool": {
     "chunk": 1,
-    "x": 860,
-    "y": 780,
+    "x": 845,
+    "y": 722,
     "line": "Ride the rise. Leave before the sink."
   },
   "moonPools": [
     {
       "chunk": 1,
-      "x": 860,
-      "y": 780,
+      "x": 845,
+      "y": 722,
       "line": "Ride the rise. Leave before the sink."
     }
   ],
   "exit": {
-    "chunk": 2,
-    "x": 900,
-    "y": 740
+    "chunk": 4,
+    "x": 870,
+    "y": 680
   },
-  "moonLine": "",
+  "moonLine": "The river breathes in stone. Cross on the rise, leave before the sink.",
   "objective": "The stones breathe. Cross on the rise, leave before they sink.",
   "env": "ch3_water",
   "sky": "#efe5d0",

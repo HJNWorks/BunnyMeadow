@@ -1,0 +1,160 @@
+{
+  "id": "chunk_ch3_grotto_g",
+  "width": 960,
+  "height": 1080,
+  "groundY": 680,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 500,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 210,
+      "y": 495,
+      "w": 135,
+      "h": 28,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 405,
+      "y": 445,
+      "w": 145,
+      "h": 28,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 600,
+      "y": 540,
+      "w": 125,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 160,
+      "y": 845,
+      "w": 185,
+      "h": 48,
+      "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 800,
+      "w": 175,
+      "h": 48,
+      "asset": "ground"
+    },
+    {
+      "x": 625,
+      "y": 735,
+      "w": 115,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 775,
+      "y": 680,
+      "w": 185,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "ceilings": [
+    {
+      "x": 0,
+      "y": 150,
+      "w": 960,
+      "h": 85
+    }
+  ],
+  "enemies": [
+    {
+      "id": "jade_mite",
+      "x": 630,
+      "y": 635
+    }
+  ],
+  "carrots": [
+    {
+      "x": 278,
+      "y": 450
+    },
+    {
+      "x": 305,
+      "y": 800
+    },
+    {
+      "x": 498,
+      "y": 755
+    },
+    {
+      "x": 805,
+      "y": 635
+    }
+  ],
+  "items": [
+    {
+      "id": "mooncake",
+      "x": 478,
+      "y": 400
+    }
+  ],
+  "decor": [
+    {
+      "kind": "stalactite",
+      "x": 155,
+      "y": 235,
+      "w": 58,
+      "h": 110,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "wellhead",
+      "x": 172,
+      "y": 765,
+      "w": 96,
+      "h": 80,
+      "rotation": 0,
+      "asset": "wellhead",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "falseMouth",
+      "x": 455,
+      "y": 590,
+      "w": 105,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "stalactite",
+      "x": 750,
+      "y": 235,
+      "w": 62,
+      "h": 115,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "lantern",
+      "x": 918,
+      "y": 632,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_grotto"
+    }
+  ],
+  "color": "#16241f"
+}

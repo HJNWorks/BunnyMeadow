@@ -7,32 +7,33 @@
   "chunks": [
     "chunk_ch3_grotto_a",
     "chunk_ch3_grotto_b",
-    "chunk_ch3_grotto_c"
+    "chunk_ch3_grotto_c",
+    "chunk_ch3_grotto_g"
   ],
   "playerSpawn": {
     "x": 100,
-    "y": 860
+    "y": 500
   },
   "moonPool": {
     "chunk": 1,
-    "x": 670,
-    "y": 760,
+    "x": 855,
+    "y": 822,
     "line": "Not every mouth goes through."
   },
   "moonPools": [
     {
       "chunk": 1,
-      "x": 670,
-      "y": 760,
+      "x": 855,
+      "y": 822,
       "line": "Not every mouth goes through."
     }
   ],
   "exit": {
-    "chunk": 2,
-    "x": 880,
-    "y": 760
+    "chunk": 3,
+    "x": 875,
+    "y": 640
   },
-  "moonLine": "",
+  "moonLine": "Not every jade mouth goes through. Follow the silver on the true lip.",
   "objective": "Follow the lit ledges. Dash through the jade haze.",
   "env": "ch3_grotto",
   "sky": "#16241f",

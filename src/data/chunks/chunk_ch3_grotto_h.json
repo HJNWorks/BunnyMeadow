@@ -1,0 +1,127 @@
+{
+  "id": "chunk_ch3_grotto_h",
+  "width": 960,
+  "height": 1080,
+  "groundY": 820,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 540,
+      "w": 155,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 210,
+      "y": 645,
+      "w": 205,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 470,
+      "y": 735,
+      "w": 200,
+      "h": 32,
+      "asset": "ground"
+    },
+    {
+      "x": 735,
+      "y": 820,
+      "w": 225,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "ceilings": [
+    {
+      "x": 0,
+      "y": 140,
+      "w": 465,
+      "h": 85
+    }
+  ],
+  "hazards": [
+    {
+      "kind": "drop",
+      "drop": "stalactite",
+      "x": 225,
+      "y": 227,
+      "w": 40,
+      "h": 418
+    },
+    {
+      "kind": "drop",
+      "drop": "stalactite",
+      "x": 355,
+      "y": 227,
+      "w": 40,
+      "h": 418
+    }
+  ],
+  "enemies": [
+    {
+      "id": "jade_mite",
+      "x": 585,
+      "y": 625
+    }
+  ],
+  "carrots": [
+    {
+      "x": 310,
+      "y": 600
+    },
+    {
+      "x": 570,
+      "y": 690
+    },
+    {
+      "x": 795,
+      "y": 775
+    }
+  ],
+  "decor": [
+    {
+      "kind": "stalactite",
+      "x": 110,
+      "y": 225,
+      "w": 58,
+      "h": 115,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "stalactite",
+      "x": 402,
+      "y": 225,
+      "w": 56,
+      "h": 110,
+      "rotation": 0,
+      "asset": "stalactite",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "column",
+      "x": 480,
+      "y": 617,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_grotto"
+    },
+    {
+      "kind": "lantern",
+      "x": 745,
+      "y": 772,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_grotto"
+    }
+  ],
+  "color": "#16241f"
+}

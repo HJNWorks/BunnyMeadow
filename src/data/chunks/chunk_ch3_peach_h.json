@@ -1,0 +1,162 @@
+{
+  "id": "chunk_ch3_peach_h",
+  "width": 960,
+  "height": 1080,
+  "groundY": 780,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 680,
+      "w": 150,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 220,
+      "y": 740,
+      "w": 100,
+      "h": 16,
+      "asset": "branch"
+    },
+    {
+      "x": 335,
+      "y": 650,
+      "w": 195,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 420,
+      "y": 678,
+      "w": 26,
+      "h": 102,
+      "asset": "trunk"
+    },
+    {
+      "x": 345,
+      "y": 780,
+      "w": 185,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 575,
+      "y": 650,
+      "w": 155,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 640,
+      "y": 678,
+      "w": 26,
+      "h": 102,
+      "asset": "trunk"
+    },
+    {
+      "x": 580,
+      "y": 780,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 750,
+      "y": 780,
+      "w": 210,
+      "h": 64,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "hazards": [
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 355,
+      "y": 678,
+      "w": 40,
+      "h": 102
+    },
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 475,
+      "y": 678,
+      "w": 40,
+      "h": 102
+    },
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 590,
+      "y": 678,
+      "w": 40,
+      "h": 102
+    }
+  ],
+  "carrots": [
+    {
+      "x": 270,
+      "y": 695
+    },
+    {
+      "x": 432,
+      "y": 605
+    },
+    {
+      "x": 775,
+      "y": 735
+    }
+  ],
+  "items": [
+    {
+      "id": "osmanthus_blossom",
+      "x": 652,
+      "y": 605
+    }
+  ],
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 16,
+      "y": 612,
+      "w": 46,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "grass",
+      "x": 452,
+      "y": 766,
+      "w": 68,
+      "h": 14,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "rim",
+      "x": 670,
+      "y": 762,
+      "w": 42,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 758,
+      "y": 540,
+      "w": 194,
+      "h": 240,
+      "rotation": 0,
+      "asset": "moondoor",
+      "env": "ch3_peach"
+    }
+  ],
+  "color": "#f3e6dc"
+}

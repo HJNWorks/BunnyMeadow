@@ -2,143 +2,172 @@
   "id": "chunk_ch3_peach_f",
   "width": 960,
   "height": 1080,
-  "groundY": 880,
+  "groundY": 680,
   "platforms": [
     {
       "x": 0,
+      "y": 560,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 180,
+      "y": 620,
+      "w": 220,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 280,
+      "y": 648,
+      "w": 26,
+      "h": 232,
+      "asset": "trunk"
+    },
+    {
+      "x": 160,
       "y": 880,
-      "w": 240,
+      "w": 290,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 70,
-      "y": 702,
-      "w": 210,
+      "x": 460,
+      "y": 580,
+      "w": 220,
       "h": 28,
       "asset": "blossom"
     },
     {
-      "x": 330,
-      "y": 920,
-      "w": 320,
-      "h": 64,
-      "asset": "ground"
-    },
-    {
-      "x": 350,
-      "y": 790,
-      "w": 100,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 360,
-      "y": 672,
-      "w": 260,
-      "h": 28,
-      "asset": "blossom"
-    },
-    {
-      "x": 610,
-      "y": 712,
-      "w": 180,
-      "h": 28,
-      "asset": "blossom"
-    },
-    {
-      "x": 720,
-      "y": 900,
-      "w": 240,
-      "h": 64,
-      "asset": "ground"
-    }
-  ],
-  "walls": [
-    {
-      "x": 150,
-      "y": 730,
-      "w": 24,
-      "h": 150,
+      "x": 560,
+      "y": 608,
+      "w": 26,
+      "h": 272,
       "asset": "trunk"
     },
     {
       "x": 480,
-      "y": 700,
-      "w": 24,
-      "h": 220,
-      "asset": "trunk"
+      "y": 880,
+      "w": 250,
+      "h": 64,
+      "asset": "ground"
     },
     {
-      "x": 690,
-      "y": 740,
-      "w": 24,
-      "h": 160,
-      "asset": "trunk"
+      "x": 650,
+      "y": 780,
+      "w": 95,
+      "h": 16,
+      "asset": "branch"
+    },
+    {
+      "x": 760,
+      "y": 680,
+      "w": 200,
+      "h": 64,
+      "asset": "ground"
     }
   ],
-  "ceilings": [],
+  "walls": [],
+  "hazards": [
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 205,
+      "y": 648,
+      "w": 40,
+      "h": 232
+    },
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 345,
+      "y": 648,
+      "w": 40,
+      "h": 232
+    },
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 615,
+      "y": 608,
+      "w": 40,
+      "h": 272
+    }
+  ],
   "enemies": [
     {
       "id": "azure_bird",
-      "x": 600,
-      "y": 540
+      "x": 380,
+      "y": 465
+    },
+    {
+      "id": "azure_bird",
+      "x": 685,
+      "y": 470
+    }
+  ],
+  "carrots": [
+    {
+      "x": 290,
+      "y": 575
+    },
+    {
+      "x": 570,
+      "y": 535
+    },
+    {
+      "x": 775,
+      "y": 635
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 425,
-      "y": 885
+      "x": 515,
+      "y": 835
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 175,
-      "y": 660
+      "kind": "hedge",
+      "x": 168,
+      "y": 812,
+      "w": 44,
+      "h": 68,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_peach"
     },
     {
-      "x": 490,
-      "y": 630
+      "kind": "grass",
+      "x": 372,
+      "y": 866,
+      "w": 66,
+      "h": 14,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_peach"
     },
     {
-      "x": 700,
-      "y": 670
-    }
-  ],
-  "decor": [],
-  "hazards": [
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 185,
-      "y": 730,
-      "w": 40,
-      "h": 150
+      "kind": "lantern",
+      "x": 685,
+      "y": 832,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_peach"
     },
     {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 380,
-      "y": 700,
-      "w": 40,
-      "h": 220
-    },
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 550,
-      "y": 700,
-      "w": 40,
-      "h": 220
-    },
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 725,
-      "y": 740,
-      "w": 40,
-      "h": 160
+      "kind": "column",
+      "x": 912,
+      "y": 562,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_peach"
     }
   ],
   "color": "#f3e6dc"

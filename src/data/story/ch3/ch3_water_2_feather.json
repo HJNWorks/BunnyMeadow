@@ -7,32 +7,34 @@
   "chunks": [
     "chunk_ch3_water_d",
     "chunk_ch3_water_e",
-    "chunk_ch3_water_f"
+    "chunk_ch3_water_f",
+    "chunk_ch3_water_k",
+    "chunk_ch3_water_l"
   ],
   "playerSpawn": {
-    "x": 140,
+    "x": 110,
     "y": 800
   },
   "moonPool": {
-    "chunk": 1,
-    "x": 870,
-    "y": 780,
+    "chunk": 2,
+    "x": 845,
+    "y": 802,
     "line": "A feather would sink here too."
   },
   "moonPools": [
     {
-      "chunk": 1,
-      "x": 870,
-      "y": 780,
+      "chunk": 2,
+      "x": 845,
+      "y": 802,
       "line": "A feather would sink here too."
     }
   ],
   "exit": {
-    "chunk": 2,
-    "x": 900,
-    "y": 760
+    "chunk": 4,
+    "x": 870,
+    "y": 700
   },
-  "moonLine": "",
+  "moonLine": "Reeds promise a step and break. Read the stone before you leap.",
   "objective": "Long fords. The reeds are lies. Mind the crabs on the wide stones.",
   "env": "ch3_water",
   "sky": "#efe5d0",

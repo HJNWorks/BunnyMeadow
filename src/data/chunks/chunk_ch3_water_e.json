@@ -2,17 +2,24 @@
   "id": "chunk_ch3_water_e",
   "width": 960,
   "height": 1080,
-  "groundY": 820,
+  "groundY": 760,
   "platforms": [
     {
-      "x": 60,
-      "y": 810,
-      "w": 280,
+      "x": 0,
+      "y": 760,
+      "w": 130,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 210,
+      "y": 700,
+      "w": 210,
       "h": 40,
       "asset": "ground"
     },
     {
-      "x": 410,
+      "x": 460,
       "y": 868,
       "w": 90,
       "h": 16,
@@ -27,77 +34,105 @@
       }
     },
     {
-      "x": 420,
-      "y": 700,
-      "w": 110,
+      "x": 490,
+      "y": 600,
+      "w": 140,
       "h": 32,
       "asset": "ground"
     },
     {
-      "x": 600,
-      "y": 610,
-      "w": 120,
-      "h": 28,
+      "x": 690,
+      "y": 510,
+      "w": 130,
+      "h": 32,
       "asset": "ground"
     },
     {
-      "x": 580,
-      "y": 800,
-      "w": 150,
-      "h": 40,
-      "asset": "ground"
-    },
-    {
-      "x": 780,
-      "y": 800,
-      "w": 180,
+      "x": 820,
+      "y": 470,
+      "w": 140,
       "h": 64,
       "asset": "ground"
     }
   ],
   "walls": [],
-  "ceilings": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 130,
+      "y": 900,
+      "w": 580,
+      "h": 180
+    }
+  ],
   "enemies": [
     {
       "id": "ford_crab",
-      "x": 190,
-      "y": 780
+      "x": 315,
+      "y": 685
+    }
+  ],
+  "carrots": [
+    {
+      "x": 280,
+      "y": 645
     },
     {
-      "id": "ford_crab",
-      "x": 650,
-      "y": 770
+      "x": 560,
+      "y": 555
+    },
+    {
+      "x": 865,
+      "y": 425
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 660,
-      "y": 575
+      "x": 755,
+      "y": 465
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 475,
-      "y": 660
+      "kind": "column",
+      "x": 18,
+      "y": 642,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_water"
     },
     {
-      "x": 635,
-      "y": 575
+      "kind": "dewPlate",
+      "x": 216,
+      "y": 582,
+      "w": 38,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_water"
     },
     {
-      "x": 685,
-      "y": 575
-    }
-  ],
-  "decor": [],
-  "hazards": [
+      "kind": "column",
+      "x": 496,
+      "y": 484,
+      "w": 28,
+      "h": 116,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_water"
+    },
     {
-      "kind": "water",
-      "x": 0,
-      "y": 900,
-      "w": 780,
-      "h": 180
+      "kind": "rim",
+      "x": 902,
+      "y": 452,
+      "w": 48,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_water"
     }
   ],
   "color": "#ece2cc"

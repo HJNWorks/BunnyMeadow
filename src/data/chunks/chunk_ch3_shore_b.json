@@ -5,86 +5,123 @@
   "groundY": 820,
   "platforms": [
     {
-      "x": 70,
-      "y": 760,
+      "x": 0,
+      "y": 800,
       "w": 140,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 225,
+      "y": 820,
+      "w": 165,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 310,
-      "y": 700,
-      "w": 130,
+      "x": 460,
+      "y": 760,
+      "w": 155,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 480,
-      "y": 590,
+      "x": 350,
+      "y": 640,
       "w": 130,
       "h": 28,
       "asset": "ground"
     },
     {
-      "x": 520,
-      "y": 780,
-      "w": 120,
+      "x": 675,
+      "y": 820,
+      "w": 130,
       "h": 36,
       "asset": "ground"
     },
     {
-      "x": 700,
-      "y": 800,
-      "w": 260,
+      "x": 820,
+      "y": 820,
+      "w": 140,
       "h": 64,
       "asset": "ground"
     }
   ],
   "walls": [],
-  "ceilings": [],
-  "enemies": [],
-  "items": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 140,
+      "y": 900,
+      "w": 680,
+      "h": 180
+    }
+  ],
   "carrots": [
     {
-      "x": 250,
-      "y": 690
+      "x": 185,
+      "y": 755
     },
     {
-      "x": 515,
-      "y": 550
+      "x": 325,
+      "y": 770
     },
     {
-      "x": 575,
-      "y": 550
+      "x": 415,
+      "y": 590
+    },
+    {
+      "x": 640,
+      "y": 730
+    }
+  ],
+  "items": [
+    {
+      "id": "dew",
+      "x": 525,
+      "y": 710
     }
   ],
   "decor": [
     {
-      "kind": "reflection",
-      "x": 210,
-      "y": 906,
-      "w": 130,
-      "h": 20,
-      "asset": "ground",
+      "kind": "bowl",
+      "x": 18,
+      "y": 774,
+      "w": 66,
+      "h": 26,
+      "rotation": 0,
+      "asset": "bowl",
       "env": "ch3_shore"
     },
     {
-      "kind": "reflection",
-      "x": 460,
-      "y": 906,
-      "w": 150,
-      "h": 20,
-      "asset": "ground",
+      "kind": "rim",
+      "x": 232,
+      "y": 802,
+      "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
       "env": "ch3_shore"
-    }
-  ],
-  "hazards": [
+    },
     {
-      "kind": "water",
-      "x": 0,
-      "y": 900,
-      "w": 700,
-      "h": 180
+      "kind": "column",
+      "x": 576,
+      "y": 650,
+      "w": 28,
+      "h": 110,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "rim",
+      "x": 896,
+      "y": 802,
+      "w": 54,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_shore"
     }
   ],
   "color": "#ece2cc"

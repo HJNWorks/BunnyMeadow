@@ -6,107 +6,104 @@
   "platforms": [
     {
       "x": 0,
-      "y": 860,
-      "w": 280,
+      "y": 600,
+      "w": 220,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 380,
-      "y": 800,
-      "w": 110,
-      "h": 36,
+      "x": 310,
+      "y": 690,
+      "w": 130,
+      "h": 32,
       "asset": "ground"
     },
     {
-      "x": 560,
-      "y": 690,
-      "w": 110,
-      "h": 28,
+      "x": 540,
+      "y": 780,
+      "w": 130,
+      "h": 36,
       "asset": "ground"
     },
     {
       "x": 760,
-      "y": 610,
-      "w": 120,
-      "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 600,
-      "y": 820,
-      "w": 110,
-      "h": 36,
-      "asset": "ground"
-    },
-    {
-      "x": 820,
-      "y": 770,
-      "w": 120,
-      "h": 36,
+      "y": 860,
+      "w": 200,
+      "h": 64,
       "asset": "ground"
     }
   ],
   "walls": [],
-  "ceilings": [],
+  "hazards": [
+    {
+      "kind": "water",
+      "x": 220,
+      "y": 900,
+      "w": 540,
+      "h": 180
+    }
+  ],
   "enemies": [
     {
       "id": "mirror_mote",
-      "x": 690,
-      "y": 720
+      "x": 485,
+      "y": 675
     }
   ],
-  "items": [],
   "carrots": [
     {
-      "x": 615,
-      "y": 650
+      "x": 375,
+      "y": 645
     },
     {
-      "x": 795,
-      "y": 570
+      "x": 605,
+      "y": 735
     },
     {
-      "x": 845,
-      "y": 570
+      "x": 830,
+      "y": 815
     }
   ],
   "decor": [
     {
+      "kind": "column",
+      "x": 18,
+      "y": 482,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_shore"
+    },
+    {
       "kind": "reflection",
-      "x": 470,
-      "y": 860,
-      "w": 110,
+      "x": 265,
+      "y": 850,
+      "w": 115,
       "h": 24,
+      "rotation": 0,
       "asset": "ground",
       "env": "ch3_shore"
     },
     {
       "kind": "reflection",
-      "x": 700,
+      "x": 440,
       "y": 865,
-      "w": 110,
+      "w": 115,
       "h": 24,
+      "rotation": 0,
       "asset": "ground",
       "env": "ch3_shore"
     },
     {
-      "kind": "reflection",
-      "x": 350,
-      "y": 906,
-      "w": 120,
-      "h": 20,
-      "asset": "ground",
+      "kind": "rim",
+      "x": 900,
+      "y": 842,
+      "w": 52,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
       "env": "ch3_shore"
-    }
-  ],
-  "hazards": [
-    {
-      "kind": "water",
-      "x": 280,
-      "y": 900,
-      "w": 680,
-      "h": 180
     }
   ],
   "color": "#ece2cc"

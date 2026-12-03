@@ -2,135 +2,175 @@
   "id": "chunk_ch3_peach_e",
   "width": 960,
   "height": 1080,
-  "groundY": 860,
+  "groundY": 920,
   "platforms": [
     {
       "x": 0,
-      "y": 850,
-      "w": 300,
+      "y": 920,
+      "w": 220,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 40,
-      "y": 652,
+      "x": 145,
+      "y": 820,
+      "w": 105,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 250,
+      "y": 720,
       "w": 220,
       "h": 28,
       "asset": "blossom"
     },
     {
-      "x": 360,
-      "y": 920,
-      "w": 300,
+      "x": 350,
+      "y": 748,
+      "w": 26,
+      "h": 152,
+      "asset": "trunk"
+    },
+    {
+      "x": 260,
+      "y": 900,
+      "w": 265,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 320,
-      "y": 790,
-      "w": 100,
+      "x": 495,
+      "y": 800,
+      "w": 110,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 380,
-      "y": 692,
-      "w": 240,
+      "x": 525,
+      "y": 685,
+      "w": 110,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 590,
+      "y": 520,
+      "w": 210,
       "h": 28,
       "asset": "blossom"
     },
     {
-      "x": 440,
+      "x": 706,
+      "y": 548,
+      "w": 26,
+      "h": 312,
+      "asset": "trunk"
+    },
+    {
+      "x": 655,
+      "y": 860,
+      "w": 235,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
       "y": 560,
-      "w": 160,
-      "h": 28,
-      "asset": "blossom"
-    },
-    {
-      "x": 650,
-      "y": 770,
-      "w": 100,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 730,
-      "y": 880,
-      "w": 230,
+      "w": 200,
       "h": 64,
       "asset": "ground"
     }
   ],
-  "walls": [
+  "walls": [],
+  "hazards": [
     {
-      "x": 120,
-      "y": 680,
-      "w": 24,
-      "h": 170,
-      "asset": "trunk"
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 285,
+      "y": 748,
+      "w": 40,
+      "h": 152
     },
     {
-      "x": 500,
-      "y": 720,
-      "w": 24,
-      "h": 200,
-      "asset": "trunk"
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 405,
+      "y": 748,
+      "w": 40,
+      "h": 152
+    },
+    {
+      "kind": "drop",
+      "drop": "fruit",
+      "x": 645,
+      "y": 548,
+      "w": 40,
+      "h": 312
     }
   ],
-  "ceilings": [],
   "enemies": [
     {
       "id": "azure_bird",
-      "x": 480,
-      "y": 470
+      "x": 495,
+      "y": 430
+    }
+  ],
+  "carrots": [
+    {
+      "x": 198,
+      "y": 775
+    },
+    {
+      "x": 360,
+      "y": 675
+    },
+    {
+      "x": 580,
+      "y": 640
+    },
+    {
+      "x": 865,
+      "y": 515
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 520,
-      "y": 525
+      "x": 695,
+      "y": 475
     }
   ],
-  "carrots": [
+  "decor": [
     {
-      "x": 150,
-      "y": 610
+      "kind": "lantern",
+      "x": 22,
+      "y": 872,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch3_peach"
     },
     {
-      "x": 480,
-      "y": 525
+      "kind": "grass",
+      "x": 76,
+      "y": 906,
+      "w": 66,
+      "h": 14,
+      "rotation": 0,
+      "asset": "ground",
+      "env": "ch3_peach"
     },
     {
-      "x": 560,
-      "y": 525
-    }
-  ],
-  "decor": [],
-  "hazards": [
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 170,
-      "y": 680,
-      "w": 40,
-      "h": 170
-    },
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 410,
-      "y": 720,
-      "w": 40,
-      "h": 200
-    },
-    {
-      "kind": "drop",
-      "drop": "fruit",
-      "x": 560,
-      "y": 720,
-      "w": 40,
-      "h": 200
+      "kind": "rim",
+      "x": 898,
+      "y": 542,
+      "w": 48,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_peach"
     }
   ],
   "color": "#f3e6dc"

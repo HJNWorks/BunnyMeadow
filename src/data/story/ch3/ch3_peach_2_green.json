@@ -7,32 +7,33 @@
   "chunks": [
     "chunk_ch3_peach_d",
     "chunk_ch3_peach_e",
-    "chunk_ch3_peach_f"
+    "chunk_ch3_peach_f",
+    "chunk_ch3_peach_h"
   ],
   "playerSpawn": {
     "x": 80,
-    "y": 860
+    "y": 585
   },
   "moonPool": {
-    "chunk": 1,
-    "x": 850,
-    "y": 860,
+    "chunk": 2,
+    "x": 855,
+    "y": 662,
     "line": "Green fruit is hard. Stay above it."
   },
   "moonPools": [
     {
-      "chunk": 1,
-      "x": 850,
-      "y": 860,
+      "chunk": 2,
+      "x": 855,
+      "y": 662,
       "line": "Green fruit is hard. Stay above it."
     }
   ],
   "exit": {
-    "chunk": 2,
-    "x": 880,
-    "y": 860
+    "chunk": 3,
+    "x": 850,
+    "y": 740
   },
-  "moonLine": "",
+  "moonLine": "Unripe fruit is heavy and hard. Stay on the crowns or dash past the shiver.",
   "objective": "Unripe fruit drops on whoever walks under it. Keep to the crowns.",
   "env": "ch3_peach",
   "sky": "#f6e8de",
