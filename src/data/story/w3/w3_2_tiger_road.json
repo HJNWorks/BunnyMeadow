@@ -17,12 +17,12 @@
   "moonPool": {
     "chunk": 2,
     "x": 340,
-    "y": 590
+    "y": 710
   },
   "exit": {
     "chunk": 4,
-    "x": 840,
-    "y": 920
+    "x": 850,
+    "y": 940
   },
   "moonLine": "Lord Rabbit's tiger knows the blossom road.",
   "objective": "Wait for the tiger, hop on, and ride across the water.",
@@ -34,38 +34,38 @@
     "waypoints": [
       {
         "chunk": 0,
-        "x": 240,
-        "y": 940
+        "x": 280,
+        "y": 945
       },
       {
         "chunk": 0,
-        "x": 820,
-        "y": 780
+        "x": 830,
+        "y": 790
       },
       {
         "chunk": 1,
-        "x": 470,
-        "y": 680
-      },
-      {
-        "chunk": 2,
-        "x": 440,
-        "y": 560
-      },
-      {
-        "chunk": 3,
-        "x": 280,
-        "y": 640
-      },
-      {
-        "chunk": 3,
-        "x": 820,
+        "x": 500,
         "y": 740
       },
       {
+        "chunk": 2,
+        "x": 450,
+        "y": 665
+      },
+      {
+        "chunk": 3,
+        "x": 300,
+        "y": 700
+      },
+      {
+        "chunk": 3,
+        "x": 830,
+        "y": 765
+      },
+      {
         "chunk": 4,
-        "x": 580,
-        "y": 920
+        "x": 565,
+        "y": 915
       }
     ]
   },
@@ -73,7 +73,7 @@
     {
       "chunk": 2,
       "x": 340,
-      "y": 590
+      "y": 710
     }
   ]
 }

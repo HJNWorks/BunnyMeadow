@@ -40,9 +40,9 @@
       "asset": "ground"
     },
     {
-      "x": 500,
+      "x": 490,
       "y": 940,
-      "w": 100,
+      "w": 120,
       "h": 20,
       "asset": "bridge"
     }
@@ -59,7 +59,16 @@
   "color": "#3d4560",
   "ceilings": [],
   "movers": [],
-  "hazards": [],
+  "hazards": [
+    {
+      "x": 500,
+      "y": 1000,
+      "w": 100,
+      "h": 80,
+      "kind": "water",
+      "current": 0
+    }
+  ],
   "decor": [
     {
       "kind": "lantern",

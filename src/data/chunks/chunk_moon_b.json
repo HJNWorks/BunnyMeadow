@@ -12,9 +12,9 @@
       "asset": "ground"
     },
     {
-      "x": 70,
+      "x": 80,
       "y": 820,
-      "w": 170,
+      "w": 160,
       "h": 24,
       "break": {
         "profile": "stone"
@@ -22,9 +22,19 @@
       "asset": "ground"
     },
     {
-      "x": 290,
-      "y": 710,
-      "w": 190,
+      "x": 110,
+      "y": 650,
+      "w": 175,
+      "h": 24,
+      "break": {
+        "profile": "stone"
+      },
+      "asset": "ground"
+    },
+    {
+      "x": 340,
+      "y": 740,
+      "w": 170,
       "h": 26,
       "break": {
         "profile": "stone"
@@ -32,10 +42,10 @@
       "asset": "ground"
     },
     {
-      "x": 760,
-      "y": 780,
-      "w": 180,
-      "h": 26,
+      "x": 380,
+      "y": 550,
+      "w": 155,
+      "h": 24,
       "break": {
         "profile": "stone"
       },
@@ -51,57 +61,57 @@
   "decor": [
     {
       "kind": "column",
-      "x": 20,
+      "x": 16,
       "y": 740,
-      "w": 44,
+      "w": 42,
       "h": 240
     },
     {
       "kind": "lantern",
-      "x": 88,
-      "y": 772,
+      "x": 248,
+      "y": 932,
       "w": 28,
       "h": 48,
       "asset": "lantern"
     },
     {
       "kind": "dewPlate",
-      "x": 596,
+      "x": 456,
       "y": 860,
       "w": 48,
       "h": 120,
       "asset": "dewplate"
     },
     {
-      "kind": "moonDoor",
-      "x": 715,
-      "y": 680,
-      "w": 240,
-      "h": 300,
-      "asset": "moondoor"
-    },
-    {
       "kind": "lantern",
-      "x": 774,
-      "y": 732,
+      "x": 672,
+      "y": 932,
       "w": 28,
       "h": 48,
       "asset": "lantern"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 725,
+      "y": 680,
+      "w": 230,
+      "h": 300,
+      "asset": "moondoor"
     }
   ],
   "items": [],
   "carrots": [
     {
-      "x": 185,
-      "y": 775
+      "x": 195,
+      "y": 605
     },
     {
-      "x": 385,
-      "y": 665
+      "x": 425,
+      "y": 695
     },
     {
-      "x": 885,
-      "y": 735
+      "x": 455,
+      "y": 505
     }
   ]
 }
