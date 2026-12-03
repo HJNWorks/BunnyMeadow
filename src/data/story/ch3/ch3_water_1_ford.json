@@ -16,22 +16,22 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 855,
+    "x": 840,
     "y": 802,
     "line": "Only the stones hold."
   },
   "moonPools": [
     {
       "chunk": 2,
-      "x": 855,
+      "x": 840,
       "y": 802,
       "line": "Only the stones hold."
     }
   ],
   "exit": {
     "chunk": 3,
-    "x": 870,
-    "y": 420
+    "x": 865,
+    "y": 400
   },
   "moonLine": "Not even a feather floats here. Trust only stone.",
   "objective": "Nothing floats here. Trust only stone.",

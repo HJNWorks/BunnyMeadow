@@ -54,14 +54,7 @@
       "asset": "ground"
     }
   ],
-  "walls": [
-    {
-      "x": 695,
-      "y": 465,
-      "w": 36,
-      "h": 280
-    }
-  ],
+  "walls": [],
   "enemies": [
     {
       "id": "copper_sentry",
@@ -96,20 +89,30 @@
     },
     {
       "kind": "hedge",
-      "x": 231,
-      "y": 598,
-      "w": 42,
-      "h": 62,
+      "x": 92,
+      "y": 694,
+      "w": 44,
+      "h": 66,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_ridges"
     },
     {
-      "kind": "vine",
-      "x": 734,
-      "y": 505,
-      "w": 24,
-      "h": 125,
+      "kind": "rim",
+      "x": 232,
+      "y": 642,
+      "w": 44,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_ridges"
+    },
+    {
+      "kind": "column",
+      "x": 505,
+      "y": 432,
+      "w": 28,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_ridges"
@@ -117,9 +120,9 @@
     {
       "kind": "dewPlate",
       "x": 904,
-      "y": 235,
-      "w": 44,
-      "h": 125,
+      "y": 242,
+      "w": 40,
+      "h": 118,
       "rotation": 0,
       "asset": "dewplate",
       "env": "ch3_ridges"

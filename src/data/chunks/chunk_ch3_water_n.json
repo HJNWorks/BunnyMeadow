@@ -7,19 +7,19 @@
     {
       "x": 0,
       "y": 440,
-      "w": 150,
+      "w": 155,
       "h": 64,
       "asset": "ground"
     },
     {
       "x": 225,
       "y": 520,
-      "w": 140,
+      "w": 145,
       "h": 32,
       "asset": "ground"
     },
     {
-      "x": 540,
+      "x": 545,
       "y": 630,
       "w": 155,
       "h": 32,
@@ -33,22 +33,15 @@
       "asset": "ground"
     }
   ],
-  "walls": [
-    {
-      "x": 165,
-      "y": 520,
-      "w": 36,
-      "h": 280
-    }
-  ],
+  "walls": [],
   "movers": [
     {
-      "x": 395,
+      "x": 400,
       "y": 590,
       "w": 110,
       "h": 34,
       "axis": "y",
-      "amplitude": 85,
+      "amplitude": 80,
       "speed": 1.65,
       "kind": "ford",
       "phase": 0.3
@@ -56,36 +49,36 @@
   ],
   "carrots": [
     {
-      "x": 295,
+      "x": 298,
       "y": 475
     },
     {
-      "x": 450,
-      "y": 485
+      "x": 455,
+      "y": 465
     },
     {
-      "x": 618,
+      "x": 622,
       "y": 585
     },
     {
-      "x": 805,
+      "x": 785,
       "y": 675
     }
   ],
   "decor": [
     {
-      "kind": "bowl",
-      "x": 18,
-      "y": 414,
-      "w": 68,
-      "h": 26,
+      "kind": "wellhead",
+      "x": 16,
+      "y": 360,
+      "w": 96,
+      "h": 80,
       "rotation": 0,
-      "asset": "bowl",
+      "asset": "wellhead",
       "env": "ch3_water"
     },
     {
       "kind": "rim",
-      "x": 231,
+      "x": 232,
       "y": 502,
       "w": 46,
       "h": 18,
@@ -95,22 +88,22 @@
     },
     {
       "kind": "column",
-      "x": 546,
-      "y": 512,
-      "w": 30,
-      "h": 118,
+      "x": 552,
+      "y": 514,
+      "w": 28,
+      "h": 116,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_water"
     },
     {
-      "kind": "wellhead",
-      "x": 755,
-      "y": 640,
-      "w": 96,
-      "h": 80,
+      "kind": "column",
+      "x": 922,
+      "y": 602,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
-      "asset": "wellhead",
+      "asset": "hedge",
       "env": "ch3_water"
     }
   ],

@@ -41,7 +41,7 @@
       "w": 115,
       "h": 34,
       "axis": "y",
-      "amplitude": 105,
+      "amplitude": 100,
       "speed": 1.6,
       "kind": "ford",
       "phase": 0
@@ -52,7 +52,7 @@
       "w": 115,
       "h": 34,
       "axis": "y",
-      "amplitude": 105,
+      "amplitude": 100,
       "speed": 1.7,
       "kind": "ford",
       "phase": 0.45
@@ -70,7 +70,7 @@
   "carrots": [
     {
       "x": 252,
-      "y": 625
+      "y": 615
     },
     {
       "x": 302,
@@ -78,7 +78,7 @@
     },
     {
       "x": 638,
-      "y": 425
+      "y": 415
     },
     {
       "x": 805,
@@ -88,7 +88,7 @@
   "decor": [
     {
       "kind": "rim",
-      "x": 6,
+      "x": 14,
       "y": 802,
       "w": 46,
       "h": 18,
@@ -97,31 +97,21 @@
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 210,
-      "y": 906,
-      "w": 130,
-      "h": 22,
+      "kind": "rim",
+      "x": 478,
+      "y": 642,
+      "w": 48,
+      "h": 18,
       "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_water"
-    },
-    {
-      "kind": "reflection",
-      "x": 540,
-      "y": 906,
-      "w": 140,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
+      "asset": "rim",
       "env": "ch3_water"
     },
     {
       "kind": "dewPlate",
-      "x": 904,
-      "y": 315,
-      "w": 44,
-      "h": 125,
+      "x": 906,
+      "y": 322,
+      "w": 40,
+      "h": 118,
       "rotation": 0,
       "asset": "dewplate",
       "env": "ch3_water"

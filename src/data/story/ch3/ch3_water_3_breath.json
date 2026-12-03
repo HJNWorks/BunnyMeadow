@@ -17,14 +17,14 @@
   },
   "moonPool": {
     "chunk": 1,
-    "x": 850,
+    "x": 845,
     "y": 722,
     "line": "Ride the rise. Leave before the sink."
   },
   "moonPools": [
     {
       "chunk": 1,
-      "x": 850,
+      "x": 845,
       "y": 722,
       "line": "Ride the rise. Leave before the sink."
     }

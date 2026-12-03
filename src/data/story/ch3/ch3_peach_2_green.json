@@ -12,7 +12,7 @@
   ],
   "playerSpawn": {
     "x": 80,
-    "y": 580
+    "y": 585
   },
   "moonPool": {
     "chunk": 2,
@@ -30,8 +30,8 @@
   ],
   "exit": {
     "chunk": 3,
-    "x": 870,
-    "y": 620
+    "x": 850,
+    "y": 740
   },
   "moonLine": "Unripe fruit is heavy and hard. Stay on the crowns or dash past the shiver.",
   "objective": "Unripe fruit drops on whoever walks under it. Keep to the crowns.",

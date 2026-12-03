@@ -83,46 +83,36 @@
       "y": 645
     },
     {
-      "x": 830,
+      "x": 825,
       "y": 715
     }
   ],
   "decor": [
     {
       "kind": "wellhead",
-      "x": 18,
+      "x": 16,
       "y": 780,
-      "w": 100,
+      "w": 96,
       "h": 80,
       "rotation": 0,
       "asset": "wellhead",
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 290,
-      "y": 906,
-      "w": 130,
-      "h": 22,
+      "kind": "rim",
+      "x": 326,
+      "y": 742,
+      "w": 46,
+      "h": 18,
       "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_water"
-    },
-    {
-      "kind": "reflection",
-      "x": 530,
-      "y": 906,
-      "w": 130,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
+      "asset": "rim",
       "env": "ch3_water"
     },
     {
       "kind": "rim",
-      "x": 906,
+      "x": 896,
       "y": 742,
-      "w": 48,
+      "w": 52,
       "h": 18,
       "rotation": 0,
       "asset": "rim",

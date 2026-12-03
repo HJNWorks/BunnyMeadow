@@ -66,43 +66,33 @@
   ],
   "decor": [
     {
+      "kind": "dewPlate",
+      "x": 24,
+      "y": 682,
+      "w": 40,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_pool"
+    },
+    {
       "kind": "rim",
-      "x": 6,
+      "x": 96,
       "y": 782,
-      "w": 46,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
-      "env": "ch3_pool"
-    },
-    {
-      "kind": "dewPlate",
-      "x": 348,
-      "y": 818,
-      "w": 44,
-      "h": 120,
-      "rotation": 0,
-      "asset": "dewplate",
       "env": "ch3_pool"
     },
     {
       "kind": "rim",
-      "x": 646,
+      "x": 648,
       "y": 672,
-      "w": 46,
+      "w": 44,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
-      "env": "ch3_pool"
-    },
-    {
-      "kind": "dewPlate",
-      "x": 700,
-      "y": 815,
-      "w": 44,
-      "h": 145,
-      "rotation": 0,
-      "asset": "dewplate",
       "env": "ch3_pool"
     }
   ],

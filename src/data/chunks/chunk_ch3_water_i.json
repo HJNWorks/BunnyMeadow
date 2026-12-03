@@ -7,28 +7,28 @@
     {
       "x": 0,
       "y": 740,
-      "w": 125,
+      "w": 120,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 350,
+      "x": 315,
       "y": 790,
-      "w": 220,
+      "w": 210,
       "h": 40,
       "asset": "ground"
     },
     {
-      "x": 400,
+      "x": 365,
       "y": 620,
       "w": 130,
       "h": 28,
       "asset": "ground"
     },
     {
-      "x": 615,
+      "x": 555,
       "y": 868,
-      "w": 90,
+      "w": 78,
       "h": 16,
       "asset": "reed",
       "break": {
@@ -41,9 +41,9 @@
       }
     },
     {
-      "x": 760,
+      "x": 805,
       "y": 820,
-      "w": 200,
+      "w": 155,
       "h": 64,
       "asset": "ground"
     }
@@ -51,24 +51,24 @@
   "walls": [],
   "movers": [
     {
-      "x": 185,
-      "y": 760,
-      "w": 110,
+      "x": 160,
+      "y": 755,
+      "w": 105,
       "h": 34,
       "axis": "y",
-      "amplitude": 95,
-      "speed": 1.65,
+      "amplitude": 85,
+      "speed": 1.6,
       "kind": "ford",
       "phase": 0.15
     },
     {
-      "x": 610,
-      "y": 770,
-      "w": 110,
+      "x": 665,
+      "y": 765,
+      "w": 100,
       "h": 34,
       "axis": "y",
-      "amplitude": 95,
-      "speed": 1.75,
+      "amplitude": 85,
+      "speed": 1.7,
       "kind": "ford",
       "phase": 0.6
     }
@@ -76,44 +76,44 @@
   "hazards": [
     {
       "kind": "water",
-      "x": 125,
+      "x": 120,
       "y": 900,
-      "w": 635,
+      "w": 685,
       "h": 180
     }
   ],
   "enemies": [
     {
       "id": "ford_crab",
-      "x": 460,
+      "x": 420,
       "y": 775
     }
   ],
   "carrots": [
     {
-      "x": 240,
-      "y": 630
+      "x": 212,
+      "y": 625
     },
     {
-      "x": 665,
-      "y": 640
+      "x": 715,
+      "y": 635
     },
     {
-      "x": 855,
+      "x": 865,
       "y": 775
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 465,
+      "x": 430,
       "y": 575
     }
   ],
   "decor": [
     {
       "kind": "rim",
-      "x": 6,
+      "x": 12,
       "y": 722,
       "w": 46,
       "h": 18,
@@ -122,31 +122,21 @@
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 205,
-      "y": 906,
-      "w": 130,
-      "h": 22,
+      "kind": "bowl",
+      "x": 324,
+      "y": 764,
+      "w": 54,
+      "h": 26,
       "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_water"
-    },
-    {
-      "kind": "reflection",
-      "x": 565,
-      "y": 906,
-      "w": 130,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
+      "asset": "bowl",
       "env": "ch3_water"
     },
     {
       "kind": "column",
-      "x": 916,
-      "y": 696,
-      "w": 32,
-      "h": 124,
+      "x": 920,
+      "y": 702,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_water"

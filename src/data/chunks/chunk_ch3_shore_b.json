@@ -7,21 +7,21 @@
     {
       "x": 0,
       "y": 800,
-      "w": 130,
+      "w": 140,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 230,
+      "x": 225,
       "y": 820,
-      "w": 150,
+      "w": 165,
       "h": 36,
       "asset": "ground"
     },
     {
       "x": 460,
       "y": 760,
-      "w": 140,
+      "w": 155,
       "h": 36,
       "asset": "ground"
     },
@@ -33,7 +33,7 @@
       "asset": "ground"
     },
     {
-      "x": 670,
+      "x": 675,
       "y": 820,
       "w": 130,
       "h": 36,
@@ -51,9 +51,9 @@
   "hazards": [
     {
       "kind": "water",
-      "x": 130,
+      "x": 140,
       "y": 900,
-      "w": 690,
+      "w": 680,
       "h": 180
     }
   ],
@@ -63,61 +63,61 @@
       "y": 755
     },
     {
-      "x": 305,
-      "y": 765
+      "x": 325,
+      "y": 770
     },
     {
       "x": 415,
       "y": 590
     },
     {
-      "x": 635,
+      "x": 640,
       "y": 730
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 530,
-      "y": 715
+      "x": 525,
+      "y": 710
     }
   ],
   "decor": [
     {
-      "kind": "reflection",
-      "x": 180,
-      "y": 906,
-      "w": 130,
-      "h": 22,
+      "kind": "bowl",
+      "x": 18,
+      "y": 774,
+      "w": 66,
+      "h": 26,
       "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_shore"
-    },
-    {
-      "kind": "reflection",
-      "x": 430,
-      "y": 906,
-      "w": 150,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_shore"
-    },
-    {
-      "kind": "reflection",
-      "x": 640,
-      "y": 906,
-      "w": 130,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
+      "asset": "bowl",
       "env": "ch3_shore"
     },
     {
       "kind": "rim",
-      "x": 826,
+      "x": 232,
       "y": 802,
       "w": 46,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "column",
+      "x": 576,
+      "y": 650,
+      "w": 28,
+      "h": 110,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch3_shore"
+    },
+    {
+      "kind": "rim",
+      "x": 896,
+      "y": 802,
+      "w": 54,
       "h": 18,
       "rotation": 0,
       "asset": "rim",

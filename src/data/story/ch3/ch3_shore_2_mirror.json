@@ -12,18 +12,18 @@
   ],
   "playerSpawn": {
     "x": 110,
-    "y": 560
+    "y": 550
   },
   "moonPool": {
     "chunk": 2,
-    "x": 850,
+    "x": 845,
     "y": 742,
     "line": "Jade holds. Silver is only sky."
   },
   "moonPools": [
     {
       "chunk": 2,
-      "x": 850,
+      "x": 845,
       "y": 742,
       "line": "Jade holds. Silver is only sky."
     }

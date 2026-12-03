@@ -7,21 +7,28 @@
     {
       "x": 0,
       "y": 820,
-      "w": 230,
+      "w": 180,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 460,
-      "y": 700,
-      "w": 140,
+      "x": 405,
+      "y": 805,
+      "w": 165,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 430,
+      "y": 675,
+      "w": 125,
       "h": 28,
       "asset": "ground"
     },
     {
-      "x": 780,
-      "y": 820,
-      "w": 180,
+      "x": 785,
+      "y": 760,
+      "w": 175,
       "h": 64,
       "asset": "ground"
     }
@@ -29,23 +36,23 @@
   "walls": [],
   "movers": [
     {
-      "x": 295,
-      "y": 780,
+      "x": 235,
+      "y": 795,
       "w": 115,
       "h": 34,
       "axis": "y",
-      "amplitude": 95,
+      "amplitude": 75,
       "speed": 1.5,
       "kind": "ford",
       "phase": 0
     },
     {
-      "x": 615,
-      "y": 780,
+      "x": 620,
+      "y": 750,
       "w": 115,
       "h": 34,
       "axis": "y",
-      "amplitude": 95,
+      "amplitude": 80,
       "speed": 1.5,
       "kind": "ford",
       "phase": 0.5
@@ -54,69 +61,59 @@
   "hazards": [
     {
       "kind": "water",
-      "x": 230,
+      "x": 180,
       "y": 900,
-      "w": 550,
+      "w": 605,
       "h": 180
     }
   ],
   "carrots": [
     {
-      "x": 352,
-      "y": 650
+      "x": 292,
+      "y": 675
     },
     {
-      "x": 672,
-      "y": 650
+      "x": 678,
+      "y": 625
     },
     {
       "x": 855,
-      "y": 775
+      "y": 715
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 530,
-      "y": 655
+      "x": 492,
+      "y": 630
     }
   ],
   "decor": [
     {
       "kind": "column",
       "x": 18,
-      "y": 696,
-      "w": 32,
-      "h": 124,
+      "y": 702,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 260,
-      "y": 906,
-      "w": 140,
-      "h": 22,
+      "kind": "bowl",
+      "x": 112,
+      "y": 794,
+      "w": 58,
+      "h": 26,
       "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_water"
-    },
-    {
-      "kind": "reflection",
-      "x": 580,
-      "y": 906,
-      "w": 140,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
+      "asset": "bowl",
       "env": "ch3_water"
     },
     {
       "kind": "rim",
-      "x": 908,
-      "y": 802,
-      "w": 46,
+      "x": 902,
+      "y": 742,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",

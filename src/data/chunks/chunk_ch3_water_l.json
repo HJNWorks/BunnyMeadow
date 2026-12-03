@@ -21,7 +21,7 @@
     {
       "x": 610,
       "y": 700,
-      "w": 120,
+      "w": 125,
       "h": 32,
       "asset": "ground"
     },
@@ -63,50 +63,50 @@
     },
     {
       "x": 488,
-      "y": 625
+      "y": 620
     },
     {
-      "x": 670,
+      "x": 700,
       "y": 655
     }
   ],
   "decor": [
     {
       "kind": "rim",
-      "x": 6,
+      "x": 12,
       "y": 762,
-      "w": 46,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 390,
-      "y": 906,
-      "w": 140,
-      "h": 22,
+      "kind": "bowl",
+      "x": 80,
+      "y": 754,
+      "w": 54,
+      "h": 26,
       "rotation": 0,
-      "asset": "ground",
+      "asset": "bowl",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "rim",
+      "x": 614,
+      "y": 682,
+      "w": 44,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
       "env": "ch3_water"
     },
     {
       "kind": "column",
-      "x": 616,
-      "y": 582,
+      "x": 920,
+      "y": 622,
       "w": 30,
       "h": 118,
-      "rotation": 0,
-      "asset": "hedge",
-      "env": "ch3_water"
-    },
-    {
-      "kind": "column",
-      "x": 916,
-      "y": 616,
-      "w": 32,
-      "h": 124,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_water"

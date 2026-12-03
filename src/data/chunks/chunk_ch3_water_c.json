@@ -7,19 +7,19 @@
     {
       "x": 0,
       "y": 820,
-      "w": 160,
+      "w": 165,
       "h": 64,
       "asset": "ground"
     },
     {
-      "x": 180,
+      "x": 185,
       "y": 700,
       "w": 130,
       "h": 32,
       "asset": "ground"
     },
     {
-      "x": 365,
+      "x": 370,
       "y": 580,
       "w": 170,
       "h": 32,
@@ -33,34 +33,27 @@
       "asset": "ground"
     },
     {
-      "x": 520,
+      "x": 525,
       "y": 730,
       "w": 140,
       "h": 32,
       "asset": "ground"
     },
     {
-      "x": 730,
+      "x": 725,
       "y": 820,
-      "w": 230,
+      "w": 235,
       "h": 64,
       "asset": "ground"
     }
   ],
-  "walls": [
-    {
-      "x": 480,
-      "y": 660,
-      "w": 36,
-      "h": 210
-    }
-  ],
+  "walls": [],
   "hazards": [
     {
       "kind": "water",
       "x": 445,
       "y": 900,
-      "w": 285,
+      "w": 280,
       "h": 180
     }
   ],
@@ -73,7 +66,7 @@
   ],
   "carrots": [
     {
-      "x": 245,
+      "x": 250,
       "y": 655
     },
     {
@@ -81,56 +74,66 @@
       "y": 785
     },
     {
-      "x": 590,
+      "x": 595,
       "y": 685
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 450,
+      "x": 455,
       "y": 535
     }
   ],
   "decor": [
     {
       "kind": "column",
-      "x": 20,
-      "y": 696,
-      "w": 32,
-      "h": 124,
+      "x": 18,
+      "y": 702,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_water"
     },
     {
       "kind": "rim",
-      "x": 231,
+      "x": 232,
       "y": 822,
-      "w": 52,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 520,
-      "y": 906,
-      "w": 140,
-      "h": 22,
+      "kind": "rim",
+      "x": 530,
+      "y": 712,
+      "w": 44,
+      "h": 18,
       "rotation": 0,
-      "asset": "ground",
+      "asset": "rim",
       "env": "ch3_water"
     },
     {
       "kind": "bowl",
-      "x": 890,
+      "x": 736,
       "y": 794,
-      "w": 62,
+      "w": 58,
       "h": 26,
       "rotation": 0,
       "asset": "bowl",
+      "env": "ch3_water"
+    },
+    {
+      "kind": "column",
+      "x": 920,
+      "y": 702,
+      "w": 30,
+      "h": 118,
+      "rotation": 0,
+      "asset": "hedge",
       "env": "ch3_water"
     }
   ],

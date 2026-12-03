@@ -12,6 +12,13 @@
       "asset": "ground"
     },
     {
+      "x": 410,
+      "y": 560,
+      "w": 135,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
       "x": 780,
       "y": 760,
       "w": 180,
@@ -22,74 +29,63 @@
   "walls": [],
   "movers": [
     {
-      "x": 185,
-      "y": 750,
-      "w": 130,
+      "x": 205,
+      "y": 660,
+      "w": 115,
       "h": 28,
-      "axis": "x",
-      "amplitude": 60,
-      "speed": 0.9,
+      "axis": "y",
+      "amplitude": 65,
+      "speed": 1,
       "kind": "cloud",
       "phase": 0
     },
     {
-      "x": 415,
-      "y": 685,
-      "w": 130,
-      "h": 28,
-      "axis": "y",
-      "amplitude": 75,
-      "speed": 1,
-      "kind": "cloud",
-      "phase": 0.3
-    },
-    {
-      "x": 600,
-      "y": 750,
-      "w": 130,
+      "x": 605,
+      "y": 655,
+      "w": 110,
       "h": 28,
       "axis": "x",
-      "amplitude": 65,
-      "speed": 0.95,
+      "amplitude": 32,
+      "speed": 0.9,
       "kind": "cloud",
-      "phase": 0.6
+      "phase": 0.45
     }
   ],
   "carrots": [
     {
-      "x": 250,
-      "y": 700
+      "x": 262,
+      "y": 550
     },
     {
-      "x": 665,
-      "y": 700
+      "x": 660,
+      "y": 610
     },
     {
-      "x": 855,
+      "x": 845,
       "y": 715
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 480,
-      "y": 565
+      "x": 495,
+      "y": 515
     }
   ],
   "decor": [
     {
       "kind": "column",
-      "x": 20,
-      "y": 656,
-      "w": 32,
-      "h": 124,
+      "x": 14,
+      "y": 662,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_ridges"
     },
     {
       "kind": "rim",
-      "x": 88,
+      "x": 58,
       "y": 762,
       "w": 46,
       "h": 18,
@@ -98,18 +94,18 @@
       "env": "ch3_ridges"
     },
     {
-      "kind": "hedge",
-      "x": 904,
-      "y": 692,
-      "w": 46,
-      "h": 68,
+      "kind": "rim",
+      "x": 418,
+      "y": 542,
+      "w": 44,
+      "h": 18,
       "rotation": 0,
-      "asset": "hedge",
+      "asset": "rim",
       "env": "ch3_ridges"
     },
     {
       "kind": "dewPlate",
-      "x": 786,
+      "x": 902,
       "y": 642,
       "w": 40,
       "h": 118,

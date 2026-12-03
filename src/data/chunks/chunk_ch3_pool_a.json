@@ -65,9 +65,9 @@
   "decor": [
     {
       "kind": "moonDoor",
-      "x": 18,
+      "x": 14,
       "y": 620,
-      "w": 220,
+      "w": 200,
       "h": 240,
       "rotation": 0,
       "asset": "moondoor",
@@ -75,9 +75,9 @@
     },
     {
       "kind": "bowl",
-      "x": 235,
+      "x": 236,
       "y": 834,
-      "w": 68,
+      "w": 66,
       "h": 26,
       "rotation": 0,
       "asset": "bowl",
@@ -85,20 +85,30 @@
     },
     {
       "kind": "rim",
-      "x": 488,
+      "x": 372,
       "y": 752,
-      "w": 46,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
       "env": "ch3_pool"
     },
     {
+      "kind": "dewPlate",
+      "x": 492,
+      "y": 652,
+      "w": 40,
+      "h": 118,
+      "rotation": 0,
+      "asset": "dewplate",
+      "env": "ch3_pool"
+    },
+    {
       "kind": "column",
-      "x": 910,
-      "y": 676,
-      "w": 32,
-      "h": 124,
+      "x": 912,
+      "y": 682,
+      "w": 30,
+      "h": 118,
       "rotation": 0,
       "asset": "hedge",
       "env": "ch3_pool"

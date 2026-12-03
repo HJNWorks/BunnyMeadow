@@ -131,6 +131,16 @@
       "rotation": 0,
       "asset": "stalactite",
       "env": "ch3_grotto"
+    },
+    {
+      "kind": "rim",
+      "x": 20,
+      "y": 862,
+      "w": 50,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
+      "env": "ch3_grotto"
     }
   ],
   "color": "#16241f"

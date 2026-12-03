@@ -17,20 +17,20 @@
   "moonPool": {
     "chunk": 1,
     "x": 850,
-    "y": 242,
+    "y": 282,
     "line": "Copper watches. Keep moving."
   },
   "moonPools": [
     {
       "chunk": 1,
       "x": 850,
-      "y": 242,
+      "y": 282,
       "line": "Copper watches. Keep moving."
     }
   ],
   "exit": {
     "chunk": 3,
-    "x": 870,
+    "x": 855,
     "y": 400
   },
   "moonLine": "Copper watches from the high pins. Hop the lob and never idle.",

@@ -2,12 +2,12 @@
   "id": "chunk_ch3_peach_h",
   "width": 960,
   "height": 1080,
-  "groundY": 660,
+  "groundY": 780,
   "platforms": [
     {
       "x": 0,
       "y": 680,
-      "w": 160,
+      "w": 150,
       "h": 64,
       "asset": "ground"
     },
@@ -19,22 +19,50 @@
       "asset": "branch"
     },
     {
-      "x": 330,
-      "y": 640,
-      "w": 210,
+      "x": 335,
+      "y": 650,
+      "w": 195,
       "h": 28,
       "asset": "blossom"
+    },
+    {
+      "x": 420,
+      "y": 678,
+      "w": 26,
+      "h": 102,
+      "asset": "trunk"
+    },
+    {
+      "x": 345,
+      "y": 780,
+      "w": 185,
+      "h": 64,
+      "asset": "ground"
+    },
+    {
+      "x": 575,
+      "y": 650,
+      "w": 155,
+      "h": 28,
+      "asset": "blossom"
+    },
+    {
+      "x": 640,
+      "y": 678,
+      "w": 26,
+      "h": 102,
+      "asset": "trunk"
     },
     {
       "x": 580,
-      "y": 560,
-      "w": 165,
-      "h": 28,
-      "asset": "blossom"
+      "y": 780,
+      "w": 140,
+      "h": 64,
+      "asset": "ground"
     },
     {
       "x": 750,
-      "y": 660,
+      "y": 780,
       "w": 210,
       "h": 64,
       "asset": "ground"
@@ -45,26 +73,26 @@
     {
       "kind": "drop",
       "drop": "fruit",
-      "x": 360,
-      "y": 668,
+      "x": 355,
+      "y": 678,
       "w": 40,
-      "h": 192
+      "h": 102
     },
     {
       "kind": "drop",
       "drop": "fruit",
       "x": 475,
-      "y": 668,
+      "y": 678,
       "w": 40,
-      "h": 192
+      "h": 102
     },
     {
       "kind": "drop",
       "drop": "fruit",
-      "x": 640,
-      "y": 588,
+      "x": 590,
+      "y": 678,
       "w": 40,
-      "h": 220
+      "h": 102
     }
   ],
   "carrots": [
@@ -73,19 +101,19 @@
       "y": 695
     },
     {
-      "x": 435,
-      "y": 595
+      "x": 432,
+      "y": 605
     },
     {
-      "x": 785,
-      "y": 615
+      "x": 775,
+      "y": 735
     }
   ],
   "items": [
     {
       "id": "osmanthus_blossom",
-      "x": 660,
-      "y": 515
+      "x": 652,
+      "y": 605
     }
   ],
   "decor": [
@@ -100,33 +128,33 @@
       "env": "ch3_peach"
     },
     {
-      "kind": "vine",
-      "x": 425,
-      "y": 668,
-      "w": 22,
-      "h": 100,
+      "kind": "grass",
+      "x": 452,
+      "y": 766,
+      "w": 68,
+      "h": 14,
       "rotation": 0,
-      "asset": "hedge",
+      "asset": "ground",
+      "env": "ch3_peach"
+    },
+    {
+      "kind": "rim",
+      "x": 670,
+      "y": 762,
+      "w": 42,
+      "h": 18,
+      "rotation": 0,
+      "asset": "rim",
       "env": "ch3_peach"
     },
     {
       "kind": "moonDoor",
-      "x": 745,
-      "y": 420,
-      "w": 205,
+      "x": 758,
+      "y": 540,
+      "w": 194,
       "h": 240,
       "rotation": 0,
       "asset": "moondoor",
-      "env": "ch3_peach"
-    },
-    {
-      "kind": "lantern",
-      "x": 912,
-      "y": 612,
-      "w": 28,
-      "h": 48,
-      "rotation": 0,
-      "asset": "lantern",
       "env": "ch3_peach"
     }
   ],

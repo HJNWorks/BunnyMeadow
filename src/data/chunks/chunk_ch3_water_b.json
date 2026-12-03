@@ -108,29 +108,19 @@
   "decor": [
     {
       "kind": "rim",
-      "x": 181,
+      "x": 182,
       "y": 812,
-      "w": 52,
+      "w": 50,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
       "env": "ch3_water"
     },
     {
-      "kind": "reflection",
-      "x": 390,
-      "y": 906,
-      "w": 140,
-      "h": 22,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "ch3_water"
-    },
-    {
       "kind": "rim",
-      "x": 531,
+      "x": 532,
       "y": 782,
-      "w": 49,
+      "w": 48,
       "h": 18,
       "rotation": 0,
       "asset": "rim",
@@ -139,9 +129,9 @@
     {
       "kind": "dewPlate",
       "x": 908,
-      "y": 695,
-      "w": 44,
-      "h": 125,
+      "y": 702,
+      "w": 40,
+      "h": 118,
       "rotation": 0,
       "asset": "dewplate",
       "env": "ch3_water"
