@@ -49,7 +49,7 @@
       "asset": "skin"
     },
     {
-      "x": 900,
+      "x": 860,
       "y": 670,
       "w": 100,
       "h": 20,
@@ -89,6 +89,36 @@
       "w": 130,
       "h": 28,
       "asset": "bowl",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "reflection",
+      "x": 540,
+      "y": 916,
+      "w": 140,
+      "h": 20,
+      "rotation": 0,
+      "asset": "reflection",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 580,
+      "y": 602,
+      "w": 36,
+      "h": 318,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 890,
+      "y": 622,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
       "env": "ch2_silver"
     }
   ],

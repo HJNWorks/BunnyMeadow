@@ -74,6 +74,36 @@
       "h": 28,
       "asset": "bowl",
       "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 490,
+      "y": 792,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "reflection",
+      "x": 620,
+      "y": 916,
+      "w": 160,
+      "h": 20,
+      "rotation": 0,
+      "asset": "reflection",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 700,
+      "y": 640,
+      "w": 36,
+      "h": 260,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
     }
   ],
   "color": "#12161c",
@@ -95,11 +125,11 @@
       "y": 790
     },
     {
-      "x": 685,
+      "x": 679,
       "y": 585
     },
     {
-      "x": 745,
+      "x": 751,
       "y": 585
     }
   ]

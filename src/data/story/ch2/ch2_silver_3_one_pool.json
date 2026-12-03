@@ -15,14 +15,14 @@
   "moonPool": {
     "chunk": 0,
     "x": 700,
-    "y": 900
+    "y": 820
   },
   "exit": {
     "chunk": 0,
     "x": 700,
-    "y": 900
+    "y": 820
   },
-  "moonLine": "",
+  "moonLine": "One still pool. No other speaks.",
   "objective": "Eat a golden mooncake for dash warmth, dash Still Silver apart, gather eight aspects, step the portal west.",
   "env": "ch2_silver",
   "sky": "#0e1218",
@@ -38,7 +38,7 @@
     {
       "chunk": 0,
       "x": 700,
-      "y": 900
+      "y": 820
     }
   ]
 }

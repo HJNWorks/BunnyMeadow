@@ -5,6 +5,13 @@
   "groundY": 920,
   "platforms": [
     {
+      "x": 0,
+      "y": 860,
+      "w": 300,
+      "h": 60,
+      "asset": "ground"
+    },
+    {
       "x": 380,
       "y": 900,
       "w": 320,
@@ -20,16 +27,16 @@
       "asset": "skin"
     },
     {
-      "x": 760,
+      "x": 730,
       "y": 820,
       "w": 100,
       "h": 20,
       "asset": "ground"
     },
     {
-      "x": 920,
+      "x": 860,
       "y": 760,
-      "w": 120,
+      "w": 100,
       "h": 16,
       "break": {
         "profile": "silver",
@@ -71,11 +78,52 @@
   ],
   "decor": [
     {
+      "kind": "bowl",
+      "x": 110,
+      "y": 832,
+      "w": 110,
+      "h": 28,
+      "rotation": 0,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    },
+    {
       "kind": "lantern",
       "x": 220,
-      "y": 752,
+      "y": 812,
       "w": 28,
       "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "reflection",
+      "x": 410,
+      "y": 916,
+      "w": 200,
+      "h": 20,
+      "rotation": 0,
+      "asset": "reflection",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 540,
+      "y": 522,
+      "w": 36,
+      "h": 398,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 765,
+      "y": 772,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
       "asset": "lantern",
       "env": "ch2_silver"
     }
