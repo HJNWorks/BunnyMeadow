@@ -7,14 +7,7 @@
     {
       "x": 0,
       "y": 860,
-      "w": 200,
-      "h": 48,
-      "asset": "ground"
-    },
-    {
-      "x": 180,
-      "y": 860,
-      "w": 800,
+      "w": 960,
       "h": 48,
       "asset": "ground"
     },
@@ -26,7 +19,7 @@
       "asset": "ground"
     },
     {
-      "x": 40,
+      "x": 120,
       "y": 760,
       "w": 100,
       "h": 18,
@@ -45,13 +38,6 @@
       "w": 90,
       "h": 18,
       "asset": "ground"
-    },
-    {
-      "x": 920,
-      "y": 860,
-      "w": 880,
-      "h": 48,
-      "asset": "ground"
     }
   ],
   "walls": [],
@@ -59,7 +45,7 @@
   "items": [
     {
       "id": "heart_cake",
-      "x": 90,
+      "x": 170,
       "y": 728
     }
   ],
@@ -78,8 +64,17 @@
   ],
   "decor": [
     {
+      "kind": "dewPlate",
+      "x": 10,
+      "y": 580,
+      "w": 100,
+      "h": 280,
+      "asset": "dewplate",
+      "env": "ch2_silver"
+    },
+    {
       "kind": "lantern",
-      "x": 70,
+      "x": 250,
       "y": 812,
       "w": 28,
       "h": 48,
@@ -87,12 +82,31 @@
       "env": "ch2_silver"
     },
     {
-      "kind": "dewPlate",
-      "x": 40,
-      "y": 560,
-      "w": 110,
-      "h": 280,
-      "asset": "dewplate",
+      "kind": "column",
+      "x": 447,
+      "y": 738,
+      "w": 36,
+      "h": 122,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 520,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "bowl",
+      "x": 620,
+      "y": 832,
+      "w": 120,
+      "h": 28,
+      "asset": "bowl",
       "env": "ch2_silver"
     }
   ],

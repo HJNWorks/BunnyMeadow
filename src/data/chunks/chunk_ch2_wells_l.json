@@ -1,0 +1,158 @@
+{
+  "id": "chunk_ch2_wells_l",
+  "width": 960,
+  "height": 1080,
+  "groundY": 920,
+  "platforms": [
+    {
+      "x": 20,
+      "y": 740,
+      "w": 180,
+      "h": 36,
+      "asset": "ground"
+    },
+    {
+      "x": 240,
+      "y": 860,
+      "w": 150,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 350,
+      "y": 650,
+      "w": 270,
+      "h": 60,
+      "asset": "ground"
+    },
+    {
+      "x": 660,
+      "y": 470,
+      "w": 160,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 760,
+      "y": 710,
+      "w": 160,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
+    }
+  ],
+  "walls": [
+    {
+      "x": 260,
+      "y": 260,
+      "w": 56,
+      "h": 190,
+      "asset": "cave"
+    }
+  ],
+  "ceilings": [
+    {
+      "x": 0,
+      "y": 170,
+      "w": 960,
+      "h": 90,
+      "asset": "cave"
+    }
+  ],
+  "movers": [],
+  "hazards": [
+    {
+      "x": 0,
+      "y": 960,
+      "w": 200,
+      "h": 140,
+      "kind": "water",
+      "current": 0
+    },
+    {
+      "x": 780,
+      "y": 960,
+      "w": 180,
+      "h": 140,
+      "kind": "water",
+      "current": 0
+    }
+  ],
+  "enemies": [
+    {
+      "id": "silver_bat",
+      "x": 540,
+      "y": 430
+    }
+  ],
+  "items": [
+    {
+      "id": "well_silver",
+      "x": 172,
+      "y": 710
+    }
+  ],
+  "carrots": [
+    {
+      "x": 315,
+      "y": 810
+    },
+    {
+      "x": 740,
+      "y": 425
+    },
+    {
+      "x": 840,
+      "y": 665
+    }
+  ],
+  "decor": [
+    {
+      "kind": "falseMouth",
+      "x": 45,
+      "y": 640,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave"
+    },
+    {
+      "kind": "reflection",
+      "x": 240,
+      "y": 925,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "stalactite",
+      "x": 150,
+      "y": 250,
+      "w": 50,
+      "h": 130,
+      "rotation": 0,
+      "asset": "stalactite"
+    },
+    {
+      "kind": "stalactite",
+      "x": 770,
+      "y": 250,
+      "w": 50,
+      "h": 140,
+      "rotation": 0,
+      "asset": "stalactite"
+    },
+    {
+      "kind": "reflection",
+      "x": 760,
+      "y": 810,
+      "w": 160,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    }
+  ],
+  "color": "#0c1014"
+}

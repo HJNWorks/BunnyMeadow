@@ -58,6 +58,15 @@
   ],
   "decor": [
     {
+      "kind": "bowl",
+      "x": 80,
+      "y": 892,
+      "w": 140,
+      "h": 28,
+      "asset": "bowl",
+      "env": "ch2_silver"
+    },
+    {
       "kind": "lantern",
       "x": 260,
       "y": 872,
@@ -67,12 +76,23 @@
       "env": "ch2_silver"
     },
     {
-      "kind": "bowl",
-      "x": 80,
-      "y": 892,
-      "w": 140,
-      "h": 28,
-      "asset": "bowl",
+      "kind": "column",
+      "x": 482,
+      "y": 858,
+      "w": 36,
+      "h": 222,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "lantern",
+      "x": 526,
+      "y": 792,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern",
       "env": "ch2_silver"
     }
   ],
@@ -91,15 +111,15 @@
   ],
   "carrots": [
     {
-      "x": 500,
+      "x": 465,
       "y": 790
     },
     {
-      "x": 685,
+      "x": 679,
       "y": 585
     },
     {
-      "x": 745,
+      "x": 751,
       "y": 585
     }
   ]

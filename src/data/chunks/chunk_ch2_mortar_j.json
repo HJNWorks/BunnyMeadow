@@ -5,113 +5,142 @@
   "groundY": 940,
   "platforms": [
     {
-      "x": 0,
-      "y": 880,
-      "w": 300,
+      "x": 40,
+      "y": 840,
+      "w": 220,
       "h": 60,
       "asset": "ground"
     },
     {
-      "x": 300,
-      "y": 940,
-      "w": 460,
-      "h": 40,
+      "x": 180,
+      "y": 560,
+      "w": 150,
+      "h": 24,
       "asset": "ground"
     },
     {
-      "x": 760,
-      "y": 880,
-      "w": 200,
+      "x": 320,
+      "y": 920,
+      "w": 170,
       "h": 28,
       "asset": "bowl"
     },
     {
-      "x": 450,
-      "y": 620,
-      "w": 180,
-      "h": 24,
+      "x": 520,
+      "y": 720,
+      "w": 380,
+      "h": 30,
+      "asset": "ground"
+    },
+    {
+      "x": 580,
+      "y": 920,
+      "w": 240,
+      "h": 40,
       "asset": "ground"
     }
   ],
   "walls": [],
+  "ceilings": [],
+  "movers": [
+    {
+      "x": 381,
+      "y": 720,
+      "w": 48,
+      "h": 200,
+      "axis": "y",
+      "amplitude": 170,
+      "speed": 2,
+      "kind": "pestle",
+      "phase": 0
+    },
+    {
+      "x": 662,
+      "y": 624,
+      "w": 96,
+      "h": 96,
+      "axis": "x",
+      "amplitude": 135,
+      "speed": 1,
+      "kind": "roller",
+      "phase": 0.25
+    }
+  ],
+  "hazards": [],
   "enemies": [
     {
       "id": "cassia_grub",
-      "x": 420,
-      "y": 910
+      "x": 700,
+      "y": 898
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 540,
-      "y": 585
+      "x": 255,
+      "y": 520
+    }
+  ],
+  "carrots": [
+    {
+      "x": 405,
+      "y": 615
+    },
+    {
+      "x": 710,
+      "y": 560
+    },
+    {
+      "x": 700,
+      "y": 875
     }
   ],
   "decor": [
     {
-      "kind": "mortar",
-      "x": 748,
-      "y": 872,
-      "w": 224,
-      "h": 150,
-      "rotation": 0,
-      "asset": "mortar"
-    },
-    {
       "kind": "rack",
-      "x": 40,
-      "y": 784,
+      "x": 55,
+      "y": 744,
       "w": 64,
       "h": 96,
       "rotation": 0,
       "asset": "rack"
     },
     {
+      "kind": "mortar",
+      "x": 308,
+      "y": 912,
+      "w": 194,
+      "h": 150,
+      "rotation": 0,
+      "asset": "mortar"
+    },
+    {
       "kind": "trough",
-      "x": 300,
-      "y": 914,
-      "w": 460,
+      "x": 520,
+      "y": 694,
+      "w": 380,
       "h": 44,
       "rotation": 0,
       "asset": "trough"
-    }
-  ],
-  "color": "#121416",
-  "ceilings": [],
-  "movers": [
-    {
-      "x": 482,
-      "y": 844,
-      "w": 96,
-      "h": 96,
-      "axis": "x",
-      "amplitude": 170,
-      "speed": 0.95,
-      "kind": "roller",
-      "phase": 0.25
     },
     {
-      "x": 836,
-      "y": 680,
-      "w": 48,
-      "h": 200,
-      "axis": "y",
-      "amplitude": 170,
-      "speed": 2.1,
-      "kind": "pestle",
-      "phase": 0
-    }
-  ],
-  "hazards": [],
-  "carrots": [
-    {
-      "x": 500,
-      "y": 585
+      "kind": "column",
+      "x": 536,
+      "y": 746,
+      "w": 36,
+      "h": 334,
+      "rotation": 0,
+      "asset": "hedge"
     },
     {
-      "x": 580,
-      "y": 585
+      "kind": "column",
+      "x": 840,
+      "y": 746,
+      "w": 36,
+      "h": 334,
+      "rotation": 0,
+      "asset": "hedge"
     }
-  ]
+  ],
+  "color": "#121416"
 }

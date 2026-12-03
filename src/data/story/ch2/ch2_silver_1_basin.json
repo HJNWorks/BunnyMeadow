@@ -7,6 +7,7 @@
   "chunks": [
     "chunk_ch2_silver_a",
     "chunk_ch2_silver_b",
+    "chunk_ch2_silver_l",
     "chunk_ch2_silver_g"
   ],
   "playerSpawn": {
@@ -20,7 +21,7 @@
     "line": "This water still speaks. Farther is quieter."
   },
   "exit": {
-    "chunk": 2,
+    "chunk": 3,
     "x": 880,
     "y": 880
   },

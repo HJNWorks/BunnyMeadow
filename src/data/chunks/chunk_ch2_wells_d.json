@@ -5,119 +5,59 @@
   "groundY": 920,
   "platforms": [
     {
-      "x": 100,
-      "y": 780,
-      "w": 200,
-      "h": 24,
+      "x": 40,
+      "y": 480,
+      "w": 170,
+      "h": 28,
       "asset": "ground"
     },
     {
-      "x": 380,
-      "y": 700,
-      "w": 140,
-      "h": 24,
-      "asset": "ground",
-      "dim": true
-    },
-    {
-      "x": 610,
-      "y": 640,
-      "w": 140,
-      "h": 24,
-      "asset": "ground",
-      "dim": true
-    },
-    {
-      "x": 840,
-      "y": 700,
-      "w": 140,
-      "h": 24,
-      "asset": "ground",
-      "dim": true
-    },
-    {
-      "x": 400,
-      "y": 430,
+      "x": 290,
+      "y": 580,
       "w": 150,
       "h": 24,
       "asset": "ground",
       "dim": true
-    }
-  ],
-  "walls": [],
-  "enemies": [
+    },
     {
-      "id": "star_wisp",
+      "x": 500,
+      "y": 690,
+      "w": 160,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
       "x": 740,
-      "y": 500
+      "y": 800,
+      "w": 160,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
+    },
+    {
+      "x": 420,
+      "y": 380,
+      "w": 140,
+      "h": 24,
+      "asset": "ground",
+      "dim": true
     }
   ],
-  "items": [
+  "walls": [
     {
-      "id": "well_silver",
       "x": 680,
-      "y": 610
-    },
-    {
-      "id": "star_grit",
-      "x": 475,
-      "y": 395
-    }
-  ],
-  "decor": [
-    {
-      "kind": "reflection",
-      "x": 380,
-      "y": 800,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "reflection",
-      "x": 610,
-      "y": 740,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "reflection",
-      "x": 840,
-      "y": 800,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "falseMouth",
-      "x": 160,
-      "y": 680,
-      "w": 100,
-      "h": 80,
-      "rotation": 0,
+      "y": 190,
+      "w": 56,
+      "h": 230,
       "asset": "cave"
-    },
-    {
-      "kind": "stalactite",
-      "x": 490,
-      "y": 250,
-      "w": 50,
-      "h": 150,
-      "rotation": 0,
-      "asset": "stalactite"
     }
   ],
-  "color": "#0c1014",
   "ceilings": [
     {
       "x": 0,
-      "y": 170,
+      "y": 120,
       "w": 960,
-      "h": 90,
+      "h": 70,
       "asset": "cave"
     }
   ],
@@ -132,14 +72,85 @@
       "current": 0
     }
   ],
-  "carrots": [
+  "enemies": [
     {
-      "x": 475,
-      "y": 360
+      "id": "star_wisp",
+      "x": 370,
+      "y": 450
+    }
+  ],
+  "items": [
+    {
+      "id": "well_silver",
+      "x": 125,
+      "y": 450
     },
     {
-      "x": 680,
-      "y": 590
+      "id": "star_grit",
+      "x": 635,
+      "y": 655
     }
-  ]
+  ],
+  "carrots": [
+    {
+      "x": 365,
+      "y": 535
+    },
+    {
+      "x": 490,
+      "y": 335
+    },
+    {
+      "x": 820,
+      "y": 755
+    }
+  ],
+  "decor": [
+    {
+      "kind": "reflection",
+      "x": 290,
+      "y": 700,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "reflection",
+      "x": 740,
+      "y": 880,
+      "w": 160,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "falseMouth",
+      "x": 505,
+      "y": 590,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave"
+    },
+    {
+      "kind": "stalactite",
+      "x": 250,
+      "y": 185,
+      "w": 50,
+      "h": 120,
+      "rotation": 0,
+      "asset": "stalactite"
+    },
+    {
+      "kind": "stalactite",
+      "x": 860,
+      "y": 185,
+      "w": 50,
+      "h": 130,
+      "rotation": 0,
+      "asset": "stalactite"
+    }
+  ],
+  "color": "#0c1014"
 }

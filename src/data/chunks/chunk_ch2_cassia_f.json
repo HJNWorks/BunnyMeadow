@@ -59,6 +59,13 @@
       "w": 180,
       "h": 28,
       "asset": "wound"
+    },
+    {
+      "x": 0,
+      "y": -840,
+      "w": 80,
+      "h": 28,
+      "asset": "wound"
     }
   ],
   "walls": [],
@@ -73,16 +80,16 @@
   ],
   "carrots": [
     {
+      "x": 165,
+      "y": 415
+    },
+    {
       "x": 465,
       "y": 195
     },
     {
       "x": 225,
       "y": -25
-    },
-    {
-      "x": 545,
-      "y": -265
     }
   ],
   "decor": [
@@ -93,6 +100,33 @@
       "w": 640,
       "h": 640,
       "asset": "heartwood",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 95,
+      "y": 488,
+      "w": 140,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 485,
+      "y": -192,
+      "w": 140,
+      "h": 24,
+      "asset": "wound",
+      "env": "ch2_cassia"
+    },
+    {
+      "kind": "wound",
+      "x": 685,
+      "y": -472,
+      "w": 150,
+      "h": 24,
+      "asset": "wound",
       "env": "ch2_cassia"
     }
   ],

@@ -7,6 +7,7 @@
   "chunks": [
     "chunk_ch2_mortar_a",
     "chunk_ch2_mortar_b",
+    "chunk_ch2_mortar_l",
     "chunk_ch2_mortar_g"
   ],
   "playerSpawn": {
@@ -20,7 +21,7 @@
     "line": "Pound, do not cook. Cakes keep the time."
   },
   "exit": {
-    "chunk": 2,
+    "chunk": 3,
     "x": 890,
     "y": 900
   },
