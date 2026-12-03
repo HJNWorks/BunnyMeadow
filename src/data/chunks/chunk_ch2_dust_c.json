@@ -59,11 +59,38 @@
     {
       "kind": "rim",
       "x": 360,
-      "y": 576,
+      "y": 628,
       "w": 120,
       "h": 24,
       "asset": "rim",
       "env": "ch2_dust"
+    },
+    {
+      "kind": "rim",
+      "x": 30,
+      "y": 980,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "rim",
+      "x": 690,
+      "y": 888,
+      "w": 120,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "crater",
+      "x": 760,
+      "y": 890,
+      "w": 190,
+      "h": 140,
+      "rotation": 0,
+      "asset": "crater"
     }
   ],
   "color": "#1a1814",

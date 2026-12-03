@@ -7,6 +7,7 @@
   "chunks": [
     "chunk_ch2_dust_a",
     "chunk_ch2_dust_b",
+    "chunk_ch2_dust_l",
     "chunk_ch2_dust_g"
   ],
   "playerSpawn": {
@@ -20,7 +21,7 @@
     "line": "Dust remembers every paw. Keep to the rims."
   },
   "exit": {
-    "chunk": 2,
+    "chunk": 3,
     "x": 880,
     "y": 640
   },

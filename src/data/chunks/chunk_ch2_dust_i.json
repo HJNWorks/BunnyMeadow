@@ -65,7 +65,53 @@
       "y": 245
     }
   ],
-  "decor": [],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 10,
+      "y": 268,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "crater",
+      "x": 150,
+      "y": 430,
+      "w": 220,
+      "h": 120,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "rim",
+      "x": 505,
+      "y": 588,
+      "w": 110,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "crater",
+      "x": 580,
+      "y": 680,
+      "w": 220,
+      "h": 130,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "lantern",
+      "x": 790,
+      "y": 652,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
+    }
+  ],
   "color": "#1a1814",
   "ceilings": [],
   "movers": [],
@@ -89,8 +135,8 @@
   ],
   "carrots": [
     {
-      "x": 320,
-      "y": 360
+      "x": 80,
+      "y": 195
     },
     {
       "x": 530,

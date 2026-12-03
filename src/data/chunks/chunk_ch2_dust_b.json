@@ -65,6 +65,24 @@
       "h": 120,
       "rotation": 0,
       "asset": "crater"
+    },
+    {
+      "kind": "rim",
+      "x": 70,
+      "y": 960,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "rim",
+      "x": 580,
+      "y": 908,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
     }
   ],
   "color": "#1a1814",

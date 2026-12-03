@@ -76,6 +76,33 @@
       "h": 220,
       "rotation": 0,
       "asset": "mast"
+    },
+    {
+      "kind": "crater",
+      "x": 30,
+      "y": 900,
+      "w": 260,
+      "h": 140,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "rim",
+      "x": 450,
+      "y": 548,
+      "w": 130,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "lantern",
+      "x": 650,
+      "y": 752,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
     }
   ],
   "color": "#1a1814",

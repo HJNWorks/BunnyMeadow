@@ -51,6 +51,42 @@
       "h": 150,
       "rotation": 0,
       "asset": "crater"
+    },
+    {
+      "kind": "rim",
+      "x": 50,
+      "y": 860,
+      "w": 180,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "lantern",
+      "x": 230,
+      "y": 752,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
+    },
+    {
+      "kind": "rim",
+      "x": 445,
+      "y": 428,
+      "w": 110,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "rim",
+      "x": 700,
+      "y": 258,
+      "w": 130,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
     }
   ],
   "color": "#1a1814",

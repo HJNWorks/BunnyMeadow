@@ -59,6 +59,33 @@
       "h": 110,
       "asset": "crater",
       "env": "ch2_dust"
+    },
+    {
+      "kind": "rim",
+      "x": 40,
+      "y": 980,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "lantern",
+      "x": 290,
+      "y": 872,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
+    },
+    {
+      "kind": "rim",
+      "x": 620,
+      "y": 960,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
     }
   ],
   "color": "#1a1814",
@@ -76,11 +103,11 @@
   ],
   "carrots": [
     {
-      "x": 450,
+      "x": 444,
       "y": 645
     },
     {
-      "x": 510,
+      "x": 516,
       "y": 645
     },
     {

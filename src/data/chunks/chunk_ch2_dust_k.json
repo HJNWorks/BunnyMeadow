@@ -50,6 +50,42 @@
       "h": 140,
       "rotation": 0,
       "asset": "crater"
+    },
+    {
+      "kind": "crater",
+      "x": 40,
+      "y": 860,
+      "w": 320,
+      "h": 140,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "mast",
+      "x": 210,
+      "y": 630,
+      "w": 96,
+      "h": 220,
+      "rotation": 0,
+      "asset": "mast"
+    },
+    {
+      "kind": "rim",
+      "x": 545,
+      "y": 488,
+      "w": 130,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "lantern",
+      "x": 795,
+      "y": 452,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
     }
   ],
   "color": "#1a1814",
@@ -98,8 +134,8 @@
       "y": 520
     },
     {
-      "x": 610,
-      "y": 410
+      "x": 850,
+      "y": 455
     }
   ]
 }

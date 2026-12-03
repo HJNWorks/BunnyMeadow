@@ -1,0 +1,148 @@
+{
+  "id": "chunk_ch2_dust_l",
+  "width": 960,
+  "height": 1080,
+  "groundY": 920,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 860,
+      "w": 140,
+      "h": 40,
+      "asset": "ground"
+    },
+    {
+      "x": 370,
+      "y": 780,
+      "w": 170,
+      "h": 28,
+      "asset": "ground"
+    },
+    {
+      "x": 240,
+      "y": 540,
+      "w": 160,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 610,
+      "y": 830,
+      "w": 120,
+      "h": 28,
+      "asset": "rim"
+    },
+    {
+      "x": 790,
+      "y": 860,
+      "w": 170,
+      "h": 40,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "ceilings": [],
+  "movers": [],
+  "hazards": [
+    {
+      "x": 140,
+      "y": 950,
+      "w": 230,
+      "h": 130,
+      "kind": "dust",
+      "current": 0
+    },
+    {
+      "x": 140,
+      "y": 690,
+      "w": 230,
+      "h": 240,
+      "kind": "tide",
+      "current": 120
+    },
+    {
+      "x": 540,
+      "y": 950,
+      "w": 250,
+      "h": 130,
+      "kind": "dust",
+      "current": 0
+    }
+  ],
+  "enemies": [
+    {
+      "id": "crater_crab",
+      "x": 455,
+      "y": 760
+    }
+  ],
+  "items": [
+    {
+      "id": "star_grit",
+      "x": 320,
+      "y": 505
+    }
+  ],
+  "carrots": [
+    {
+      "x": 255,
+      "y": 730
+    },
+    {
+      "x": 670,
+      "y": 785
+    },
+    {
+      "x": 875,
+      "y": 815
+    }
+  ],
+  "decor": [
+    {
+      "kind": "rim",
+      "x": 20,
+      "y": 900,
+      "w": 110,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "crater",
+      "x": 130,
+      "y": 890,
+      "w": 250,
+      "h": 140,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "rim",
+      "x": 385,
+      "y": 808,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "rim"
+    },
+    {
+      "kind": "crater",
+      "x": 530,
+      "y": 890,
+      "w": 270,
+      "h": 140,
+      "rotation": 0,
+      "asset": "crater"
+    },
+    {
+      "kind": "lantern",
+      "x": 850,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "rotation": 0,
+      "asset": "lantern"
+    }
+  ],
+  "color": "#1a1814"
+}
