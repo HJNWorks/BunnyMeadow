@@ -7,6 +7,7 @@
   "chunks": [
     "chunk_ch2_wells_a",
     "chunk_ch2_wells_b",
+    "chunk_ch2_wells_l",
     "chunk_ch2_wells_g"
   ],
   "playerSpawn": {
@@ -20,7 +21,7 @@
     "line": "Still water. Not the far one."
   },
   "exit": {
-    "chunk": 2,
+    "chunk": 3,
     "x": 860,
     "y": 760
   },

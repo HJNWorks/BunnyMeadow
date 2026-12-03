@@ -6,7 +6,7 @@
   "platforms": [
     {
       "x": 70,
-      "y": 620,
+      "y": 680,
       "w": 140,
       "h": 24,
       "asset": "ground",
@@ -14,8 +14,8 @@
     },
     {
       "x": 290,
-      "y": 700,
-      "w": 140,
+      "y": 820,
+      "w": 150,
       "h": 24,
       "asset": "ground",
       "dim": true
@@ -28,16 +28,16 @@
       "asset": "ground"
     },
     {
-      "x": 830,
-      "y": 700,
+      "x": 810,
+      "y": 640,
       "w": 140,
       "h": 24,
       "asset": "ground",
       "dim": true
     },
     {
-      "x": 260,
-      "y": 440,
+      "x": 120,
+      "y": 420,
       "w": 150,
       "h": 24,
       "asset": "ground",
@@ -45,78 +45,6 @@
     }
   ],
   "walls": [],
-  "enemies": [
-    {
-      "id": "star_wisp",
-      "x": 180,
-      "y": 470
-    }
-  ],
-  "items": [
-    {
-      "id": "well_silver",
-      "x": 140,
-      "y": 590
-    },
-    {
-      "id": "well_silver",
-      "x": 900,
-      "y": 670
-    },
-    {
-      "id": "mooncake",
-      "x": 620,
-      "y": 720
-    }
-  ],
-  "decor": [
-    {
-      "kind": "reflection",
-      "x": 70,
-      "y": 720,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "reflection",
-      "x": 290,
-      "y": 800,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "reflection",
-      "x": 830,
-      "y": 800,
-      "w": 140,
-      "h": 24,
-      "rotation": 0,
-      "asset": "reflection"
-    },
-    {
-      "kind": "falseMouth",
-      "x": 600,
-      "y": 660,
-      "w": 100,
-      "h": 80,
-      "rotation": 0,
-      "asset": "cave"
-    },
-    {
-      "kind": "stalactite",
-      "x": 360,
-      "y": 250,
-      "w": 50,
-      "h": 150,
-      "rotation": 0,
-      "asset": "stalactite"
-    }
-  ],
-  "color": "#0c1014",
   "ceilings": [
     {
       "x": 0,
@@ -145,14 +73,86 @@
       "current": 0
     }
   ],
-  "carrots": [
+  "enemies": [
     {
-      "x": 335,
-      "y": 400
+      "id": "star_wisp",
+      "x": 260,
+      "y": 500
+    }
+  ],
+  "items": [
+    {
+      "id": "well_silver",
+      "x": 140,
+      "y": 650
     },
     {
-      "x": 640,
-      "y": 710
+      "id": "mooncake",
+      "x": 680,
+      "y": 720
+    },
+    {
+      "id": "well_silver",
+      "x": 880,
+      "y": 610
     }
-  ]
+  ],
+  "carrots": [
+    {
+      "x": 195,
+      "y": 375
+    },
+    {
+      "x": 365,
+      "y": 775
+    }
+  ],
+  "decor": [
+    {
+      "kind": "reflection",
+      "x": 70,
+      "y": 780,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "reflection",
+      "x": 290,
+      "y": 910,
+      "w": 150,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "reflection",
+      "x": 810,
+      "y": 760,
+      "w": 140,
+      "h": 24,
+      "rotation": 0,
+      "asset": "reflection"
+    },
+    {
+      "kind": "falseMouth",
+      "x": 610,
+      "y": 660,
+      "w": 100,
+      "h": 80,
+      "rotation": 0,
+      "asset": "cave"
+    },
+    {
+      "kind": "stalactite",
+      "x": 380,
+      "y": 250,
+      "w": 50,
+      "h": 150,
+      "rotation": 0,
+      "asset": "stalactite"
+    }
+  ],
+  "color": "#0c1014"
 }

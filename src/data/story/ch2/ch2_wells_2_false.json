@@ -16,8 +16,8 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 310,
-    "y": 720,
+    "x": 220,
+    "y": 800,
     "line": "The first mouth is false. Well silver shows the real lip."
   },
   "exit": {
@@ -33,8 +33,8 @@
   "moonPools": [
     {
       "chunk": 2,
-      "x": 310,
-      "y": 720,
+      "x": 220,
+      "y": 800,
       "line": "The first mouth is false. Well silver shows the real lip."
     }
   ]
