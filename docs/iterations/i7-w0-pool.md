@@ -16,7 +16,7 @@ the new map. No folklore without a [LORE.md](../LORE.md) row. I8 density stays o
 - `w0_lore_moon` is `kind: level` with `levelId` `w0_lore_moon`
 - Chunks `chunk_pool_tunnel` and `chunk_pool_pond`
 - `tutorial: true` on Pool. Soft Paws no longer floats the chips
-- Bees on `chunk_paws_jump`. Editor Path roster includes bees, tortoise, boar
+- Bees on `chunk_paws_bees`. Editor Path roster includes bees, tortoise, boar
 - `progress.story.keepsakes`. `KEEPSAKE_FIRST`. First seed unlocks the blossom accessory
 - Chang'e line is the Moon Pool ticker (`change.pool.w0_lore_moon`)
 

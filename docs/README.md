@@ -31,6 +31,7 @@ docs/
     chapter1-overhaul.md  Chapter 1 docs lock (I6). Station briefs, lore gates
     chapter2-map-prompt.md  paste-ready Chapter 2 painting prompt
     chapter3-map-prompt.md  paste-ready Chapter 3 painting prompt
+    map-standard.md    numeric story map standard, auto-discovery, and editor-out pipeline
     proximity.md       contact vs proximity vs volume triggers
   editor/
     README.md          story map editor
