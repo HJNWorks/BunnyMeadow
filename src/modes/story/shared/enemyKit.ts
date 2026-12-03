@@ -1,6 +1,20 @@
 import Phaser from "phaser"
 import enemiesData from "../../../data/enemies.json"
 import type { AssembledDecor, AssembledHazard } from "../../../systems/ChunkAssembler"
+import {
+  canFrogHopInDir,
+  clamp,
+  computeWalkableSpan,
+  computeWaterBounds,
+  findFloorForSpawn,
+  findNearestWalkablePad,
+  findNearestWater,
+  hasVerticalHeadroom,
+  resolveSolidOverlap,
+  type SolidRect,
+  type WalkableSpan,
+  type WorldLimits,
+} from "./creatureBounds"
 
 type EnemyKit = {
   texture: string
@@ -58,11 +72,11 @@ const KITS: Record<string, EnemyKit> = {
   crow: { texture: "story_critter_crow", source: "story_crow", w: 36, h: 28, archetype: "ranged_lob", speed: 40, fly: true },
   squirrel: { texture: "story_critter_squirrel", source: "story_squirrel", w: 36, h: 36, archetype: "ranged_lob", speed: 50 },
   frog: { texture: "story_critter_frog", source: "story_frog", w: 36, h: 28, archetype: "patrol", speed: 55 },
-  heron: { texture: "story_critter_heron", source: "story_heron", w: 36, h: 64, archetype: "fisher", speed: 80, fly: true },
+  heron: { texture: "story_critter_heron", source: "story_heron", w: 64, h: 44, archetype: "fisher", speed: 80, fly: true },
   cat: { texture: "story_critter_cat", source: "story_cat", w: 40, h: 32, archetype: "reach", speed: 20 },
   owl: { texture: "story_critter_owl", source: "story_owl", w: 38, h: 32, archetype: "diver", speed: 150, fly: true },
   goat: { texture: "story_critter_goat", source: "story_goat", w: 44, h: 40, archetype: "blocker", speed: 110 },
-  boar: { texture: "story_critter_boar", source: "story_boar", w: 48, h: 36, archetype: "blocker", speed: 95 },
+  boar: { texture: "story_critter_boar", source: "story_boar", w: 52, h: 32, archetype: "blocker", speed: 95 },
   tortoise: { texture: "story_critter_tortoise", source: "story_tortoise", w: 40, h: 28, archetype: "patrol", speed: 22 },
   bees: { texture: "story_critter_bees", source: "story_bees", w: 44, h: 32, archetype: "swarm", speed: 36, fly: true },
   frost_wisp: { texture: "story_critter_frost_wisp", source: "story_wisp", w: 64, h: 44, archetype: "swarm", speed: 28, fly: true },
@@ -83,6 +97,81 @@ const KITS: Record<string, EnemyKit> = {
   carp: { texture: "story_critter_carp", source: "story_carp", w: 48, h: 24, archetype: "water_patrol", speed: 40, fly: true },
   frost_hare: { texture: "story_critter_frost_hare", source: "story_frost_hare", w: 40, h: 32, archetype: "patrol", speed: 70 },
   lantern_moth: { texture: "story_critter_lantern_moth", source: "story_moth", w: 48, h: 32, archetype: "diver", speed: 90, fly: true },
+}
+
+function platformBody(
+  obj: Phaser.GameObjects.GameObject,
+): Phaser.Physics.Arcade.StaticBody | Phaser.Physics.Arcade.Body | null {
+  return (
+    (
+      obj as Phaser.GameObjects.GameObject & {
+        body?: Phaser.Physics.Arcade.StaticBody | Phaser.Physics.Arcade.Body | null
+      }
+    ).body ?? null
+  )
+}
+
+function extractSolids(platforms: Phaser.Physics.Arcade.StaticGroup): SolidRect[] {
+  const solids: SolidRect[] = []
+  for (const obj of platforms.getChildren()) {
+    const go = obj as Phaser.GameObjects.GameObject & {
+      getData?: (key: string) => unknown
+    }
+    if (go.getData?.("broken") === true) {
+      continue
+    }
+    const body = platformBody(obj)
+    if (!body || body.enable === false) {
+      continue
+    }
+    const rawKind = go.getData?.("rectKind")
+    const kind: SolidRect["kind"] =
+      rawKind === "wall" ? "wall" : rawKind === "ceiling" ? "ceiling" : "platform"
+    const walkable = kind === "platform" && go.getData?.("asset") !== "reed"
+    solids.push({
+      left: body.left,
+      right: body.right,
+      top: body.top,
+      bottom: body.bottom,
+      kind,
+      walkable,
+    })
+  }
+  return solids
+}
+
+function worldLimits(scene: Phaser.Scene): WorldLimits {
+  const wb = scene.physics.world.bounds
+  return {
+    left: wb.x,
+    right: wb.x + wb.width,
+    top: wb.y,
+    bottom: Math.min(1080, wb.y + wb.height),
+  }
+}
+
+function setSpriteXPreservingBodyY(
+  enemy: Phaser.Physics.Arcade.Sprite,
+  x: number,
+): void {
+  enemy.x = x
+  const body = enemy.body as Phaser.Physics.Arcade.Body | null
+  if (body) {
+    body.position.x = x - body.width * 0.5
+    body.prev.x = body.position.x
+  }
+}
+
+function setSpriteYPreservingBodyX(
+  enemy: Phaser.Physics.Arcade.Sprite,
+  y: number,
+): void {
+  enemy.y = y
+  const body = enemy.body as Phaser.Physics.Arcade.Body | null
+  if (body) {
+    body.position.y = y - body.height * 0.5
+    body.prev.y = body.position.y
+  }
 }
 
 /**
@@ -125,10 +214,17 @@ export function getEnemyKit(id: string): EnemyKit {
   return KITS[id] ?? KITS.hedgehog!
 }
 
-function enemyRow(id: string): { safeFromAbove?: boolean; contactDamage?: number } | undefined {
-  return (enemiesData.enemies as { id: string; safeFromAbove?: boolean; contactDamage?: number }[]).find(
-    (entry) => entry.id === id,
-  )
+function enemyRow(
+  id: string,
+): { safeFromAbove?: boolean; contactDamage?: number; senseRange?: number } | undefined {
+  return (
+    enemiesData.enemies as {
+      id: string
+      safeFromAbove?: boolean
+      contactDamage?: number
+      senseRange?: number
+    }[]
+  ).find((entry) => entry.id === id)
 }
 
 function enemySafeFromAbove(id: string): boolean {
@@ -140,33 +236,43 @@ function enemyContactDamage(id: string): number {
   return typeof value === "number" ? value : 1
 }
 
+function enemySenseRange(id: string, fallback = 240): number {
+  const value = enemyRow(id)?.senseRange
+  return typeof value === "number" && value > 0 ? value : fallback
+}
+
 export function bindCarpToWater(
   sprite: Phaser.Physics.Arcade.Sprite,
   hazards: AssembledHazard[],
+  platforms?: Phaser.Physics.Arcade.StaticGroup,
 ): void {
-  let best: AssembledHazard | null = null
-  let bestDist = Number.POSITIVE_INFINITY
-  for (const hazard of hazards) {
-    if (hazard.kind !== "water") {
-      continue
-    }
-    const cx = hazard.worldX + hazard.w * 0.5
-    const cy = hazard.worldY + hazard.h * 0.5
-    const dist = Math.hypot(sprite.x - cx, sprite.y - cy)
-    if (dist < bestDist) {
-      best = hazard
-      bestDist = dist
-    }
-  }
+  const waters = hazards
+    .filter((h) => h.kind === "water")
+    .map((h) => ({
+      left: h.worldX,
+      right: h.worldX + h.w,
+      top: h.worldY,
+      bottom: h.worldY + h.h,
+    }))
+  const best = findNearestWater(sprite.x, sprite.y, waters)
   if (!best) {
     return
   }
-  sprite.setData("waterLeft", best.worldX)
-  sprite.setData("waterRight", best.worldX + best.w)
-  sprite.setData("waterTop", best.worldY)
-  sprite.setData("waterBottom", best.worldY + best.h)
-  sprite.setData("homeY", best.worldY + 20)
-  sprite.setPosition(sprite.x, best.worldY + 20)
+  const solids = platforms ? extractSolids(platforms) : []
+  const body = sprite.body as Phaser.Physics.Arcade.Body | null
+  const bw = body?.width || sprite.displayWidth
+  const bh = body?.height || sprite.displayHeight
+  const safe = computeWaterBounds(best, bw, bh, solids)
+
+  sprite.setData("waterLeft", best.left)
+  sprite.setData("waterRight", best.right)
+  sprite.setData("waterTop", best.top)
+  sprite.setData("waterBottom", best.bottom)
+  sprite.setData("swimMinX", safe.minX)
+  sprite.setData("swimMaxX", safe.maxX)
+  sprite.setData("homeY", safe.homeY)
+  sprite.setPosition(clamp(sprite.x, safe.minX, safe.maxX), safe.homeY)
+  body?.updateFromGameObject()
 }
 
 export function bindSquirrelToTrunk(
@@ -174,6 +280,8 @@ export function bindSquirrelToTrunk(
   platforms: Phaser.Physics.Arcade.StaticGroup,
   decor: { kind: string; x: number; y: number; w: number; h: number }[],
 ): void {
+  const halfW = Math.max(12, sprite.displayWidth * 0.5)
+  const halfH = Math.max(12, sprite.displayHeight * 0.5)
   type Trunk = { cx: number; top: number; bottom: number; side: number }
   const trunks: Trunk[] = []
   for (const obj of platforms.getChildren()) {
@@ -189,7 +297,7 @@ export function bindSquirrelToTrunk(
       continue
     }
     const cx = (body.left + body.right) * 0.5
-    const side = sprite.x >= cx ? body.right + 10 : body.left - 10
+    const side = sprite.x >= cx ? body.right + halfW + 2 : body.left - halfW - 2
     trunks.push({ cx, top: body.top, bottom: body.bottom, side })
   }
   for (const piece of decor) {
@@ -197,91 +305,72 @@ export function bindSquirrelToTrunk(
       continue
     }
     const cx = piece.x + piece.w * 0.5
-    const side = sprite.x >= cx ? piece.x + piece.w + 8 : piece.x - 8
+    const side = sprite.x >= cx ? piece.x + piece.w + halfW + 2 : piece.x - halfW - 2
     trunks.push({ cx, top: piece.y, bottom: piece.y + piece.h, side })
   }
   if (!trunks.length) {
     return
   }
-  let best = trunks[0]
+  let best = trunks[0]!
   let bestDist = Number.POSITIVE_INFINITY
   for (const trunk of trunks) {
     const dist = Math.hypot(sprite.x - trunk.cx, sprite.y - (trunk.top + trunk.bottom) * 0.5)
-    if (!best || dist < bestDist) {
+    if (dist < bestDist) {
       best = trunk
       bestDist = dist
     }
   }
-  if (!best) {
-    return
+  const solids = extractSolids(platforms)
+  let top = best.top + halfH + 2
+  let bottom = Math.max(top + 24, best.bottom - halfH - 2)
+  // Clip climb range against any solid platforms intersecting the climb column
+  const colLeft = best.side - halfW
+  const colRight = best.side + halfW
+  for (const s of solids) {
+    if (s.right <= colLeft + 1 || s.left >= colRight - 1) {
+      continue
+    }
+    const mid = (top + bottom) * 0.5
+    if (s.bottom <= mid && s.bottom + halfH + 2 > top) {
+      top = Math.min(bottom - 16, s.bottom + halfH + 2)
+    } else if (s.top >= mid && s.top - halfH - 2 < bottom) {
+      bottom = Math.max(top + 16, s.top - halfH - 2)
+    }
   }
-  const top = best.top + 18
-  const bottom = Math.max(top + 24, best.bottom - 18)
+
+  const startY = clamp(sprite.y, top, bottom)
+  const cleared = resolveSolidOverlap(best.side, startY, halfW * 2, halfH * 2, solids, {
+    bounds: worldLimits(sprite.scene),
+  })
   const body = sprite.body as Phaser.Physics.Arcade.Body
   body.setAllowGravity(false)
   body.setGravity(0, 0)
   sprite.setData("fly", true)
-  sprite.setData("climbX", best.side)
-  sprite.setData("climbTop", top)
-  sprite.setData("climbBottom", bottom)
+  sprite.setData("climbX", cleared.x)
+  sprite.setData("climbTop", Math.min(top, cleared.y))
+  sprite.setData("climbBottom", Math.max(bottom, cleared.y))
   sprite.setData("climbDir", -1)
-  sprite.setPosition(best.side, Phaser.Math.Clamp(sprite.y, top, bottom))
+  sprite.setPosition(cleared.x, cleared.y)
   body.updateFromGameObject()
-}
-
-function frogLanding(
-  enemy: Phaser.Physics.Arcade.Sprite,
-  platforms: Phaser.Physics.Arcade.StaticGroup,
-): { x: number; dir: number } | null {
-  const body = enemy.body as Phaser.Physics.Arcade.Body
-  const feet = body.bottom
-  let best: { x: number; dir: number } | null = null
-  let bestDist = Number.POSITIVE_INFINITY
-  for (const obj of platforms.getChildren()) {
-    const plat = obj as Phaser.GameObjects.GameObject & {
-      getData?: (key: string) => unknown
-      body?: Phaser.Physics.Arcade.StaticBody | null
-    }
-    const kind = plat.getData?.("rectKind")
-    if (kind === "wall" || kind === "ceiling") {
-      continue
-    }
-    const pb = plat.body
-    if (!pb) {
-      continue
-    }
-    const cx = (pb.left + pb.right) * 0.5
-    const dx = cx - enemy.x
-    const dist = Math.abs(dx)
-    if (dist < 48 || dist > 150) {
-      continue
-    }
-    if (Math.abs(pb.top - feet) > 64) {
-      continue
-    }
-    if (dist < bestDist) {
-      best = { x: cx, dir: dx < 0 ? -1 : 1 }
-      bestDist = dist
-    }
-  }
-  return best
 }
 
 function tickFrog(
   scene: Phaser.Scene,
   enemy: Phaser.Physics.Arcade.Sprite,
   projectiles: Phaser.Physics.Arcade.Group,
-  platforms: Phaser.Physics.Arcade.StaticGroup,
+  solids: readonly SolidRect[],
   target: { x: number; y: number },
   dt: number,
 ): void {
   const body = enemy.body as Phaser.Physics.Arcade.Body
   const onFloor = body.blocked.down || body.touching.down
+  const span = refreshGroundedSpan(enemy, solids)
   let phase = String(enemy.getData("phase") || "sit")
   let timer = Number(enemy.getData("timer") || 0) - dt
   const dx = target.x - enemy.x
   const dy = target.y - enemy.y
   const dist = Math.hypot(dx, dy)
+
   if (phase === "sit") {
     enemy.setVelocityX(0)
     if (onFloor && dist > 42 && dist < 168 && Math.abs(dy) < 90) {
@@ -289,20 +378,30 @@ function tickFrog(
       timer = 0.2
       enemy.setFlipX(dx < 0)
     } else if (onFloor && timer <= 0) {
-      const land = frogLanding(enemy, platforms)
-      const dir = land?.dir ?? (patrolHasFloorAhead(enemy, Number(enemy.getData("dir") || 1), platforms) ? Number(enemy.getData("dir") || 1) : -Number(enemy.getData("dir") || 1))
-      enemy.setData("dir", dir)
-      if (dir !== 0 && (land || patrolHasFloorAhead(enemy, dir, platforms))) {
-        enemy.setVelocity(dir * 150, -260)
-        enemy.setFlipX(dir < 0)
+      const gravity = Math.max(200, scene.physics.world.gravity.y || 1200)
+      const hopVx = 150
+      const hopVy = 260
+      const hopDist = (hopVx * 2 * hopVy) / gravity
+      const maxRise = (hopVy * hopVy) / (2 * gravity)
+      const curDir = Number(enemy.getData("dir") || 1) >= 0 ? 1 : -1
+      const canCur = canFrogHopInDir(enemy.x, body.bottom, curDir, hopDist, maxRise, body.width, body.height, solids)
+      const canOpp = canFrogHopInDir(enemy.x, body.bottom, -curDir, hopDist, maxRise, body.width, body.height, solids)
+      const chosenDir = canCur ? curDir : canOpp ? -curDir : 0
+      if (chosenDir !== 0) {
+        enemy.setData("dir", chosenDir)
+        enemy.setVelocity(chosenDir * hopVx, -hopVy)
+        enemy.setFlipX(chosenDir < 0)
         phase = "hop"
         timer = 0.55
       } else {
-        timer = 0.4
+        timer = 0.5
       }
     }
   } else if (phase === "hop") {
-    if (onFloor && timer < 0.25) {
+    if (body.blocked.left || body.blocked.right) {
+      enemy.setVelocityX(0)
+    }
+    if (onFloor && timer < 0.35) {
       phase = "sit"
       timer = 0.35 + Math.random() * 0.45
       enemy.setVelocityX(0)
@@ -321,6 +420,7 @@ function tickFrog(
       timer = 1.15
     }
   }
+  enforceGroundedSafetyNet(enemy, solids, span)
   enemy.setData("phase", phase)
   enemy.setData("timer", timer)
 }
@@ -333,50 +433,49 @@ function tickSquirrelClimb(enemy: Phaser.Physics.Arcade.Sprite, speed: number): 
   const top = Number(enemy.getData("climbTop"))
   const bottom = Number(enemy.getData("climbBottom"))
   const x = Number(enemy.getData("climbX"))
-  enemy.setVelocity(0, dir * Math.max(36, speed))
-  enemy.x = x
-  if (enemy.y <= top) {
+  if (Math.abs(enemy.x - x) > 0.5) {
+    setSpriteXPreservingBodyY(enemy, x)
+  }
+  if (enemy.y <= top || body.blocked.up) {
     dir = 1
-    enemy.y = top
-  }
-  if (enemy.y >= bottom) {
+    if (enemy.y < top) {
+      setSpriteYPreservingBodyX(enemy, top)
+    }
+  } else if (enemy.y >= bottom || body.blocked.down) {
     dir = -1
-    enemy.y = bottom
+    if (enemy.y > bottom) {
+      setSpriteYPreservingBodyX(enemy, bottom)
+    }
   }
+  enemy.setVelocity(0, dir * Math.max(36, speed))
   enemy.setData("climbDir", dir)
-  body.updateFromGameObject()
 }
 
 export function bindHeronToWater(
   sprite: Phaser.Physics.Arcade.Sprite,
   hazards: AssembledHazard[],
 ): void {
-  let best: AssembledHazard | null = null
-  let bestDist = Number.POSITIVE_INFINITY
-  for (const hazard of hazards) {
-    if (hazard.kind !== "water") {
-      continue
-    }
-    const cx = hazard.worldX + hazard.w * 0.5
-    const cy = hazard.worldY
-    const dist = Math.hypot(sprite.x - cx, sprite.y - cy)
-    if (dist < bestDist) {
-      best = hazard
-      bestDist = dist
-    }
-  }
+  const waters = hazards
+    .filter((h) => h.kind === "water")
+    .map((h) => ({
+      left: h.worldX,
+      right: h.worldX + h.w,
+      top: h.worldY,
+      bottom: h.worldY + h.h,
+    }))
+  const best = findNearestWater(sprite.x, sprite.y, waters)
   if (!best) {
     sprite.setData("loopX", sprite.x)
     sprite.setData("loopY", sprite.y - 40)
     sprite.setData("loopRx", 90)
     return
   }
-  sprite.setData("loopX", best.worldX + best.w * 0.5)
-  sprite.setData("loopY", best.worldY - 78)
-  sprite.setData("loopRx", Math.max(90, best.w * 0.28))
-  sprite.setData("waterTop", best.worldY)
-  sprite.setData("waterLeft", best.worldX)
-  sprite.setData("waterRight", best.worldX + best.w)
+  sprite.setData("loopX", (best.left + best.right) * 0.5)
+  sprite.setData("loopY", best.top - 78)
+  sprite.setData("loopRx", Math.max(90, (best.right - best.left) * 0.28))
+  sprite.setData("waterTop", best.top)
+  sprite.setData("waterLeft", best.left)
+  sprite.setData("waterRight", best.right)
 }
 
 export function bindMothToLantern(
@@ -419,67 +518,6 @@ export function freezeEnemyForEditor(sprite: Phaser.Physics.Arcade.Sprite): void
   body.setImmovable(true)
 }
 
-function platformBody(
-  obj: Phaser.GameObjects.GameObject,
-): Phaser.Physics.Arcade.StaticBody | Phaser.Physics.Arcade.Body | null {
-  return (obj as Phaser.GameObjects.GameObject & {
-    body?: Phaser.Physics.Arcade.StaticBody | Phaser.Physics.Arcade.Body | null
-  }).body ?? null
-}
-
-function highestFloorTop(
-  sprite: Phaser.Physics.Arcade.Sprite,
-  platforms: Phaser.Physics.Arcade.StaticGroup,
-): number | null {
-  const body = sprite.body as Phaser.Physics.Arcade.Body | null
-  if (!body) {
-    return null
-  }
-  const midX = sprite.x
-  const feet = body.bottom
-  let best: number | null = null
-  for (const obj of platforms.getChildren()) {
-    const pb = platformBody(obj)
-    if (!pb) {
-      continue
-    }
-    if (midX < pb.left - 8 || midX > pb.right + 8) {
-      continue
-    }
-    const top = pb.top
-    if (top > feet + 400 || top < feet - body.height - 8) {
-      continue
-    }
-    if (best === null || top < best) {
-      best = top
-    }
-  }
-  return best
-}
-
-function nearestPad(
-  sprite: Phaser.Physics.Arcade.Sprite,
-  platforms: Phaser.Physics.Arcade.StaticGroup,
-): { top: number; left: number; right: number } | null {
-  const midX = sprite.x
-  let best: { top: number; left: number; right: number; dist: number } | null = null
-  for (const obj of platforms.getChildren()) {
-    const pb = platformBody(obj)
-    if (!pb) {
-      continue
-    }
-    const overlap = midX >= pb.left - 16 && midX <= pb.right + 16
-    const cx = (pb.left + pb.right) * 0.5
-    const dx = overlap ? 0 : Math.abs(midX - cx)
-    const dy = Math.abs(pb.top - sprite.y)
-    const dist = dx * 2 + dy
-    if (!best || dist < best.dist) {
-      best = { top: pb.top, left: pb.left, right: pb.right, dist }
-    }
-  }
-  return best
-}
-
 export function constrainCreatureToWorld(
   scene: Phaser.Scene,
   sprite: Phaser.Physics.Arcade.Sprite,
@@ -492,41 +530,93 @@ export function constrainCreatureToWorld(
   body.updateFromGameObject()
   sprite.setCollideWorldBounds(true)
   body.setMaxVelocity(560, 720)
+  if (!sprite.getData("worldConstraint")) {
+    scene.physics.add.collider(sprite, platforms)
+    sprite.setData("worldConstraint", true)
+  }
+
+  const solids = extractSolids(platforms)
+  const bounds = worldLimits(scene)
+  const bw = body.width || sprite.displayWidth
+  const bh = body.height || sprite.displayHeight
   const fly = sprite.getData("fly") === true
   const perch = sprite.getData("perch") === true
+
   if (fly) {
     body.setAllowGravity(false)
     body.setGravity(0, 0)
     body.setVelocity(0, 0)
+    const arch = String(sprite.getData("archetype") || "")
+    // Water patrol sprites are seated cleanly by bindCarpToWater.
+    if (arch !== "water_patrol") {
+      const clear = resolveSolidOverlap(sprite.x, sprite.y, bw, bh, solids, { bounds })
+      if (clear.moved) {
+        sprite.setPosition(clear.x, clear.y)
+        body.updateFromGameObject()
+        if (Number.isFinite(Number(sprite.getData("homeX")))) {
+          sprite.setData("homeX", clear.x)
+          sprite.setData("homeY", clear.y)
+        }
+        if (Number.isFinite(Number(sprite.getData("hoverX")))) {
+          sprite.setData("hoverX", clear.x)
+          sprite.setData("hoverY", clear.y)
+        }
+      }
+    }
     return
   }
+
   if (perch) {
     body.setAllowGravity(false)
     body.setGravity(0, 0)
     body.setImmovable(true)
     body.setVelocity(0, 0)
-    const pad = nearestPad(sprite, platforms)
+    const pad = findNearestWalkablePad(sprite.x, sprite.y, solids)
     if (pad) {
-      const half = Math.max(8, sprite.displayHeight * 0.5)
-      sprite.setY(pad.top - half)
-      if (sprite.x < pad.left + 8) {
-        sprite.setX(pad.left + 8)
-      }
-      if (sprite.x > pad.right - 8) {
-        sprite.setX(pad.right - 8)
+      const halfH = Math.max(8, bh * 0.5)
+      sprite.setY(pad.top - halfH)
+      const inset = Math.min(8, (pad.right - pad.left) * 0.5)
+      sprite.setX(clamp(sprite.x, pad.left + inset, pad.right - inset))
+      // Clear any adjacent wall/solid horizontally without unseating from the pad top
+      const clear = resolveSolidOverlap(sprite.x, sprite.y, bw, bh, solids, {
+        axis: "x",
+        bounds,
+      })
+      if (clear.moved) {
+        sprite.setX(clear.x)
       }
       body.updateFromGameObject()
     }
     return
   }
+
   body.setAllowGravity(true)
-  if (!sprite.getData("worldConstraint")) {
-    scene.physics.add.collider(sprite, platforms)
-    sprite.setData("worldConstraint", true)
-  }
-  const floor = highestFloorTop(sprite, platforms)
-  if (floor !== null) {
-    sprite.setY(floor - Math.max(8, sprite.displayHeight * 0.5))
+  const floor = findFloorForSpawn(sprite.x, sprite.y, bh, solids)
+  if (floor) {
+    const halfH = Math.max(8, bh * 0.5)
+    const halfW = Math.max(8, bw * 0.5)
+    sprite.setY(floor.top - halfH)
+    const span = computeWalkableSpan(sprite.x, floor.top, bw, bh, solids)
+    if (span) {
+      sprite.setX(clamp(sprite.x, span.left, span.right))
+      sprite.setData("spanLeft", span.left)
+      sprite.setData("spanRight", span.right)
+      sprite.setData("safeFloorY", span.floorY)
+    } else {
+      sprite.setX(clamp(sprite.x, floor.left + halfW, floor.right - halfW))
+      sprite.setData("safeFloorY", floor.top)
+    }
+    const clearX = resolveSolidOverlap(sprite.x, sprite.y, bw, bh, solids, {
+      axis: "x",
+      bounds,
+    })
+    if (clearX.moved) {
+      sprite.setX(clearX.x)
+    }
+    sprite.setData("safeX", sprite.x)
+    sprite.setData("safeY", sprite.y)
+    sprite.setData("homeX", sprite.x)
+    sprite.setData("homeY", sprite.y)
     body.updateFromGameObject()
   }
   body.setVelocity(0, 0)
@@ -562,6 +652,11 @@ export function spawnEnemy(
   }
   if (kit.archetype === "patrol") {
     sprite.setData("dir", 1)
+  }
+  if (kit.archetype === "chaser") {
+    sprite.setData("dir", 1)
+    sprite.setData("homeX", x)
+    sprite.setData("homeY", y)
   }
   if (kit.archetype === "reach") {
     sprite.setData("phase", "idle")
@@ -629,52 +724,80 @@ export function patrolHasFloorAhead(
   platforms: Phaser.Physics.Arcade.StaticGroup,
 ): boolean {
   const body = enemy.body as Phaser.Physics.Arcade.Body
-  const sign = dir < 0 ? -1 : 1
-  const probeX = sign > 0 ? body.right + 16 : body.left - 16
-  const probeY = body.bottom + 8
-  for (const obj of platforms.getChildren()) {
-    const plat = obj as Phaser.GameObjects.GameObject & {
-      getData?: (key: string) => unknown
-      body?: Phaser.Physics.Arcade.StaticBody
-    }
-    if (plat.getData?.("rectKind") === "wall" || plat.getData?.("rectKind") === "ceiling") {
-      continue
-    }
-    const pb = plat.body
-    if (!pb) {
-      continue
-    }
-    if (probeX >= pb.left && probeX <= pb.right && probeY >= pb.top && probeY <= pb.bottom + 12) {
-      return true
-    }
+  const solids = extractSolids(platforms)
+  const span = computeWalkableSpan(enemy.x, body.bottom, body.width, body.height, solids)
+  if (!span) {
+    return false
   }
-  return false
+  return dir < 0 ? enemy.x > span.left + 2 : enemy.x < span.right - 2
 }
 
-function keepRoamerOnLedge(
+function refreshGroundedSpan(
   enemy: Phaser.Physics.Arcade.Sprite,
-  dir: number,
-  platforms: Phaser.Physics.Arcade.StaticGroup,
-): number {
-  if (enemy.getData("fly") === true || enemy.getData("perch") === true) {
-    return dir
-  }
+  solids: readonly SolidRect[],
+): WalkableSpan | null {
   const body = enemy.body as Phaser.Physics.Arcade.Body
   const onFloor = body.blocked.down || body.touching.down
-  const sign = dir < 0 ? -1 : dir > 0 ? 1 : 0
-  if (onFloor && sign !== 0 && !patrolHasFloorAhead(enemy, sign, platforms)) {
-    enemy.setVelocityX(0)
-    enemy.x -= sign * 4
-    body.updateFromGameObject()
-    return 0
+  if (onFloor) {
+    const span = computeWalkableSpan(enemy.x, body.bottom, body.width, body.height, solids)
+    if (span) {
+      enemy.setData("spanLeft", span.left)
+      enemy.setData("spanRight", span.right)
+      enemy.setData("safeFloorY", span.floorY)
+      enemy.setData("safeX", clamp(enemy.x, span.left, span.right))
+      enemy.setData("safeY", enemy.y)
+      return span
+    }
   }
-  if (!onFloor && body.velocity.y > 60) {
-    enemy.setVelocity(0, 0)
-    enemy.y -= 6
-    body.updateFromGameObject()
-    return 0
+  const left = Number(enemy.getData("spanLeft"))
+  const right = Number(enemy.getData("spanRight"))
+  const floorY = Number(enemy.getData("safeFloorY"))
+  if (Number.isFinite(left) && Number.isFinite(right) && Number.isFinite(floorY)) {
+    return { left, right, floorY }
   }
-  return dir
+  return null
+}
+
+function enforceGroundedSafetyNet(
+  enemy: Phaser.Physics.Arcade.Sprite,
+  solids: readonly SolidRect[],
+  span: WalkableSpan | null,
+): void {
+  const body = enemy.body as Phaser.Physics.Arcade.Body
+  const onFloor = body.blocked.down || body.touching.down
+  if (onFloor) {
+    return
+  }
+  const safeX = Number(enemy.getData("safeX"))
+  const safeY = Number(enemy.getData("safeY"))
+  const safeFloorY = Number(enemy.getData("safeFloorY"))
+  if (!Number.isFinite(safeX) || !Number.isFinite(safeY) || !Number.isFinite(safeFloorY)) {
+    return
+  }
+  // Keep airborne roamers inside their takeoff span horizontally so hops/hitches never drift into pits.
+  if (span) {
+    if (enemy.x < span.left) {
+      setSpriteXPreservingBodyY(enemy, span.left)
+      if (body.velocity.x < 0) {
+        enemy.setVelocityX(0)
+      }
+    } else if (enemy.x > span.right) {
+      setSpriteXPreservingBodyY(enemy, span.right)
+      if (body.velocity.x > 0) {
+        enemy.setVelocityX(0)
+      }
+    }
+  }
+  // If a grounded creature somehow drops below its floor (e.g. a breakable pad shattered under it),
+  // restore it cleanly to its last grounded spot instead of falling out of the world or pulling up.
+  if (enemy.y > safeY + 48 || enemy.y > 1060) {
+    const floorBelow = findFloorForSpawn(enemy.x, enemy.y, body.height, solids)
+    if (!floorBelow || enemy.y > 1060) {
+      enemy.setPosition(safeX, safeY)
+      enemy.setVelocity(0, 0)
+      body.updateFromGameObject()
+    }
+  }
 }
 
 export function updateEnemies(
@@ -685,6 +808,9 @@ export function updateEnemies(
   target: { x: number; y: number },
   dt: number,
 ): void {
+  const solids = extractSolids(platforms)
+  const bounds = worldLimits(scene)
+
   enemies.getChildren().forEach((obj) => {
     const enemy = obj as Phaser.Physics.Arcade.Sprite
     if (!enemy.active || !enemy.body) {
@@ -696,51 +822,138 @@ export function updateEnemies(
       arch === "heron_boss" ||
       arch === "crane_boss" ||
       arch === "heron_done" ||
-      arch === "gale"
+      arch === "gale" ||
+      arch === "reach_poke"
     ) {
       return
     }
     const speed = Number(enemy.getData("speed") || 40)
     if (arch === "patrol") {
-      let dir = Number(enemy.getData("dir") || 1)
+      let dir = Number(enemy.getData("dir") || 1) >= 0 ? 1 : -1
       const body = enemy.body as Phaser.Physics.Arcade.Body
       const onFloor = body.blocked.down || body.touching.down
       const id = String(enemy.getData("id") || "")
       if (id === "frog") {
-        tickFrog(scene, enemy, projectiles, platforms, target, dt)
+        tickFrog(scene, enemy, projectiles, solids, target, dt)
         return
       }
       if (id === "crater_crab" && tickCrabDig(scene, enemy, dt)) {
         return
       }
-      if (id === "frost_hare" && Math.hypot(target.x - enemy.x, target.y - enemy.y) < 220) {
-        dir = target.x >= enemy.x ? 1 : -1
+      const span = refreshGroundedSpan(enemy, solids)
+      const chaseTarget =
+        id === "frost_hare" && Math.hypot(target.x - enemy.x, target.y - enemy.y) < 220
+      if (chaseTarget) {
+        const dx = target.x - enemy.x
+        if (Math.abs(dx) <= 8) {
+          enemy.setVelocityX(0)
+        } else {
+          dir = dx >= 0 ? 1 : -1
+          enemy.setData("dir", dir)
+          const atEdge =
+            span !== null &&
+            ((dir < 0 && (enemy.x <= span.left + 1 || enemy.x + dir * speed * dt <= span.left || body.blocked.left)) ||
+              (dir > 0 && (enemy.x >= span.right - 1 || enemy.x + dir * speed * dt >= span.right || body.blocked.right)))
+          if (atEdge && span) {
+            setSpriteXPreservingBodyY(enemy, clamp(enemy.x, span.left, span.right))
+            enemy.setVelocityX(0)
+          } else {
+            enemy.setVelocityX(dir * speed)
+          }
+        }
+      } else if (span && span.right - span.left < 2) {
+        setSpriteXPreservingBodyY(enemy, span.left)
+        enemy.setVelocityX(0)
+      } else {
+        const nextX = enemy.x + dir * speed * dt
+        if (dir < 0 && (body.blocked.left || (span && nextX <= span.left))) {
+          if (span && enemy.x < span.left) {
+            setSpriteXPreservingBodyY(enemy, span.left)
+          }
+          dir = 1
+        } else if (dir > 0 && (body.blocked.right || (span && nextX >= span.right))) {
+          if (span && enemy.x > span.right) {
+            setSpriteXPreservingBodyY(enemy, span.right)
+          }
+          dir = -1
+        }
         enemy.setData("dir", dir)
+        enemy.setVelocityX(dir * speed)
       }
-      if (body.blocked.left || body.blocked.right || (onFloor && !patrolHasFloorAhead(enemy, dir, platforms))) {
-        dir *= -1
-        enemy.setData("dir", dir)
-      }
-      dir = keepRoamerOnLedge(enemy, dir, platforms)
-      enemy.setData("dir", dir || Number(enemy.getData("dir") || 1))
-      enemy.setVelocityX((dir || 0) * speed)
       if (id === "frost_hare") {
         let hop = Number(enemy.getData("hop") || 0) - dt
         if (onFloor && hop <= 0) {
-          enemy.setVelocityY(-220)
+          if (hasVerticalHeadroom(enemy.x, body.top, body.width, 64, solids)) {
+            enemy.setVelocityY(-220)
+          }
           hop = 0.55 + Math.random() * 0.25
         }
         enemy.setData("hop", hop)
       }
+      enforceGroundedSafetyNet(enemy, solids, span)
     } else if (arch === "chaser" || arch === "foxhu") {
-      const dx = target.x - enemy.x
-      let dir = Math.sign(dx) || 1
       if (arch === "foxhu") {
         enemy.setVelocityX(speed)
-      } else {
-        dir = keepRoamerOnLedge(enemy, dir, platforms)
-        enemy.setVelocityX(dir * speed)
+        return
       }
+      const body = enemy.body as Phaser.Physics.Arcade.Body
+      const id = String(enemy.getData("id") || "fox")
+      const span = refreshGroundedSpan(enemy, solids)
+      const dx = target.x - enemy.x
+      const dy = target.y - enemy.y
+      const sense = enemySenseRange(id, 240)
+      const chasing = Math.abs(dx) <= sense && Math.abs(dy) <= 220
+
+      if (chasing) {
+        if (Math.abs(dx) <= 8) {
+          enemy.setVelocityX(0)
+        } else {
+          const dir = dx >= 0 ? 1 : -1
+          enemy.setFlipX(dir < 0)
+          const nextX = enemy.x + dir * speed * dt
+          const blockedAtEdge =
+            (dir < 0 && (body.blocked.left || (span !== null && (enemy.x <= span.left + 1 || nextX <= span.left)))) ||
+            (dir > 0 && (body.blocked.right || (span !== null && (enemy.x >= span.right - 1 || nextX >= span.right))))
+          if (blockedAtEdge) {
+            if (span) {
+              setSpriteXPreservingBodyY(enemy, clamp(enemy.x, span.left, span.right))
+            }
+            enemy.setVelocityX(0)
+          } else {
+            enemy.setVelocityX(dir * speed)
+          }
+        }
+      } else {
+        // Patrol calmly near home when Mei is out of sense range instead of running across the map into a pit edge.
+        let dir = Number(enemy.getData("dir") || 1) >= 0 ? 1 : -1
+        const patrolSpeed = speed * 0.5
+        const homeX = Number(enemy.getData("homeX") ?? enemy.x)
+        const minX = span ? Math.max(span.left, homeX - 180) : homeX - 180
+        const maxX = span ? Math.min(span.right, homeX + 180) : homeX + 180
+        if (maxX - minX < 4) {
+          if (span) {
+            setSpriteXPreservingBodyY(enemy, clamp(enemy.x, span.left, span.right))
+          }
+          enemy.setVelocityX(0)
+        } else {
+          const nextX = enemy.x + dir * patrolSpeed * dt
+          if (dir < 0 && (body.blocked.left || nextX <= minX)) {
+            if (enemy.x < minX) {
+              setSpriteXPreservingBodyY(enemy, minX)
+            }
+            dir = 1
+          } else if (dir > 0 && (body.blocked.right || nextX >= maxX)) {
+            if (enemy.x > maxX) {
+              setSpriteXPreservingBodyY(enemy, maxX)
+            }
+            dir = -1
+          }
+          enemy.setData("dir", dir)
+          enemy.setFlipX(dir < 0)
+          enemy.setVelocityX(dir * patrolSpeed)
+        }
+      }
+      enforceGroundedSafetyNet(enemy, solids, span)
     } else if (arch === "ranged_lob") {
       let cd = Number(enemy.getData("cooldown") || 0) - dt
       const id = String(enemy.getData("id") || "")
@@ -868,56 +1081,85 @@ export function updateEnemies(
       enemy.setData("phase", phase)
       enemy.setData("timer", timer)
     } else if (arch === "water_patrol") {
-      const left = Number(enemy.getData("waterLeft") ?? enemy.x - 80)
-      const right = Number(enemy.getData("waterRight") ?? enemy.x + 80)
+      const body = enemy.body as Phaser.Physics.Arcade.Body
+      const halfW = Math.ceil(body.width * 0.5)
+      const halfH = Math.ceil(body.height * 0.5)
+      const rawLeft = Number(enemy.getData("waterLeft") ?? enemy.x - 80)
+      const rawRight = Number(enemy.getData("waterRight") ?? enemy.x + 80)
+      const minX = Number(enemy.getData("swimMinX") ?? rawLeft + halfW + 4)
+      const maxX = Number(enemy.getData("swimMaxX") ?? rawRight - halfW - 4)
       const top = Number(enemy.getData("waterTop") ?? enemy.y)
+      const bottom = Number(enemy.getData("waterBottom") ?? top + 120)
       const homeY = Number(enemy.getData("homeY") ?? top + 20)
+      const maxY = Math.max(homeY, bottom - halfH - 2)
       let phase = String(enemy.getData("phase") || "hover")
       let timer = Number(enemy.getData("timer") || 0) - dt
-      let dir = Number(enemy.getData("dir") || 1)
+      let dir = Number(enemy.getData("dir") || 1) >= 0 ? 1 : -1
+
+      const nextX = enemy.x + dir * speed * dt
+      if (dir < 0 && (enemy.x <= minX + 2 || nextX <= minX || body.blocked.left)) {
+        dir = 1
+      } else if (dir > 0 && (enemy.x >= maxX - 2 || nextX >= maxX || body.blocked.right)) {
+        dir = -1
+      }
+      enemy.setData("dir", dir)
+
       if (phase === "hover") {
-        if (enemy.x <= left + 16) {
-          dir = 1
-        }
-        if (enemy.x >= right - 16) {
-          dir = -1
-        }
-        enemy.setData("dir", dir)
-        enemy.setVelocityX(dir * speed)
-        enemy.setVelocityY((homeY - enemy.y) * 4)
+        enemy.setVelocityX(minX >= maxX ? 0 : dir * speed)
+        enemy.setVelocityY(clamp((homeY - enemy.y) * 4, -260, 260))
         if (timer <= 0) {
-          phase = "breach"
-          // Silver carp leap high out of still silver (鯉魚跳龍門), river carp barely break the surface.
           const leaper = String(enemy.getData("id") || "") === "silver_carp"
-          timer = leaper ? 0.6 : 0.42
-          enemy.setVelocityY(leaper ? -420 : -220)
+          const needClearance = leaper ? 270 : 110
+          if (hasVerticalHeadroom(enemy.x, body.top, body.width + 12, needClearance, solids)) {
+            phase = "breach"
+            // Silver carp leap high out of still silver (鯉魚跳龍門), river carp barely break the surface.
+            timer = leaper ? 0.6 : 0.42
+            enemy.setVelocity(0, leaper ? -420 : -220)
+          } else {
+            timer = 0.35
+          }
         }
       } else if (phase === "breach") {
-        if (timer <= 0) {
+        enemy.setVelocityX(0)
+        if (
+          timer <= 0 ||
+          body.blocked.up ||
+          body.blocked.left ||
+          body.blocked.right ||
+          enemy.y <= bounds.top + halfH + 8
+        ) {
           phase = "return"
-          timer = 0.7
+          timer = 1.2
         }
       } else {
-        enemy.setVelocityY((homeY - enemy.y) * 5)
-        enemy.setVelocityX(dir * speed * 0.4)
-        if (Math.abs(enemy.y - homeY) < 8 || timer <= 0) {
+        const vy = clamp((homeY - enemy.y) * 5, -420, 420)
+        enemy.setVelocityY(vy)
+        enemy.setVelocityX(body.blocked.down ? dir * speed : 0)
+        if (Math.abs(enemy.y - homeY) < 8 || (timer <= 0 && !body.blocked.down)) {
           phase = "hover"
           timer = 1.1 + Math.random() * 0.7
-          enemy.setY(homeY)
+          setSpriteYPreservingBodyX(enemy, homeY)
+          enemy.setVelocityY(0)
         }
       }
-      if (enemy.x < left + 8) {
-        enemy.setX(left + 8)
+      if (enemy.x < minX) {
+        setSpriteXPreservingBodyY(enemy, minX)
+      } else if (enemy.x > maxX) {
+        setSpriteXPreservingBodyY(enemy, maxX)
       }
-      if (enemy.x > right - 8) {
-        enemy.setX(right - 8)
+      if (enemy.y > maxY) {
+        setSpriteYPreservingBodyX(enemy, maxY)
+        if (body.velocity.y > 0) {
+          enemy.setVelocityY(0)
+        }
       }
       enemy.setData("phase", phase)
       enemy.setData("timer", timer)
     } else if (arch === "blocker") {
       const id = String(enemy.getData("id") || "")
+      const span = refreshGroundedSpan(enemy, solids)
       if (id === "boar") {
-        tickBoarCharge(enemy, target, platforms, dt)
+        tickBoarCharge(enemy, target, solids, span, dt)
         return
       }
       let stun = Number(enemy.getData("stun") || 0) - dt
@@ -926,47 +1168,70 @@ export function updateEnemies(
       if (stun > 0) {
         enemy.setVelocityX(0)
         enemy.setData("stun", stun)
+        enforceGroundedSafetyNet(enemy, solids, span)
         return
       }
-      if (charging === 0 && Math.abs(target.x - enemy.x) < (id === "goat" ? 560 : 220)) {
-        charging = Math.sign(target.x - enemy.x) || 1
-        enemy.setData("charging", charging)
+      const dx = target.x - enemy.x
+      const dy = Math.abs(target.y - enemy.y)
+      if (charging === 0 && Math.abs(dx) < (id === "goat" ? 560 : 220) && dy < 180) {
+        const want = Math.sign(dx) || 1
+        const blockedAlready =
+          span !== null &&
+          ((want < 0 && enemy.x <= span.left + 2) || (want > 0 && enemy.x >= span.right - 2))
+        if (!blockedAlready) {
+          charging = want
+          enemy.setData("charging", charging)
+        } else {
+          enemy.setFlipX(want < 0)
+        }
       }
       if (charging !== 0) {
-        if (id === "goat") {
-          charging = Math.sign(target.x - enemy.x) || charging
+        if (id === "goat" && Math.abs(dx) > 10) {
+          charging = Math.sign(dx) || charging
           enemy.setData("charging", charging)
         }
-        const held = keepRoamerOnLedge(enemy, charging, platforms)
-        if (held === 0) {
-          enemy.setData("charging", 0)
-          enemy.setData("stun", 0.45)
-          enemy.setVelocityX(0)
-          return
-        }
         const rush = id === "goat" ? speed + 90 : speed
-        enemy.setVelocityX(charging * rush)
-        enemy.setFlipX(charging < 0)
-        if (body.blocked.left || body.blocked.right) {
+        const nextX = enemy.x + charging * rush * dt
+        const atEdge =
+          (charging < 0 && (body.blocked.left || (span !== null && nextX <= span.left))) ||
+          (charging > 0 && (body.blocked.right || (span !== null && nextX >= span.right)))
+        if (atEdge) {
+          if (span) {
+            setSpriteXPreservingBodyY(enemy, clamp(enemy.x, span.left, span.right))
+          }
           enemy.setData("charging", 0)
-          enemy.setData("stun", 0.7)
+          enemy.setData("stun", 0.55)
           enemy.setVelocityX(0)
+        } else {
+          enemy.setVelocityX(charging * rush)
+          enemy.setFlipX(charging < 0)
         }
       } else {
         enemy.setVelocityX(0)
       }
+      enforceGroundedSafetyNet(enemy, solids, span)
     } else if (arch === "swarm") {
+      const body = enemy.body as Phaser.Physics.Arcade.Body
       const hoverT = Number(enemy.getData("hoverT") || 0) + dt
       enemy.setData("hoverT", hoverT)
       const homeX = Number(enemy.getData("homeX") ?? enemy.x)
       const homeY = Number(enemy.getData("homeY") ?? enemy.y)
-      enemy.setVelocity(
-        Math.sin(hoverT) * speed,
-        Math.cos(hoverT * 0.8) * (speed * 0.6) + (homeY - enemy.y) * 0.4,
-      )
+      let vx = Math.sin(hoverT) * speed + (homeX - enemy.x) * 0.25
+      let vy = Math.cos(hoverT * 0.8) * (speed * 0.6) + (homeY - enemy.y) * 0.5
       if (Math.abs(enemy.x - homeX) > 90) {
-        enemy.setVelocityX(Math.sign(homeX - enemy.x) * speed)
+        vx = Math.sign(homeX - enemy.x) * speed
       }
+      if (body.blocked.left && vx < 0) {
+        vx = 0
+      } else if (body.blocked.right && vx > 0) {
+        vx = 0
+      }
+      if (body.blocked.up && vy < 0) {
+        vy = 0
+      } else if (body.blocked.down && vy > 0) {
+        vy = 0
+      }
+      enemy.setVelocity(vx, vy)
       const id = String(enemy.getData("id") || "")
       if (id === "frost_wisp") {
         tickFrostWispShot(scene, enemy, projectiles, target, dt)
@@ -974,8 +1239,9 @@ export function updateEnemies(
         tickStarWispPulse(scene, enemy, projectiles, target, dt)
       }
     } else if (arch === "fisher") {
-      tickHeronCircuit(enemy, target, dt)
+      tickHeronCircuit(enemy, target, bounds, dt)
     } else if (arch === "diver") {
+      const body = enemy.body as Phaser.Physics.Arcade.Body
       let phase = String(enemy.getData("phase") || "hover")
       let timer = Number(enemy.getData("timer") || 0) - dt
       const homeX = Number(enemy.getData("homeX") ?? enemy.x)
@@ -983,7 +1249,9 @@ export function updateEnemies(
       const hoverT = Number(enemy.getData("hoverT") || 0) + dt
       enemy.setData("hoverT", hoverT)
       if (phase === "hover") {
-        enemy.setVelocity(Math.sin(hoverT) * 50, Math.cos(hoverT) * 28)
+        const vx = Math.sin(hoverT) * 45 + (homeX - enemy.x) * 1.1
+        const vy = Math.cos(hoverT) * 24 + (homeY - enemy.y) * 1.1
+        enemy.setVelocity(vx, vy)
         if (timer <= 0 && Math.abs(target.x - enemy.x) < 420) {
           phase = "dive"
           const diverId = String(enemy.getData("id") || "")
@@ -999,19 +1267,36 @@ export function updateEnemies(
           enemy.setVelocity((dx / n) * speed, (dy / n) * speed)
         }
       } else if (phase === "dive") {
-        if (timer <= 0) {
+        if (
+          timer <= 0 ||
+          body.blocked.up ||
+          body.blocked.down ||
+          body.blocked.left ||
+          body.blocked.right
+        ) {
           phase = "return"
-          timer = 1.1
+          timer = 1.6
         }
       } else {
         const dx = homeX - enemy.x
         const dy = homeY - enemy.y
         const n = Math.hypot(dx, dy) || 1
-        enemy.setVelocity((dx / n) * 90, (dy / n) * 90)
+        let vx = (dx / n) * 120
+        let vy = (dy / n) * 120
+        if ((body.blocked.left && vx < 0) || (body.blocked.right && vx > 0)) {
+          vx = 0
+          vy = dy >= 0 ? 120 : -120
+        }
+        if ((body.blocked.up && vy < 0) || (body.blocked.down && vy > 0)) {
+          vy = 0
+          vx = dx >= 0 ? 120 : -120
+        }
+        enemy.setVelocity(vx, vy)
         if (n < 24) {
           phase = "hover"
           timer = 0.9 + Math.random() * 0.7
           enemy.setPosition(homeX, homeY)
+          body.updateFromGameObject()
         }
       }
       enemy.setData("phase", phase)
@@ -1126,10 +1411,11 @@ function setBoarPose(enemy: Phaser.Physics.Arcade.Sprite, pose: "idle" | "rage" 
   if (enemy.texture.key !== key && enemy.scene.textures.exists(key)) {
     enemy.setTexture(key)
   }
+  // Keep display height constant (32px) so pose transitions never lift feet off the floor.
   if (pose === "rage") {
     enemy.setDisplaySize(56, 32)
   } else if (pose === "run") {
-    enemy.setDisplaySize(64, 30)
+    enemy.setDisplaySize(64, 32)
   } else {
     enemy.setDisplaySize(52, 32)
   }
@@ -1138,7 +1424,8 @@ function setBoarPose(enemy: Phaser.Physics.Arcade.Sprite, pose: "idle" | "rage" 
 function tickBoarCharge(
   enemy: Phaser.Physics.Arcade.Sprite,
   target: { x: number; y: number },
-  platforms: Phaser.Physics.Arcade.StaticGroup,
+  solids: readonly SolidRect[],
+  span: WalkableSpan | null,
   dt: number,
 ): void {
   let phase = String(enemy.getData("phase") || "idle")
@@ -1153,13 +1440,19 @@ function tickBoarCharge(
       enemy.setFlipX(dx < 0)
     }
     if (Math.abs(dx) < 260 && dy < 96) {
-      phase = "rage"
-      enemy.setData("lockT", 0.45)
-      enemy.setData("charging", Math.sign(dx) || 1)
-      enemy.setVelocityX(0)
+      const want = Math.sign(dx) || 1
+      const blockedAlready =
+        span !== null &&
+        ((want < 0 && enemy.x <= span.left + 2) || (want > 0 && enemy.x >= span.right - 2))
+      if (!blockedAlready) {
+        phase = "rage"
+        enemy.setData("lockT", 0.45)
+        enemy.setData("charging", want)
+        enemy.setVelocityX(0)
+      }
     }
   } else if (phase === "rage") {
-    let left = Number(enemy.getData("lockT") || 0) - dt
+    const left = Number(enemy.getData("lockT") || 0) - dt
     const dir = Math.sign(target.x - enemy.x) || Number(enemy.getData("charging")) || 1
     enemy.setData("charging", dir)
     enemy.setVelocityX(0)
@@ -1173,10 +1466,16 @@ function tickBoarCharge(
     }
     enemy.setData("lockT", left)
   } else if (phase === "charge") {
-    let left = Number(enemy.getData("sweepT") || 0) - dt
+    const left = Number(enemy.getData("sweepT") || 0) - dt
     const dir = Number(enemy.getData("charging")) || 1
-    const held = keepRoamerOnLedge(enemy, dir, platforms)
-    if (held === 0 || body.blocked.left || body.blocked.right || left <= 0) {
+    const nextX = enemy.x + dir * 460 * dt
+    const atEdge =
+      (dir < 0 && (body.blocked.left || (span !== null && nextX <= span.left))) ||
+      (dir > 0 && (body.blocked.right || (span !== null && nextX >= span.right)))
+    if (atEdge || left <= 0) {
+      if (span) {
+        setSpriteXPreservingBodyY(enemy, clamp(enemy.x, span.left, span.right))
+      }
       phase = "stun"
       enemy.setData("stun", 0.7)
       enemy.setData("contactDamage", 0)
@@ -1190,7 +1489,7 @@ function tickBoarCharge(
     }
     enemy.setData("sweepT", left)
   } else {
-    let stun = Number(enemy.getData("stun") || 0) - dt
+    const stun = Number(enemy.getData("stun") || 0) - dt
     enemy.setVelocityX(0)
     enemy.setData("contactDamage", 0)
     setBoarPose(enemy, "idle")
@@ -1199,6 +1498,7 @@ function tickBoarCharge(
       phase = "idle"
     }
   }
+  enforceGroundedSafetyNet(enemy, solids, span)
   enemy.setData("phase", phase)
 }
 
@@ -1220,8 +1520,10 @@ function setHeronPose(enemy: Phaser.Physics.Arcade.Sprite, pose: "hover" | "lock
 function tickHeronCircuit(
   enemy: Phaser.Physics.Arcade.Sprite,
   target: { x: number; y: number },
+  bounds: WorldLimits,
   dt: number,
 ): void {
+  const body = enemy.body as Phaser.Physics.Arcade.Body
   let phase = String(enemy.getData("phase") || "hover")
   const hoverX = Number(enemy.getData("hoverX") ?? enemy.getData("homeX") ?? enemy.x)
   const hoverY = Number(enemy.getData("hoverY") ?? 480)
@@ -1241,7 +1543,7 @@ function tickHeronCircuit(
       enemy.setVelocity(0, 0)
     }
   } else if (phase === "lock") {
-    let left = Number(enemy.getData("lockT") || 0) - dt
+    const left = Number(enemy.getData("lockT") || 0) - dt
     enemy.setVelocity(0, 0)
     enemy.setRotation(0)
     enemy.setFlipX(target.x < enemy.x)
@@ -1261,7 +1563,7 @@ function tickHeronCircuit(
     }
     enemy.setData("lockT", left)
   } else if (phase === "sweep") {
-    let left = Number(enemy.getData("sweepT") || 0) - dt
+    const left = Number(enemy.getData("sweepT") || 0) - dt
     const vx = Number(enemy.getData("sweepVx") || 0)
     const vy = Number(enemy.getData("sweepVy") || 200)
     enemy.setVelocity(vx, vy)
@@ -1269,7 +1571,14 @@ function tickHeronCircuit(
     enemy.setFlipX(false)
     enemy.setData("contactDamage", 2)
     setHeronPose(enemy, "sweep")
-    if (left <= 0 || enemy.y > 980) {
+    if (
+      left <= 0 ||
+      enemy.y > 980 ||
+      body.blocked.up ||
+      body.blocked.down ||
+      body.blocked.left ||
+      body.blocked.right
+    ) {
       phase = "climb"
       enemy.setData("contactDamage", 0)
       enemy.setRotation(0)
@@ -1279,7 +1588,20 @@ function tickHeronCircuit(
     const dx = hoverX - enemy.x
     const dy = hoverY - enemy.y
     const n = Math.hypot(dx, dy) || 1
-    enemy.setVelocity((dx / n) * 220, (dy / n) * 220)
+    let vx = (dx / n) * 220
+    let vy = (dy / n) * 220
+    if ((body.blocked.up && vy < 0) || (body.blocked.down && vy > 0)) {
+      vy = 0
+      vx = dx >= 0 ? 220 : -220
+    }
+    if ((body.blocked.left && vx < 0) || (body.blocked.right && vx > 0)) {
+      vx = 0
+      vy = dy >= 0 ? 220 : -220
+    }
+    if (enemy.y <= bounds.top + 32 && vy < 0) {
+      vy = 0
+    }
+    enemy.setVelocity(vx, vy)
     enemy.setRotation(0)
     enemy.setFlipX(dx < 0)
     enemy.setData("contactDamage", 0)
