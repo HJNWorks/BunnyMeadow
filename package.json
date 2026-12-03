@@ -9,6 +9,8 @@
     "check:path": "node scripts/check-path-layout.mjs",
     "check:reach": "vitest run src/modes/story/shared/reachGraph.test.ts",
     "check:endless": "node scripts/check-endless-chunks.mjs",
+    "audit:story": "node scripts/audit-story-maps.mjs",
+    "audit:story:check": "node scripts/audit-story-maps.mjs --check-standard",
     "test": "vitest run",
     "test:smoke": "playwright test",
     "build": "npm run test && npm run check:path && npm run check:endless && tsc --noEmit && vite build",

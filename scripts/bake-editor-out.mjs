@@ -4,9 +4,24 @@ import crypto from "node:crypto"
 
 const root = path.resolve(import.meta.dirname, "..")
 
+function printUsage() {
+  console.log(`Usage:
+  node scripts/bake-editor-out.mjs [options] [stationId...]
+
+Options:
+  --no-stamp       Bake editor-out dump(s) without rewriting src/data/editor-shipped-stamp.json
+  --stamp-runtime  Recompute src/data/editor-shipped-stamp.json from runtime story/chunk JSON only (no bake)
+  -h, --help       Show this help
+
+Notes:
+  - Runtime JSON under src/data/story/ and src/data/chunks/ is the source of truth.
+  - Passing one or more stationIds bakes only those src/data/editor-out/<id>.editor.json files
+    so direct edits to other stations are not overwritten.`)
+}
+
 function walk(dir) {
   const out = []
-  for (const name of fs.readdirSync(dir)) {
+  for (const name of fs.readdirSync(dir).sort()) {
     const full = path.join(dir, name)
     if (fs.statSync(full).isDirectory()) {
       out.push(...walk(full))
@@ -15,6 +30,28 @@ function walk(dir) {
     }
   }
   return out
+}
+
+function computeRuntimeStamp() {
+  const hash = crypto.createHash("sha256")
+  const storyFiles = walk(path.join(root, "src/data/story"))
+  const chunkFiles = fs
+    .readdirSync(path.join(root, "src/data/chunks"))
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => path.join(root, "src/data/chunks", name))
+  for (const full of [...storyFiles, ...chunkFiles]) {
+    hash.update(path.relative(root, full).split(path.sep).join("/"))
+    hash.update(fs.readFileSync(full, "utf8"))
+  }
+  return hash.digest("hex").slice(0, 16)
+}
+
+function writeStamp(stamp) {
+  fs.writeFileSync(
+    path.join(root, "src/data/editor-shipped-stamp.json"),
+    `${JSON.stringify({ stamp }, null, 2)}\n`,
+  )
 }
 
 function chunkIndexForX(origins, widths, worldX) {
@@ -63,6 +100,34 @@ function redistributeDecor(bundle, levelChunks) {
   }
 }
 
+const argv = process.argv.slice(2)
+let noStamp = false
+let stampRuntimeOnly = false
+const requestedStations = []
+
+for (const arg of argv) {
+  if (arg === "-h" || arg === "--help") {
+    printUsage()
+    process.exit(0)
+  } else if (arg === "--no-stamp") {
+    noStamp = true
+  } else if (arg === "--stamp-runtime") {
+    stampRuntimeOnly = true
+  } else if (arg.startsWith("--")) {
+    console.error(`Unknown option: ${arg}`)
+    process.exit(2)
+  } else {
+    requestedStations.push(arg)
+  }
+}
+
+if (stampRuntimeOnly) {
+  const stamp = computeRuntimeStamp()
+  writeStamp(stamp)
+  console.log(`updated editor-shipped-stamp.json from runtime JSON, stamp ${stamp}`)
+  process.exit(0)
+}
+
 const levelFiles = walk(path.join(root, "src/data/story"))
 const byId = new Map()
 for (const file of levelFiles) {
@@ -73,15 +138,23 @@ for (const file of levelFiles) {
 }
 
 const dumpDir = path.join(root, "src/data/editor-out")
-const dumps = fs.readdirSync(dumpDir).filter((name) => name.endsWith(".editor.json"))
+let dumps
+if (requestedStations.length > 0) {
+  dumps = requestedStations.map((id) => `${id}.editor.json`)
+  const missing = dumps.filter((name) => !fs.existsSync(path.join(dumpDir, name)))
+  if (missing.length > 0) {
+    console.error(`Missing editor-out dump(s): ${missing.join(", ")}`)
+    process.exit(2)
+  }
+} else {
+  dumps = fs.readdirSync(dumpDir).filter((name) => name.endsWith(".editor.json")).sort()
+}
+
 let chunkCount = 0
 let levelCount = 0
 let decorCount = 0
-const hash = crypto.createHash("sha256")
-for (const file of dumps.sort()) {
+for (const file of dumps) {
   const raw = fs.readFileSync(path.join(dumpDir, file), "utf8")
-  hash.update(file)
-  hash.update(raw)
   const bundle = JSON.parse(raw)
   const meta = byId.get(bundle.levelId)
   if (meta) {
@@ -129,10 +202,10 @@ for (const file of dumps.sort()) {
   levelCount += 1
 }
 
-const stamp = hash.digest("hex").slice(0, 16)
-fs.writeFileSync(
-  path.join(root, "src/data/editor-shipped-stamp.json"),
-  `${JSON.stringify({ stamp }, null, 2)}\n`,
-)
-
-console.log(`baked ${levelCount} stations, ${chunkCount} chunks, ${decorCount} decor pieces, stamp ${stamp}`)
+if (noStamp) {
+  console.log(`baked ${levelCount} stations, ${chunkCount} chunks, ${decorCount} decor pieces (stamp unchanged)`)
+} else {
+  const stamp = computeRuntimeStamp()
+  writeStamp(stamp)
+  console.log(`baked ${levelCount} stations, ${chunkCount} chunks, ${decorCount} decor pieces, stamp ${stamp}`)
+}

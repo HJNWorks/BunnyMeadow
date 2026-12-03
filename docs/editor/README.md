@@ -23,6 +23,8 @@ To get a map **into the codebase**: Build → **Copy JSON** → open `{levelId}.
 
 While `npm run dev` is running, Set active also POSTs to `/__bm/write` (Vite plugin in `vite.config.ts`). The plugin takes JSON from the dev server's own page on a loopback host only (`scripts/dev-write-guard.mjs`). Maps land in `src/data/editor-out/{id}.editor.json`. Dash Set active may rewrite `src/data/dashes.json`. Pages builds do not include that plugin path as a live writer.
 
+**Source of truth:** Runtime JSON (`src/data/story/**/*.json` and `src/data/chunks/*.json`) is the source of truth; `src/data/editor-out/` is never loaded at runtime. Direct edits to runtime JSON are safe and do not require baking. To bake one edited station from `src/data/editor-out/` without overwriting other stations or colliding on `src/data/editor-shipped-stamp.json`, run `node scripts/bake-editor-out.mjs --no-stamp <station_id>`. Full details and the Story Mode map standard: [../story/map-standard.md](../story/map-standard.md).
+
 ## Dash look spec
 
 Shipped catalog: `src/data/dashes.json`. Equipped id is `player.equippedDash` on Customize. Locked ids fall back to `meadow`.
