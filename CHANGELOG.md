@@ -286,6 +286,14 @@ All notable changes to this project are recorded here. The format follows
 
 ### Fixed
 
+- Story creatures stay inside their walkable ground, water band, and clear of solid geometry:
+  removed the upward teleport (`enemy.y -= 6`) in `keepRoamerOnLedge` that pulled airborne
+  roamers (such as frost hares and airborne hedgehogs) up through the map; replaced ledge
+  kickback with shared contiguous floor-span bounds (`creatureBounds.ts`) so foxes, goats,
+  boars, and patrol critters stop or turn cleanly without edge jitter; fixed squirrel trunk
+  clearance, point-to-rect water binding and breach headroom for carp/silver carp, and
+  solid-platform collision/clearance for flying divers, swarms, herons, and perched sentries.
+  Guarded by `e2e/creatures.spec.ts` and `creatureBounds.test.ts` in CI.
 - Endless bamboo tier 3 and osmanthus tier 5 held a gap no jump clears. The middle pad moved
   closer.
 - The dev map writer (`/__bm/write`) accepts requests from the dev server's own page on

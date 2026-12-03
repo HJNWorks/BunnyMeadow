@@ -504,6 +504,7 @@ export class EndlessScene extends Phaser.Scene {
       block.setDepth(1)
       this.physics.add.existing(block, true)
       this.platforms.add(block)
+      block.setData("rectKind", "platform")
       ;(block.body as Phaser.Physics.Arcade.StaticBody).updateFromGameObject()
       seg.objects.push(block)
       const grass = this.add
@@ -523,6 +524,7 @@ export class EndlessScene extends Phaser.Scene {
       )
       this.physics.add.existing(block, true)
       this.platforms.add(block)
+      block.setData("rectKind", "wall")
       ;(block.body as Phaser.Physics.Arcade.StaticBody).updateFromGameObject()
       seg.objects.push(block)
     }

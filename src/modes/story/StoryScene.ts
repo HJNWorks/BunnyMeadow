@@ -896,6 +896,7 @@ export class StoryScene extends Phaser.Scene {
         block.setData("editKind", "platform")
         block.setData("editIndex", i)
         block.setData("rectKind", rect.kind)
+        block.setData("asset", rect.asset ?? "")
         const wallBreak = padBreakSpec(rect.break, { env, kind: rect.kind, h: rect.h })
         if (wallBreak) {
           this.breaks?.register(block, wallBreak)
@@ -926,6 +927,7 @@ export class StoryScene extends Phaser.Scene {
         block.setData("editKind", "platform")
         block.setData("editIndex", i)
         block.setData("rectKind", rect.kind)
+        block.setData("asset", rect.asset ?? "")
         const slick = rect.surface === "slick" || rect.asset === "ice"
         block.setData("surface", slick ? "slick" : chime ? "chime" : "default")
         const padBreak = padBreakSpec(rect.break, { env, kind: rect.kind, h: rect.h })
@@ -1063,7 +1065,7 @@ export class StoryScene extends Phaser.Scene {
       sprite.setData("editKind", "enemy")
       sprite.setData("editIndex", i)
       if (e.id === "carp" || e.id === "silver_carp") {
-        bindCarpToWater(sprite, world.hazards)
+        bindCarpToWater(sprite, world.hazards, this.platforms)
       }
       if (e.id === "heron") {
         bindHeronToWater(sprite, world.hazards)
@@ -1947,6 +1949,9 @@ export class StoryScene extends Phaser.Scene {
     this.lost = true
     this.stumbled = true
     this.player.setVelocity(0, 0)
+    if (this.physics.world) {
+      this.physics.world.isPaused = true
+    }
     this.hud.title.textContent = t("story.dead.title")
     this.hud.message.textContent = message
     this.hud.play.textContent = t("story.dead.retry")
@@ -1975,6 +1980,9 @@ export class StoryScene extends Phaser.Scene {
   }
 
   private respawn(): void {
+    if (this.physics.world) {
+      this.physics.world.isPaused = false
+    }
     const point = this.checkpoint ?? this.level.playerSpawn
     this.player.setPosition(point.x, point.y)
     this.player.setVelocity(0, 0)
