@@ -42,7 +42,7 @@
     {
       "x": 520,
       "y": 980,
-      "w": 210,
+      "w": 440,
       "h": 100,
       "asset": "ground"
     },
@@ -52,13 +52,6 @@
       "w": 170,
       "h": 24,
       "asset": "ground"
-    },
-    {
-      "x": 790,
-      "y": 980,
-      "w": 170,
-      "h": 100,
-      "asset": "ground"
     }
   ],
   "walls": [
@@ -66,14 +59,14 @@
       "x": 220,
       "y": 520,
       "w": 36,
-      "h": 460,
+      "h": 560,
       "asset": "hedge"
     },
     {
       "x": 460,
       "y": 560,
       "w": 36,
-      "h": 420,
+      "h": 520,
       "asset": "hedge"
     },
     {
@@ -127,12 +120,13 @@
       "env": "orchard"
     },
     {
-      "kind": "vine",
-      "x": 280,
-      "y": 474,
+      "kind": "lantern",
+      "x": 284,
+      "y": 496,
       "w": 24,
-      "h": 66,
+      "h": 44,
       "rotation": 0,
+      "asset": "lantern",
       "env": "orchard"
     },
     {
@@ -143,15 +137,6 @@
       "h": 20,
       "rotation": 0,
       "asset": "log",
-      "env": "orchard"
-    },
-    {
-      "kind": "vine",
-      "x": 655,
-      "y": 574,
-      "w": 24,
-      "h": 66,
-      "rotation": 0,
       "env": "orchard"
     },
     {

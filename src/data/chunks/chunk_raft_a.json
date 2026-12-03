@@ -20,9 +20,9 @@
   ],
   "movers": [
     {
-      "x": 40,
+      "x": 25,
       "y": 900,
-      "w": 170,
+      "w": 185,
       "h": 28,
       "axis": "x",
       "amplitude": 0,
@@ -30,13 +30,23 @@
       "kind": "raft"
     },
     {
-      "x": 275,
+      "x": 265,
       "y": 870,
-      "w": 150,
+      "w": 145,
       "h": 28,
       "axis": "x",
-      "amplitude": 65,
+      "amplitude": 50,
       "speed": 1.05,
+      "kind": "raft"
+    },
+    {
+      "x": 462,
+      "y": 922,
+      "w": 54,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 0,
+      "speed": 0,
       "kind": "raft"
     },
     {
@@ -51,7 +61,7 @@
       "tint": 10066176
     },
     {
-      "x": 520,
+      "x": 525,
       "y": 885,
       "w": 150,
       "h": 28,
@@ -66,7 +76,7 @@
       "w": 155,
       "h": 28,
       "axis": "x",
-      "amplitude": 50,
+      "amplitude": 45,
       "speed": 1,
       "kind": "raft"
     }
@@ -83,7 +93,7 @@
   ],
   "carrots": [
     {
-      "x": 350,
+      "x": 340,
       "y": 820
     },
     {
@@ -98,47 +108,39 @@
   "items": [
     {
       "id": "dew",
-      "x": 595,
+      "x": 600,
       "y": 825
     }
   ],
   "decor": [
     {
-      "kind": "log",
-      "x": 58,
-      "y": 880,
-      "w": 96,
-      "h": 20,
-      "rotation": 0,
-      "asset": "log",
-      "env": "riverbank"
-    },
-    {
       "kind": "lantern",
-      "x": 172,
+      "x": 36,
       "y": 856,
-      "w": 24,
-      "h": 42,
+      "w": 22,
+      "h": 44,
       "rotation": 0,
       "asset": "lantern",
       "env": "riverbank"
     },
     {
-      "kind": "vine",
-      "x": 460,
-      "y": 892,
-      "w": 28,
-      "h": 72,
+      "kind": "lantern",
+      "x": 176,
+      "y": 856,
+      "w": 22,
+      "h": 44,
       "rotation": 0,
+      "asset": "lantern",
       "env": "riverbank"
     },
     {
-      "kind": "vine",
-      "x": 745,
-      "y": 896,
-      "w": 26,
-      "h": 68,
+      "kind": "lantern",
+      "x": 478,
+      "y": 880,
+      "w": 22,
+      "h": 42,
       "rotation": 0,
+      "asset": "lantern",
       "env": "riverbank"
     }
   ],

@@ -118,12 +118,22 @@
   "decor": [
     {
       "kind": "grass",
-      "x": 96,
+      "x": 76,
       "y": 964,
-      "w": 84,
+      "w": 68,
       "h": 16,
       "rotation": 0,
       "asset": "ground",
+      "env": "meadow"
+    },
+    {
+      "kind": "lantern",
+      "x": 152,
+      "y": 936,
+      "w": 24,
+      "h": 44,
+      "rotation": 0,
+      "asset": "lantern",
       "env": "meadow"
     },
     {
@@ -133,25 +143,6 @@
       "w": 36,
       "h": 48,
       "rotation": 0,
-      "env": "meadow"
-    },
-    {
-      "kind": "vine",
-      "x": 258,
-      "y": 481,
-      "w": 24,
-      "h": 64,
-      "rotation": 0,
-      "env": "meadow"
-    },
-    {
-      "kind": "log",
-      "x": 405,
-      "y": 882,
-      "w": 80,
-      "h": 18,
-      "rotation": 0,
-      "asset": "log",
       "env": "meadow"
     },
     {

@@ -86,8 +86,17 @@
   "items": [],
   "decor": [
     {
+      "kind": "vine",
+      "x": 14,
+      "y": 878,
+      "w": 26,
+      "h": 62,
+      "rotation": 0,
+      "env": "riverbank"
+    },
+    {
       "kind": "grass",
-      "x": 35,
+      "x": 54,
       "y": 924,
       "w": 84,
       "h": 16,
@@ -96,27 +105,8 @@
       "env": "riverbank"
     },
     {
-      "kind": "vine",
-      "x": 438,
-      "y": 594,
-      "w": 24,
-      "h": 66,
-      "rotation": 0,
-      "env": "riverbank"
-    },
-    {
-      "kind": "log",
-      "x": 635,
-      "y": 725,
-      "w": 92,
-      "h": 20,
-      "rotation": 0,
-      "asset": "log",
-      "env": "riverbank"
-    },
-    {
       "kind": "lantern",
-      "x": 795,
+      "x": 792,
       "y": 756,
       "w": 26,
       "h": 44,

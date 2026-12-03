@@ -98,45 +98,46 @@
     },
     {
       "id": "dew",
-      "x": 860,
-      "y": 944
+      "x": 895,
+      "y": 942
     }
   ],
   "decor": [
     {
+      "kind": "hedge",
+      "x": 18,
+      "y": 916,
+      "w": 32,
+      "h": 64,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "meadow"
+    },
+    {
       "kind": "grass",
-      "x": 30,
+      "x": 60,
       "y": 964,
-      "w": 90,
+      "w": 64,
       "h": 16,
       "rotation": 0,
       "asset": "ground",
       "env": "meadow"
     },
     {
-      "kind": "vine",
-      "x": 220,
-      "y": 836,
-      "w": 24,
-      "h": 64,
-      "rotation": 0,
-      "env": "meadow"
-    },
-    {
       "kind": "hedge",
       "x": 615,
-      "y": 700,
+      "y": 706,
       "w": 32,
-      "h": 70,
+      "h": 64,
       "rotation": 0,
       "asset": "hedge",
       "env": "meadow"
     },
     {
       "kind": "log",
-      "x": 785,
+      "x": 768,
       "y": 960,
-      "w": 92,
+      "w": 76,
       "h": 20,
       "rotation": 0,
       "asset": "log",

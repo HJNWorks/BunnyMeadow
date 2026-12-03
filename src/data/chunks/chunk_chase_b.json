@@ -136,15 +136,6 @@
       "env": "orchard"
     },
     {
-      "kind": "vine",
-      "x": 555,
-      "y": 514,
-      "w": 24,
-      "h": 66,
-      "rotation": 0,
-      "env": "orchard"
-    },
-    {
       "kind": "log",
       "x": 740,
       "y": 960,
@@ -162,6 +153,15 @@
       "h": 44,
       "rotation": 0,
       "asset": "lantern",
+      "env": "orchard"
+    },
+    {
+      "kind": "kit",
+      "x": 1012,
+      "y": 932,
+      "w": 36,
+      "h": 48,
+      "rotation": 0,
       "env": "orchard"
     },
     {

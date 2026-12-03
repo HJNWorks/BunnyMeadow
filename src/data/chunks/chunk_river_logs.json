@@ -109,41 +109,32 @@
   ],
   "decor": [
     {
-      "kind": "grass",
-      "x": 25,
-      "y": 964,
-      "w": 84,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "riverbank"
-    },
-    {
       "kind": "vine",
-      "x": 378,
-      "y": 674,
-      "w": 24,
-      "h": 66,
+      "x": 96,
+      "y": 910,
+      "w": 26,
+      "h": 70,
       "rotation": 0,
       "env": "riverbank"
     },
     {
-      "kind": "vine",
-      "x": 568,
-      "y": 534,
-      "w": 24,
-      "h": 66,
+      "kind": "lantern",
+      "x": 566,
+      "y": 556,
+      "w": 22,
+      "h": 44,
       "rotation": 0,
+      "asset": "lantern",
       "env": "riverbank"
     },
     {
-      "kind": "log",
-      "x": 840,
-      "y": 960,
-      "w": 96,
-      "h": 20,
+      "kind": "hedge",
+      "x": 918,
+      "y": 904,
+      "w": 34,
+      "h": 76,
       "rotation": 0,
-      "asset": "log",
+      "asset": "hedge",
       "env": "riverbank"
     }
   ],

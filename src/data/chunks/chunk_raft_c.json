@@ -12,23 +12,30 @@
       "asset": "ground"
     },
     {
-      "x": 270,
+      "x": 265,
       "y": 790,
       "w": 135,
       "h": 24,
       "asset": "bridge"
     },
     {
-      "x": 380,
-      "y": 565,
-      "w": 165,
+      "x": 330,
+      "y": 585,
+      "w": 160,
       "h": 24,
       "asset": "bridge"
     },
     {
-      "x": 565,
-      "y": 785,
-      "w": 150,
+      "x": 500,
+      "y": 685,
+      "w": 120,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 575,
+      "y": 790,
+      "w": 145,
       "h": 24,
       "asset": "bridge"
     },
@@ -53,7 +60,7 @@
   "enemies": [
     {
       "id": "heron",
-      "x": 470,
+      "x": 415,
       "y": 420
     },
     {
@@ -98,69 +105,50 @@
       "y": 865
     },
     {
-      "x": 640,
-      "y": 745
+      "x": 645,
+      "y": 750
     },
     {
-      "x": 855,
+      "x": 850,
       "y": 880
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 462,
-      "y": 526
+      "x": 410,
+      "y": 546
     }
   ],
   "decor": [
     {
-      "kind": "grass",
-      "x": 85,
-      "y": 894,
-      "w": 84,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "riverbank"
-    },
-    {
-      "kind": "vine",
-      "x": 395,
-      "y": 499,
+      "kind": "lantern",
+      "x": 76,
+      "y": 866,
       "w": 24,
-      "h": 66,
+      "h": 44,
       "rotation": 0,
-      "env": "riverbank"
-    },
-    {
-      "kind": "log",
-      "x": 585,
-      "y": 765,
-      "w": 92,
-      "h": 20,
-      "rotation": 0,
-      "asset": "log",
+      "asset": "lantern",
       "env": "riverbank"
     },
     {
       "kind": "hedge",
-      "x": 795,
-      "y": 840,
-      "w": 36,
-      "h": 80,
+      "x": 786,
+      "y": 844,
+      "w": 34,
+      "h": 76,
       "rotation": 0,
       "asset": "hedge",
       "env": "riverbank"
     },
     {
-      "kind": "grass",
-      "x": 865,
-      "y": 904,
-      "w": 80,
-      "h": 16,
+      "kind": "log",
+      "x": 872,
+      "y": 900,
+      "w": 78,
+      "h": 20,
       "rotation": 0,
-      "asset": "ground",
+      "asset": "log",
       "env": "riverbank"
     }
   ],

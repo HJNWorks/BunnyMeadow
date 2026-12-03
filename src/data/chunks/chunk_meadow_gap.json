@@ -108,15 +108,6 @@
       "env": "meadow"
     },
     {
-      "kind": "vine",
-      "x": 302,
-      "y": 494,
-      "w": 24,
-      "h": 66,
-      "rotation": 0,
-      "env": "meadow"
-    },
-    {
       "kind": "hedge",
       "x": 230,
       "y": 900,

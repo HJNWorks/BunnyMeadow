@@ -100,32 +100,13 @@
   ],
   "decor": [
     {
-      "kind": "grass",
-      "x": 26,
-      "y": 964,
-      "w": 80,
-      "h": 16,
-      "rotation": 0,
-      "asset": "ground",
-      "env": "meadow"
-    },
-    {
       "kind": "hedge",
-      "x": 185,
-      "y": 900,
-      "w": 36,
-      "h": 80,
+      "x": 20,
+      "y": 904,
+      "w": 34,
+      "h": 76,
       "rotation": 0,
       "asset": "hedge",
-      "env": "meadow"
-    },
-    {
-      "kind": "vine",
-      "x": 442,
-      "y": 696,
-      "w": 24,
-      "h": 64,
-      "rotation": 0,
       "env": "meadow"
     },
     {

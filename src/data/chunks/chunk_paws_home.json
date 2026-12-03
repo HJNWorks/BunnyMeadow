@@ -88,12 +88,13 @@
       "env": "meadow"
     },
     {
-      "kind": "vine",
-      "x": 442,
-      "y": 716,
-      "w": 24,
-      "h": 64,
+      "kind": "hedge",
+      "x": 588,
+      "y": 904,
+      "w": 34,
+      "h": 76,
       "rotation": 0,
+      "asset": "hedge",
       "env": "meadow"
     },
     {

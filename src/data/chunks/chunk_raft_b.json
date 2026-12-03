@@ -14,7 +14,7 @@
     },
     {
       "id": "carp",
-      "x": 210,
+      "x": 155,
       "y": 990
     },
     {
@@ -35,12 +35,22 @@
       "kind": "raft"
     },
     {
+      "x": 260,
+      "y": 922,
+      "w": 155,
+      "h": 28,
+      "axis": "x",
+      "amplitude": 0,
+      "speed": 0,
+      "kind": "raft"
+    },
+    {
       "x": 265,
       "y": 710,
       "w": 145,
       "h": 24,
       "axis": "x",
-      "amplitude": 65,
+      "amplitude": 60,
       "speed": 1.1,
       "kind": "bridge"
     },
@@ -60,17 +70,17 @@
       "w": 150,
       "h": 28,
       "axis": "x",
-      "amplitude": 60,
+      "amplitude": 55,
       "speed": 1.15,
       "kind": "raft"
     },
     {
-      "x": 780,
+      "x": 785,
       "y": 890,
-      "w": 150,
+      "w": 145,
       "h": 28,
       "axis": "x",
-      "amplitude": 35,
+      "amplitude": 30,
       "speed": 0.95,
       "kind": "raft"
     }
@@ -108,41 +118,13 @@
   ],
   "decor": [
     {
-      "kind": "vine",
-      "x": 90,
-      "y": 892,
-      "w": 28,
-      "h": 72,
+      "kind": "lantern",
+      "x": 274,
+      "y": 878,
+      "w": 22,
+      "h": 44,
       "rotation": 0,
-      "env": "riverbank"
-    },
-    {
-      "kind": "hedge",
-      "x": 345,
-      "y": 896,
-      "w": 32,
-      "h": 68,
-      "rotation": 0,
-      "asset": "hedge",
-      "env": "riverbank"
-    },
-    {
-      "kind": "vine",
-      "x": 595,
-      "y": 894,
-      "w": 28,
-      "h": 70,
-      "rotation": 0,
-      "env": "riverbank"
-    },
-    {
-      "kind": "hedge",
-      "x": 855,
-      "y": 896,
-      "w": 32,
-      "h": 68,
-      "rotation": 0,
-      "asset": "hedge",
+      "asset": "lantern",
       "env": "riverbank"
     }
   ],

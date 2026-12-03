@@ -82,19 +82,10 @@
   ],
   "decor": [
     {
-      "kind": "vine",
-      "x": 150,
-      "y": 794,
-      "w": 24,
-      "h": 66,
-      "rotation": 0,
-      "env": "bamboo"
-    },
-    {
       "kind": "grass",
-      "x": 210,
+      "x": 206,
       "y": 964,
-      "w": 84,
+      "w": 86,
       "h": 16,
       "rotation": 0,
       "asset": "ground",
@@ -108,6 +99,16 @@
       "h": 20,
       "rotation": 0,
       "asset": "log",
+      "env": "bamboo"
+    },
+    {
+      "kind": "hedge",
+      "x": 656,
+      "y": 904,
+      "w": 34,
+      "h": 76,
+      "rotation": 0,
+      "asset": "hedge",
       "env": "bamboo"
     },
     {
