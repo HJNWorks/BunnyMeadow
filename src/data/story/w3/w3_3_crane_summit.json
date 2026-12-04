@@ -13,13 +13,13 @@
   },
   "moonPool": {
     "chunk": 0,
-    "x": 690,
-    "y": 830
+    "x": 660,
+    "y": 810
   },
   "exit": {
     "chunk": 1,
-    "x": 860,
-    "y": 920
+    "x": 850,
+    "y": 780
   },
   "moonLine": "The messenger bows. A ride waits at the foot of the stair.",
   "objective": "Dodge the dives. When the Crane bows, ride to the Cloud Stair.",
@@ -33,8 +33,8 @@
   "moonPools": [
     {
       "chunk": 0,
-      "x": 690,
-      "y": 830
+      "x": 660,
+      "y": 810
     }
   ]
 }

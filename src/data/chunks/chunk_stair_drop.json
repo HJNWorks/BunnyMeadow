@@ -6,46 +6,41 @@
   "platforms": [
     {
       "x": 0,
-      "y": 280,
-      "w": 120,
-      "h": 24,
+      "y": 340,
+      "w": 240,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 200,
-      "y": 220,
-      "w": 90,
-      "h": 24,
+      "x": 270,
+      "y": 340,
+      "w": 110,
+      "h": 26,
       "asset": "ground"
     },
     {
-      "x": 400,
-      "y": 180,
-      "w": 90,
+      "x": 410,
+      "y": 240,
+      "w": 250,
       "h": 24,
       "surface": "slick",
-      "asset": "ice"
+      "asset": "ice",
+      "break": {
+        "profile": "ice"
+      }
     },
     {
-      "x": 620,
-      "y": 160,
-      "w": 90,
+      "x": 380,
+      "y": 90,
+      "w": 180,
       "h": 24,
-      "surface": "slick",
-      "asset": "ice"
+      "asset": "bridge"
     },
     {
-      "x": 800,
+      "x": 710,
       "y": 140,
-      "w": 160,
+      "w": 250,
       "h": 28,
-      "asset": "ground"
-    },
-    {
-      "x": 370,
-      "y": 40,
-      "w": 130,
-      "h": 24,
       "asset": "ground"
     }
   ],
@@ -53,15 +48,15 @@
   "enemies": [
     {
       "id": "frost_hare",
-      "x": 240,
-      "y": 180
+      "x": 120,
+      "y": 324
     }
   ],
   "items": [
     {
       "id": "osmanthus_seed",
-      "x": 440,
-      "y": 148
+      "x": 510,
+      "y": 52
     }
   ],
   "color": "#7a98b8",
@@ -70,27 +65,45 @@
   "hazards": [],
   "decor": [
     {
-      "kind": "hedge",
-      "x": 880,
-      "y": 20,
-      "w": 36,
-      "h": 120,
-      "asset": "hedge",
+      "kind": "trough",
+      "x": 290,
+      "y": 310,
+      "w": 68,
+      "h": 30,
+      "asset": "trough",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "rack",
+      "x": 398,
+      "y": 10,
+      "w": 52,
+      "h": 80,
+      "asset": "rack",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "moonDoor",
+      "x": 755,
+      "y": -60,
+      "w": 200,
+      "h": 200,
+      "asset": "moondoor",
       "env": "cloudsea"
     }
   ],
   "carrots": [
     {
-      "x": 245,
-      "y": 170
+      "x": 190,
+      "y": 292
     },
     {
-      "x": 435,
-      "y": 0
+      "x": 535,
+      "y": 195
     },
     {
-      "x": 880,
-      "y": 90
+      "x": 722,
+      "y": 95
     }
   ]
 }

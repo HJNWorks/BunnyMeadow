@@ -7,37 +7,44 @@
     {
       "x": 0,
       "y": 980,
-      "w": 520,
+      "w": 500,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 80,
-      "y": 880,
-      "w": 110,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
       "x": 240,
-      "y": 800,
-      "w": 110,
+      "y": 860,
+      "w": 150,
       "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     },
     {
-      "x": 400,
+      "x": 450,
+      "y": 780,
+      "w": 140,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 650,
       "y": 720,
-      "w": 110,
+      "w": 160,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 560,
-      "y": 760,
-      "w": 200,
-      "h": 24,
+      "x": 600,
+      "y": 980,
+      "w": 360,
+      "h": 100,
       "asset": "ground"
+    },
+    {
+      "x": 490,
+      "y": 940,
+      "w": 120,
+      "h": 20,
+      "asset": "bridge"
     }
   ],
   "walls": [],
@@ -45,14 +52,85 @@
     {
       "id": "hedgehog",
       "x": 360,
-      "y": 930
+      "y": 964
     }
   ],
   "items": [],
   "color": "#3d4560",
   "ceilings": [],
   "movers": [],
-  "hazards": [],
-  "decor": [],
-  "carrots": []
+  "hazards": [
+    {
+      "x": 500,
+      "y": 1000,
+      "w": 100,
+      "h": 80,
+      "kind": "water",
+      "current": 0
+    }
+  ],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 50,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "rack",
+      "x": 160,
+      "y": 900,
+      "w": 56,
+      "h": 80,
+      "asset": "rack"
+    },
+    {
+      "kind": "lantern",
+      "x": 360,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "trough",
+      "x": 650,
+      "y": 950,
+      "w": 68,
+      "h": 30,
+      "asset": "trough"
+    },
+    {
+      "kind": "lantern",
+      "x": 760,
+      "y": 672,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "hedge",
+      "x": 860,
+      "y": 880,
+      "w": 52,
+      "h": 100,
+      "asset": "hedge"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 315,
+      "y": 815
+    },
+    {
+      "x": 520,
+      "y": 735
+    },
+    {
+      "x": 730,
+      "y": 675
+    }
+  ]
 }

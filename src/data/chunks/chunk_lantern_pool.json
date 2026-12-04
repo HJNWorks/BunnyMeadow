@@ -7,39 +7,130 @@
     {
       "x": 0,
       "y": 980,
-      "w": 960,
+      "w": 300,
       "h": 100,
       "asset": "ground"
     },
     {
-      "x": 200,
-      "y": 860,
+      "x": 280,
+      "y": 910,
+      "w": 260,
+      "h": 22,
+      "asset": "bridge"
+    },
+    {
+      "x": 520,
+      "y": 980,
+      "w": 440,
+      "h": 100,
+      "asset": "ground"
+    },
+    {
+      "x": 40,
+      "y": 690,
+      "w": 170,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 340,
+      "y": 760,
       "w": 140,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 420,
-      "y": 900,
-      "w": 160,
+      "x": 610,
+      "y": 810,
+      "w": 150,
       "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 680,
-      "y": 860,
-      "w": 160,
-      "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     }
   ],
   "walls": [],
-  "enemies": [],
+  "enemies": [
+    {
+      "id": "lantern_moth",
+      "x": 420,
+      "y": 600
+    }
+  ],
   "color": "#2c3348",
   "ceilings": [],
   "movers": [],
-  "hazards": [],
-  "decor": [],
+  "hazards": [
+    {
+      "x": 300,
+      "y": 1000,
+      "w": 220,
+      "h": 80,
+      "kind": "water",
+      "current": 0
+    }
+  ],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 58,
+      "y": 642,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "trough",
+      "x": 180,
+      "y": 950,
+      "w": 68,
+      "h": 30,
+      "asset": "trough"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 362,
+      "y": 664,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe"
+    },
+    {
+      "kind": "lantern",
+      "x": 625,
+      "y": 762,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    },
+    {
+      "kind": "hedge",
+      "x": 695,
+      "y": 880,
+      "w": 48,
+      "h": 100,
+      "asset": "hedge"
+    },
+    {
+      "kind": "lantern",
+      "x": 900,
+      "y": 932,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern"
+    }
+  ],
   "items": [],
-  "carrots": []
+  "carrots": [
+    {
+      "x": 155,
+      "y": 645
+    },
+    {
+      "x": 275,
+      "y": 700
+    },
+    {
+      "x": 715,
+      "y": 765
+    }
+  ]
 }

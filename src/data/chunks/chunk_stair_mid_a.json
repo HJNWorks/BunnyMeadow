@@ -5,40 +5,39 @@
   "groundY": 1080,
   "platforms": [
     {
-      "x": 90,
+      "x": 60,
       "y": 800,
+      "w": 180,
+      "h": 26,
+      "asset": "ground"
+    },
+    {
+      "x": 270,
+      "y": 680,
+      "w": 140,
+      "h": 24,
+      "asset": "ground"
+    },
+    {
+      "x": 620,
+      "y": 540,
       "w": 130,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 280,
-      "y": 700,
-      "w": 90,
+      "x": 800,
+      "y": 450,
+      "w": 160,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 640,
-      "y": 580,
-      "w": 90,
+      "x": 400,
+      "y": 460,
+      "w": 140,
       "h": 24,
-      "surface": "slick",
-      "asset": "ice"
-    },
-    {
-      "x": 840,
-      "y": 500,
-      "w": 120,
-      "h": 24,
-      "asset": "ground"
-    },
-    {
-      "x": 410,
-      "y": 490,
-      "w": 130,
-      "h": 24,
-      "asset": "ground"
+      "asset": "bridge"
     }
   ],
   "walls": [],
@@ -46,30 +45,30 @@
     {
       "id": "frost_wisp",
       "x": 500,
-      "y": 580
+      "y": 555
     },
     {
       "id": "ice_spit",
-      "x": 680,
-      "y": 548
+      "x": 695,
+      "y": 524
     }
   ],
   "items": [
     {
       "id": "dew",
-      "x": 475,
-      "y": 455
+      "x": 445,
+      "y": 422
     }
   ],
   "movers": [
     {
-      "x": 420,
-      "y": 640,
-      "w": 180,
+      "x": 440,
+      "y": 610,
+      "w": 140,
       "h": 16,
       "axis": "x",
-      "amplitude": 40,
-      "speed": 1.2,
+      "amplitude": 34,
+      "speed": 1.25,
       "tint": 13158624,
       "kind": "bridge"
     }
@@ -80,26 +79,52 @@
   "decor": [
     {
       "kind": "hedge",
-      "x": 110,
+      "x": 75,
       "y": 680,
       "w": 36,
       "h": 120,
       "asset": "hedge",
       "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 286,
+      "y": 632,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "column",
+      "x": 632,
+      "y": 400,
+      "w": 36,
+      "h": 140,
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 918,
+      "y": 402,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
     }
   ],
   "carrots": [
     {
-      "x": 325,
-      "y": 650
+      "x": 370,
+      "y": 635
     },
     {
-      "x": 475,
-      "y": 420
+      "x": 520,
+      "y": 415
     },
     {
-      "x": 900,
-      "y": 450
+      "x": 850,
+      "y": 405
     }
   ]
 }

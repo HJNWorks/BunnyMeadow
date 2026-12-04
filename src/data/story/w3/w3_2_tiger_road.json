@@ -6,6 +6,8 @@
   "chunks": [
     "chunk_osmanthus_start",
     "chunk_osmanthus_ride",
+    "chunk_osmanthus_arch",
+    "chunk_osmanthus_straits",
     "chunk_osmanthus_pool"
   ],
   "playerSpawn": {
@@ -14,13 +16,13 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 220,
-    "y": 920
+    "x": 340,
+    "y": 710
   },
   "exit": {
-    "chunk": 2,
-    "x": 3020,
-    "y": 920
+    "chunk": 4,
+    "x": 850,
+    "y": 940
   },
   "moonLine": "Lord Rabbit's tiger knows the blossom road.",
   "objective": "Wait for the tiger, hop on, and ride across the water.",
@@ -32,39 +34,46 @@
     "waypoints": [
       {
         "chunk": 0,
-        "x": 180,
-        "y": 940
+        "x": 280,
+        "y": 945
       },
       {
         "chunk": 0,
-        "x": 860,
-        "y": 940
+        "x": 830,
+        "y": 790
       },
       {
         "chunk": 1,
-        "x": 460,
-        "y": 730
+        "x": 500,
+        "y": 740
       },
       {
         "chunk": 2,
-        "x": 700,
-        "y": 540
+        "x": 450,
+        "y": 665
       },
       {
-        "chunk": 2,
-        "x": 1130,
-        "y": 500
+        "chunk": 3,
+        "x": 300,
+        "y": 700
       },
       {
-        "chunk": 2,
-        "x": 1630,
-        "y": 620
+        "chunk": 3,
+        "x": 830,
+        "y": 765
       },
       {
-        "chunk": 2,
-        "x": 2900,
-        "y": 940
+        "chunk": 4,
+        "x": 565,
+        "y": 915
       }
     ]
-  }
+  },
+  "moonPools": [
+    {
+      "chunk": 2,
+      "x": 340,
+      "y": 710
+    }
+  ]
 }

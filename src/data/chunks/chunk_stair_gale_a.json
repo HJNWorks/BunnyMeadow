@@ -12,32 +12,32 @@
       "asset": "ground"
     },
     {
-      "x": 260,
+      "x": 250,
       "y": 800,
-      "w": 90,
+      "w": 130,
       "h": 24,
       "asset": "ground"
     },
     {
-      "x": 440,
+      "x": 430,
       "y": 700,
-      "w": 90,
-      "h": 24,
-      "surface": "slick",
-      "asset": "ice"
-    },
-    {
-      "x": 700,
-      "y": 600,
-      "w": 90,
-      "h": 24,
-      "surface": "slick",
-      "asset": "ice"
-    },
-    {
-      "x": 860,
-      "y": 520,
       "w": 100,
+      "h": 24,
+      "surface": "slick",
+      "asset": "ice"
+    },
+    {
+      "x": 710,
+      "y": 600,
+      "w": 100,
+      "h": 24,
+      "surface": "slick",
+      "asset": "ice"
+    },
+    {
+      "x": 840,
+      "y": 520,
+      "w": 120,
       "h": 24,
       "asset": "ground"
     }
@@ -46,35 +46,35 @@
   "enemies": [
     {
       "id": "frost_wisp",
-      "x": 300,
-      "y": 740
+      "x": 310,
+      "y": 690
     },
     {
       "id": "frost_wisp",
-      "x": 560,
-      "y": 600
+      "x": 595,
+      "y": 545
     },
     {
       "id": "ice_spit",
-      "x": 740,
-      "y": 568
+      "x": 760,
+      "y": 584
     }
   ],
   "items": [
     {
       "id": "glide",
-      "x": 140,
-      "y": 868
+      "x": 145,
+      "y": 862
     }
   ],
   "movers": [
     {
-      "x": 540,
+      "x": 555,
       "y": 650,
-      "w": 140,
+      "w": 120,
       "h": 16,
       "axis": "x",
-      "amplitude": 36,
+      "amplitude": 26,
       "speed": 1.5,
       "tint": 13158624,
       "kind": "bridge"
@@ -83,6 +83,55 @@
   "color": "#6a88b0",
   "ceilings": [],
   "hazards": [],
-  "decor": [],
-  "carrots": []
+  "decor": [
+    {
+      "kind": "hedge",
+      "x": 22,
+      "y": 780,
+      "w": 36,
+      "h": 120,
+      "asset": "hedge",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 264,
+      "y": 752,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    },
+    {
+      "kind": "column",
+      "x": 448,
+      "y": 560,
+      "w": 36,
+      "h": 140,
+      "env": "cloudsea"
+    },
+    {
+      "kind": "lantern",
+      "x": 920,
+      "y": 472,
+      "w": 24,
+      "h": 48,
+      "asset": "lantern",
+      "env": "cloudsea"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 345,
+      "y": 755
+    },
+    {
+      "x": 615,
+      "y": 605
+    },
+    {
+      "x": 865,
+      "y": 475
+    }
+  ]
 }

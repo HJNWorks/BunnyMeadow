@@ -1,0 +1,135 @@
+{
+  "id": "chunk_osmanthus_arch",
+  "width": 960,
+  "height": 1080,
+  "groundY": 980,
+  "platforms": [
+    {
+      "x": 20,
+      "y": 800,
+      "w": 160,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 260,
+      "y": 740,
+      "w": 340,
+      "h": 38,
+      "asset": "ground"
+    },
+    {
+      "x": 410,
+      "y": 500,
+      "w": 180,
+      "h": 24,
+      "asset": "bridge"
+    },
+    {
+      "x": 690,
+      "y": 790,
+      "w": 200,
+      "h": 32,
+      "asset": "ground"
+    }
+  ],
+  "walls": [],
+  "enemies": [
+    {
+      "id": "heron",
+      "x": 760,
+      "y": 460
+    },
+    {
+      "id": "carp",
+      "x": 220,
+      "y": 1030
+    },
+    {
+      "id": "carp",
+      "x": 680,
+      "y": 1030
+    }
+  ],
+  "items": [
+    {
+      "id": "osmanthus_blossom",
+      "x": 540,
+      "y": 462
+    }
+  ],
+  "hazards": [
+    {
+      "x": 0,
+      "y": 1000,
+      "w": 960,
+      "h": 80,
+      "kind": "water",
+      "current": 0
+    }
+  ],
+  "color": "#3c3247",
+  "ceilings": [],
+  "movers": [],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 38,
+      "y": 752,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "chimeFrame",
+      "x": 438,
+      "y": 644,
+      "w": 96,
+      "h": 96,
+      "asset": "chimeframe",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "trough",
+      "x": 425,
+      "y": 470,
+      "w": 64,
+      "h": 30,
+      "asset": "trough",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 556,
+      "y": 692,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    },
+    {
+      "kind": "lantern",
+      "x": 840,
+      "y": 742,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "osmanthus"
+    }
+  ],
+  "carrots": [
+    {
+      "x": 130,
+      "y": 752
+    },
+    {
+      "x": 630,
+      "y": 635
+    },
+    {
+      "x": 775,
+      "y": 742
+    }
+  ]
+}
