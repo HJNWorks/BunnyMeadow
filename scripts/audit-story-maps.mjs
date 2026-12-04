@@ -12,6 +12,16 @@
  */
 import fs from "node:fs"
 import path from "node:path"
+import { pathToFileURL } from "node:url"
+import { checkCollectibleReach } from "./audit-reach.mjs"
+import {
+  checkDecorGroundingAndClipping,
+  checkHazardFooting,
+  checkMoonPools,
+  checkMoverAndRideSweeps,
+  checkPickupPlacement,
+  checkPropPaddingWarning,
+} from "./audit-placement-checks.mjs"
 
 const VALID_CHAPTERS = new Set(["ch1", "ch2", "ch3"])
 const CHAPTER_RANK = { ch1: 1, ch2: 2, ch3: 3 }
@@ -101,11 +111,6 @@ function parseArgs(argv) {
     stationIds,
   }
 }
-
-const config = parseArgs(process.argv.slice(2))
-const { repoRoot, emitJson, checkStandardOnly } = config
-const PAIR_THRESHOLD = config.pairThreshold
-const CHUNK_THRESHOLD = config.chunkThreshold
 
 const SCREEN_W = 1920
 const FALL_LINE = 1120
@@ -221,7 +226,7 @@ function loadEditorOutFiles(root) {
 // ---------------------------------------------------------------------------
 // 2. Assemble a level (faithful to ChunkAssembler.ts)
 // ---------------------------------------------------------------------------
-function assembleLevel(def, chunkRegistry) {
+export function assembleLevel(def, chunkRegistry) {
   const platforms = []
   const walls = []
   const ceilings = []
@@ -711,7 +716,7 @@ function analyzeSections(assembled) {
 // ---------------------------------------------------------------------------
 // 6. Per-Station Detailed Audit
 // ---------------------------------------------------------------------------
-function auditStation(assembled, editorOutSet) {
+export function auditStation(assembled, editorOutSet = new Set(), options = {}) {
   const { def, width, height, top, platforms, walls, ceilings, movers, hazards, carrots, items, authoredDecor, enemies } =
     assembled
   const screens = width / SCREEN_W
@@ -848,11 +853,15 @@ function auditStation(assembled, editorOutSet) {
   if (def.boss?.kind !== "han" && def.boss?.kind !== "still" && !hasFloorUnder(assembled.exit, 140)) {
     issues.push("exit_floating")
   }
-  for (let pi = 0; pi < assembled.moonPools.length; pi += 1) {
-    const mp = assembled.moonPools[pi]
-    const sunk = platforms.some((p) => mp.x >= p.x && mp.x <= p.x + p.w && mp.y > p.y + 12 && mp.y <= p.y + p.h)
-    if (sunk) issues.push(`pool${pi}_sunk_in_pad`)
-    else if (!hasFloorUnder(mp, 120)) issues.push(`pool${pi}_floating`)
+  if (def.boss?.kind !== "still") {
+    const exitSliced = [...platforms.filter((p) => p.asset !== "reed"), ...walls].some(
+      (s) =>
+        s.x < assembled.exit.x + 20 &&
+        s.x + s.w > assembled.exit.x - 20 &&
+        s.y < assembled.exit.y - 4 &&
+        s.y + s.h > assembled.exit.y,
+    )
+    if (exitSliced) issues.push("exit_in_solid")
   }
   if (!def.noCheckpoint && assembled.moonPools.length === 0 && !def.epilogue) issues.push("no_checkpoint")
   if (!def.moonLine || !def.moonLine.trim()) issues.push("empty_moonLine")
@@ -1062,6 +1071,17 @@ function auditStation(assembled, editorOutSet) {
     }
   }
 
+  // Mechanical placement checks (Checks 1-7)
+  const reachCheck = options.skipReach
+    ? { reachedPadCount: 0, totalFloorPads: 0, unreachable: [] }
+    : checkCollectibleReach(assembled)
+  const pickupCheck = checkPickupPlacement(assembled)
+  const decorCheck = checkDecorGroundingAndClipping(assembled)
+  const hazardFootingCheck = checkHazardFooting(assembled)
+  const sweepCheck = checkMoverAndRideSweeps(assembled)
+  const poolCheck = checkMoonPools(assembled)
+  const paddingCheck = checkPropPaddingWarning(assembled, propCV, nSlices)
+
   return {
     id: def.id,
     name: def.name,
@@ -1101,6 +1121,8 @@ function auditStation(assembled, editorOutSet) {
     featuresPerScreen,
     propCoveragePct,
     propCV,
+    propGapCV: paddingCheck.propGapCV,
+    propPaddingWarning: paddingCheck.warning,
     featCoveragePct,
     featCV,
     maxVoidGapPx,
@@ -1122,6 +1144,26 @@ function auditStation(assembled, editorOutSet) {
     collOffPathCount: offPathCollectibles.length,
     collEmbeddedCount: embeddedCollectibles.length,
     collOffPathDetails: offPathCollectibles.map((c) => `${c.id}@(${c.worldX},${c.worldY}):${c.reason}`),
+    unreachableCollCount: reachCheck.unreachable.length,
+    unreachableCollDetails: reachCheck.unreachable.map(
+      (c) => `${c.id}@(${c.worldX},${c.worldY}):nearest=${c.nearest ?? "none"},gap=${c.gap ?? "inf"}px`,
+    ),
+    pickupInSolidCount: pickupCheck.inSolid.length,
+    pickupInSolidDetails: pickupCheck.inSolid.map((c) => c.detail),
+    pickupHiddenCount: pickupCheck.hiddenBehindProp.length,
+    pickupHiddenDetails: pickupCheck.hiddenBehindProp.map((c) => c.detail),
+    decorFloatingCount: decorCheck.floating.length,
+    decorFloatingDetails: decorCheck.floating.map((d) => d.detail),
+    decorClipCount: decorCheck.clipping.length,
+    decorClipDetails: decorCheck.clipping.map((d) => d.detail),
+    hazardFootingCount: hazardFootingCheck.issues.length,
+    hazardFootingDetails: hazardFootingCheck.issues.map((d) => d.detail),
+    moverSweepCount: sweepCheck.moverBlocked.length,
+    moverSweepDetails: sweepCheck.moverBlocked.map((d) => d.detail),
+    rideBlockedCount: sweepCheck.rideBlocked.length,
+    rideBlockedDetails: sweepCheck.rideBlocked.map((d) => d.detail),
+    poolPlacementCount: poolCheck.issues.length,
+    poolPlacementDetails: poolCheck.issues.map((d) => d.detail),
     enemyCount: enemies.length,
     enemySpecies,
     boss: def.boss?.kind || null,
@@ -1268,9 +1310,10 @@ function classifyStationRole(s) {
   return "path"
 }
 
-function evaluateStandard(s) {
+export function evaluateStandard(s) {
   const role = classifyStationRole(s)
   const fails = []
+  const warns = []
 
   // 1. Long enough
   if (role === "path") {
@@ -1334,174 +1377,224 @@ function evaluateStandard(s) {
   const badEnemies = s.enemyPlacements.embedded_pad + s.enemyPlacements.embedded_wall + s.enemyPlacements.over_void
   if (badEnemies > 0) fails.push(`badEnemySpawn:${badEnemies}`)
 
-  return { role, pass: fails.length === 0, failCount: fails.length, fails }
+  // 6. Mechanical placement checks (Checks 1-7)
+  if ((s.unreachableCollCount || 0) > 0) fails.push(`unreachableColl:${s.unreachableCollCount}`)
+  if ((s.pickupInSolidCount || 0) > 0) fails.push(`pickupInSolid:${s.pickupInSolidCount}`)
+  if ((s.pickupHiddenCount || 0) > 0) fails.push(`pickupHidden:${s.pickupHiddenCount}`)
+  if ((s.decorFloatingCount || 0) > 0) fails.push(`decorFloating:${s.decorFloatingCount}`)
+  if ((s.decorClipCount || 0) > 0) fails.push(`decorClip:${s.decorClipCount}`)
+  if ((s.hazardFootingCount || 0) > 0) fails.push(`hazardFooting:${s.hazardFootingCount}`)
+  if ((s.moverSweepCount || 0) > 0) fails.push(`moverSweep:${s.moverSweepCount}`)
+  if ((s.rideBlockedCount || 0) > 0) fails.push(`rideBlocked:${s.rideBlockedCount}`)
+  if ((s.poolPlacementCount || 0) > 0) fails.push(`poolPlacement:${s.poolPlacementCount}`)
+  if (s.propPaddingWarning) warns.push(s.propPaddingWarning)
+
+  return { role, pass: fails.length === 0, failCount: fails.length, fails, warnCount: warns.length, warns }
 }
 
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
-const { registry, mismatchedChunkFiles } = loadRuntimeChunks(repoRoot)
-const levels = loadRuntimeLevels(repoRoot)
-const editorOutSet = loadEditorOutFiles(repoRoot)
+function main(argv = process.argv.slice(2)) {
+  const config = parseArgs(argv)
+  const { repoRoot, emitJson, checkStandardOnly } = config
+  const PAIR_THRESHOLD = config.pairThreshold
+  const CHUNK_THRESHOLD = config.chunkThreshold
 
-const referencedChunkIds = new Set(levels.flatMap(({ data }) => data.chunks))
-const orphanedChunkFiles = [...registry.values()]
-  .filter((entry) => !referencedChunkIds.has(entry.id))
-  .map((entry) => entry.file)
-  .sort()
+  const { registry, mismatchedChunkFiles } = loadRuntimeChunks(repoRoot)
+  const levels = loadRuntimeLevels(repoRoot)
+  const editorOutSet = loadEditorOutFiles(repoRoot)
 
-const audits = levels.map(({ file, data }) => {
-  const assembled = assembleLevel(data, registry)
-  assembled.file = file
-  return auditStation(assembled, editorOutSet)
-})
+  const referencedChunkIds = new Set(levels.flatMap(({ data }) => data.chunks))
+  const orphanedChunkFiles = [...registry.values()]
+    .filter((entry) => !referencedChunkIds.has(entry.id))
+    .map((entry) => entry.file)
+    .sort()
 
-const knownStationIds = new Set(audits.map((a) => a.id))
-const unknownIds = config.stationIds.filter((id) => !knownStationIds.has(id))
-if (unknownIds.length > 0) {
-  console.error(`Unknown station id(s): ${unknownIds.join(", ")}`)
-  process.exit(2)
+  const hasFilter = config.chapters.size > 0 || config.stationIds.length > 0
+  const requestedIdSet = new Set(config.stationIds)
+  const isSelectedDef = (data) =>
+    !hasFilter ||
+    (config.chapters.size > 0 && config.chapters.has(data.chapter || "ch1")) ||
+    (requestedIdSet.size > 0 && requestedIdSet.has(data.id))
+
+  const knownStationIds = new Set(levels.map(({ data }) => data.id))
+  const unknownIds = config.stationIds.filter((id) => !knownStationIds.has(id))
+  if (unknownIds.length > 0) {
+    console.error(`Unknown station id(s): ${unknownIds.join(", ")}`)
+    process.exit(2)
+  }
+
+  const audits = levels.map(({ file, data }) => {
+    const assembled = assembleLevel(data, registry)
+    assembled.file = file
+    return auditStation(assembled, editorOutSet, { skipReach: !isSelectedDef(data) })
+  })
+
+  // Always compute peer similarity across ALL stations so filtered checks remain accurate.
+  const allPairs = compareAllPairs(audits)
+  const flaggedPairsAll = allPairs.filter((p) => p.layoutSim >= PAIR_THRESHOLD || p.combined >= PAIR_THRESHOLD)
+  const chunkDupesAll = findChunkDuplicates(audits, CHUNK_THRESHOLD)
+
+  const maxSimByStation = new Map()
+  for (const p of allPairs) {
+    const upd = (id, other) => {
+      const cur = maxSimByStation.get(id)
+      if (!cur || p.layoutSim > cur.layoutSim) {
+        maxSimByStation.set(id, { peer: other, layoutSim: p.layoutSim, combined: p.combined, mode: p.mode })
+      }
+    }
+    upd(p.a, p.b)
+    upd(p.b, p.a)
+  }
+
+  const cleanAuditsAll = audits.map((a) => {
+    const out = { ...a, nearestPeer: maxSimByStation.get(a.id) || null }
+    delete out._geomRects
+    delete out._decorMap
+    delete out._minY
+    delete out._maxY
+    delete out._chunks
+    out.standard = evaluateStandard(out)
+    return out
+  })
+
+  const selectedAudits = hasFilter
+    ? cleanAuditsAll.filter(
+        (s) =>
+          (config.chapters.size > 0 && config.chapters.has(s.chapter)) ||
+          (requestedIdSet.size > 0 && requestedIdSet.has(s.id)),
+      )
+    : cleanAuditsAll
+
+  const selectedIdSet = new Set(selectedAudits.map((s) => s.id))
+  const flaggedPairs = hasFilter
+    ? flaggedPairsAll.filter((p) => selectedIdSet.has(p.a) || selectedIdSet.has(p.b))
+    : flaggedPairsAll
+  const chunkDupes = hasFilter
+    ? chunkDupesAll.filter((c) => selectedIdSet.has(c.stationA) || selectedIdSet.has(c.stationB))
+    : chunkDupesAll
+
+  if (checkStandardOnly) {
+    const passed = selectedAudits.filter((s) => s.standard.pass)
+    const warned = selectedAudits.filter((s) => s.standard.warnCount > 0)
+    const filterNote = hasFilter
+      ? ` (filtered: ${[...config.chapters, ...config.stationIds].join(", ")})`
+      : ""
+    const warnNote = warned.length > 0 ? `, ${warned.length} warning(s)` : ""
+    console.log(`STANDARD CHECK: ${passed.length}/${selectedAudits.length} stations pass all thresholds${warnNote}${filterNote}`)
+    for (const s of selectedAudits) {
+      const failText = s.standard.fails.join(", ") || "OK"
+      const warnText = s.standard.warns.length ? ` | WARN: ${s.standard.warns.join(", ")}` : ""
+      console.log(
+        `${s.standard.pass ? "PASS" : "FAIL"} | ${s.id.padEnd(23)} (${s.standard.role.padEnd(7)}) | fails=${String(s.standard.failCount).padStart(2)} | ${failText}${warnText}`,
+      )
+    }
+    if (passed.length < selectedAudits.length) {
+      process.exitCode = 1
+    }
+  } else if (emitJson) {
+    console.log(
+      JSON.stringify(
+        {
+          repoRoot,
+          stationCount: selectedAudits.length,
+          totalStationCount: cleanAuditsAll.length,
+          filter: hasFilter ? { chapters: [...config.chapters], stationIds: config.stationIds } : null,
+          loreOnlyStations: ["w0_setting"],
+          registeredChunkCount: registry.size,
+          orphanedChunkFiles,
+          mismatchedChunkFiles,
+          pairThreshold: PAIR_THRESHOLD,
+          chunkThreshold: CHUNK_THRESHOLD,
+          totalPairsCompared: allPairs.length,
+          flaggedPairCount: flaggedPairs.length,
+          chunkDuplicateCount: chunkDupes.length,
+          stations: selectedAudits,
+          flaggedPairs,
+          chunkDuplicates: chunkDupes,
+        },
+        null,
+        2,
+      ),
+    )
+  } else {
+    console.log(`=== BUNNYMEADOW STORY AUDIT (${selectedAudits.length}/${cleanAuditsAll.length} playable stations + 1 lore-only [w0_setting], ${registry.size} runtime chunks) ===`)
+    if (orphanedChunkFiles.length) {
+      console.log(`Orphaned chunk files not referenced by any station: ${orphanedChunkFiles.join(", ")}`)
+    }
+    if (mismatchedChunkFiles.length) {
+      console.log(`Chunk files whose filename does not match internal id: ${mismatchedChunkFiles.join(", ")}`)
+    }
+    console.log(`\n--- STATION SUMMARY ---`)
+    for (const s of selectedAudits) {
+      const ep = s.enemyPlacements
+      const peer = s.nearestPeer ? `${s.nearestPeer.peer}@${Math.round(s.nearestPeer.layoutSim * 100)}%(${s.nearestPeer.mode})` : "-"
+      console.log(
+        [
+          s.id.padEnd(23),
+          `w=${String(s.widthPx).padStart(4)}(${s.screens.toFixed(2)}s/${s.chunkCount}c)`,
+          `climb=${String(s.peakClimbPx).padStart(4)}/span=${String(s.verticalSpanPx).padStart(4)}`,
+          `sec=${s.distinctSections}/${s.uniquePatterns}(intra=${s.maxIntraChunkSim})`,
+          `peer=${peer.padEnd(36)}`,
+          `dec=${String(s.decorCount).padStart(2)}(${s.propsPerScreen}/s,cov=${s.propCoveragePct}%,cv=${s.propCV ?? "-"})`,
+          `feat=${String(s.envFeatureCount).padStart(2)}(${s.featuresPerScreen}/s)`,
+          `coll=${String(s.collectibleTotal).padStart(2)}[${s.carrotCount}c+${s.itemCount}i](${s.collMinGap ?? "-"}/${s.collMedGap ?? "-"}/${s.collMaxGap ?? "-"} stk=${s.collStackedCount} tgt=${s.collTightCount} off=${s.collOffPathCount})`,
+          `enm=${String(s.enemyCount).padStart(2)}(pad:${ep.on_pad},emb:${ep.embedded_pad + ep.embedded_wall},flt:${ep.floating_ground},air:${ep.fly_air},wat:${ep.water_bound})`,
+          `dead=${s.maxDeadStretchPx} noProp=${s.maxNoPropPx} noColl=${s.maxNoCollPx}`,
+          s.issues.length ? `ISSUES=[${s.issues.join(",")}]` : "",
+        ].join(" | "),
+      )
+    }
+
+    console.log(`\n--- FLAGGED NEAR-DUPLICATE STATION PAIRS (layoutSim or combined >= ${PAIR_THRESHOLD}: ${flaggedPairs.length} pairs) ---`)
+    for (const p of flaggedPairs) {
+      console.log(
+        `${p.a.padEnd(23)} <-> ${p.b.padEnd(23)} | layout=${(p.layoutSim * 100).toFixed(1)}% comb=${(p.combined * 100).toFixed(1)}% (geom=${(p.geomSim * 100).toFixed(0)}% seq=${(p.seqSim * 100).toFixed(0)}% chk=${(p.chunkSim * 100).toFixed(0)}%[${p.matchedChunks}] prop=${p.propSim === null ? "N/A" : (p.propSim * 100).toFixed(0) + "%"}) mode=${p.mode}${p.mode === "offset" ? `(dx=${p.shift.dx},dy=${p.shift.dy})` : ""}${p.sameWorld ? " [SAME_WORLD]" : ""}`,
+      )
+    }
+
+    console.log(`\n--- TOP CHUNK-LEVEL NEAR-DUPLICATES (sim >= ${CHUNK_THRESHOLD}: ${chunkDupes.length} pairs) ---`)
+    for (const c of chunkDupes.slice(0, 35)) {
+      console.log(
+        `${c.chunkA.padEnd(24)} (${c.stationA.padEnd(22)}) <-> ${c.chunkB.padEnd(24)} (${c.stationB.padEnd(22)}) | sim=${(c.sim * 100).toFixed(1)}% mode=${c.mode}${c.sameStation ? " [INTRA]" : ""}`,
+      )
+    }
+
+    console.log(`\n--- COLLECTIBLE ANOMALIES ---`)
+    for (const s of selectedAudits) {
+      if (s.collOffPathCount > 0 || s.collStackedCount > 0 || s.collTightCount > 0) {
+        console.log(`${s.id}: offPath=${s.collOffPathCount} (${s.collOffPathDetails.join("; ")}) | stacked(<24px)=${s.collStackedCount} tight(24-32px)=${s.collTightCount} (${s.collClumpedDetails.join("; ")})`)
+      }
+    }
+
+    console.log(`\n--- PLACEMENT ANOMALIES ---`)
+    for (const s of selectedAudits) {
+      const parts = []
+      if (s.unreachableCollCount > 0) parts.push(`unreachableColl=${s.unreachableCollCount} (${s.unreachableCollDetails.join("; ")})`)
+      if (s.pickupInSolidCount > 0) parts.push(`pickupInSolid=${s.pickupInSolidCount} (${s.pickupInSolidDetails.join("; ")})`)
+      if (s.pickupHiddenCount > 0) parts.push(`pickupHidden=${s.pickupHiddenCount} (${s.pickupHiddenDetails.join("; ")})`)
+      if (s.decorFloatingCount > 0) parts.push(`decorFloating=${s.decorFloatingCount} (${s.decorFloatingDetails.join("; ")})`)
+      if (s.decorClipCount > 0) parts.push(`decorClip=${s.decorClipCount} (${s.decorClipDetails.join("; ")})`)
+      if (s.hazardFootingCount > 0) parts.push(`hazardFooting=${s.hazardFootingCount} (${s.hazardFootingDetails.join("; ")})`)
+      if (s.moverSweepCount > 0) parts.push(`moverSweep=${s.moverSweepCount} (${s.moverSweepDetails.join("; ")})`)
+      if (s.rideBlockedCount > 0) parts.push(`rideBlocked=${s.rideBlockedCount} (${s.rideBlockedDetails.join("; ")})`)
+      if (s.poolPlacementCount > 0) parts.push(`poolPlacement=${s.poolPlacementCount} (${s.poolPlacementDetails.join("; ")})`)
+      if (s.propPaddingWarning) parts.push(`WARN=${s.propPaddingWarning}`)
+      if (parts.length > 0) {
+        console.log(`${s.id}: ${parts.join(" | ")}`)
+      }
+    }
+
+    console.log(`\n--- ENEMY PLACEMENT ANOMALIES ---`)
+    for (const s of selectedAudits) {
+      if (s.enemyPlacements.details.length > 0 || s.enemyPlacements.near_spawn > 0) {
+        console.log(`${s.id}: nearSpawn=${s.enemyPlacements.near_spawn} | ${s.enemyPlacements.details.join("; ")}`)
+      }
+    }
+  }
 }
 
-// Always compute peer similarity across ALL stations so filtered checks remain accurate.
-const allPairs = compareAllPairs(audits)
-const flaggedPairsAll = allPairs.filter((p) => p.layoutSim >= PAIR_THRESHOLD || p.combined >= PAIR_THRESHOLD)
-const chunkDupesAll = findChunkDuplicates(audits, CHUNK_THRESHOLD)
-
-const maxSimByStation = new Map()
-for (const p of allPairs) {
-  const upd = (id, other) => {
-    const cur = maxSimByStation.get(id)
-    if (!cur || p.layoutSim > cur.layoutSim) {
-      maxSimByStation.set(id, { peer: other, layoutSim: p.layoutSim, combined: p.combined, mode: p.mode })
-    }
-  }
-  upd(p.a, p.b)
-  upd(p.b, p.a)
-}
-
-const cleanAuditsAll = audits.map((a) => {
-  const out = { ...a, nearestPeer: maxSimByStation.get(a.id) || null }
-  delete out._geomRects
-  delete out._decorMap
-  delete out._minY
-  delete out._maxY
-  delete out._chunks
-  out.standard = evaluateStandard(out)
-  return out
-})
-
-const hasFilter = config.chapters.size > 0 || config.stationIds.length > 0
-const requestedIdSet = new Set(config.stationIds)
-const selectedAudits = hasFilter
-  ? cleanAuditsAll.filter(
-      (s) =>
-        (config.chapters.size > 0 && config.chapters.has(s.chapter)) ||
-        (requestedIdSet.size > 0 && requestedIdSet.has(s.id)),
-    )
-  : cleanAuditsAll
-
-const selectedIdSet = new Set(selectedAudits.map((s) => s.id))
-const flaggedPairs = hasFilter
-  ? flaggedPairsAll.filter((p) => selectedIdSet.has(p.a) || selectedIdSet.has(p.b))
-  : flaggedPairsAll
-const chunkDupes = hasFilter
-  ? chunkDupesAll.filter((c) => selectedIdSet.has(c.stationA) || selectedIdSet.has(c.stationB))
-  : chunkDupesAll
-
-if (checkStandardOnly) {
-  const passed = selectedAudits.filter((s) => s.standard.pass)
-  const filterNote = hasFilter
-    ? ` (filtered: ${[...config.chapters, ...config.stationIds].join(", ")})`
-    : ""
-  console.log(`STANDARD CHECK: ${passed.length}/${selectedAudits.length} stations pass all thresholds${filterNote}`)
-  for (const s of selectedAudits) {
-    console.log(
-      `${s.standard.pass ? "PASS" : "FAIL"} | ${s.id.padEnd(23)} (${s.standard.role.padEnd(7)}) | fails=${String(s.standard.failCount).padStart(2)} | ${s.standard.fails.join(", ") || "OK"}`,
-    )
-  }
-  if (passed.length < selectedAudits.length) {
-    process.exitCode = 1
-  }
-} else if (emitJson) {
-  console.log(
-    JSON.stringify(
-      {
-        repoRoot,
-        stationCount: selectedAudits.length,
-        totalStationCount: cleanAuditsAll.length,
-        filter: hasFilter ? { chapters: [...config.chapters], stationIds: config.stationIds } : null,
-        loreOnlyStations: ["w0_setting"],
-        registeredChunkCount: registry.size,
-        orphanedChunkFiles,
-        mismatchedChunkFiles,
-        pairThreshold: PAIR_THRESHOLD,
-        chunkThreshold: CHUNK_THRESHOLD,
-        totalPairsCompared: allPairs.length,
-        flaggedPairCount: flaggedPairs.length,
-        chunkDuplicateCount: chunkDupes.length,
-        stations: selectedAudits,
-        flaggedPairs,
-        chunkDuplicates: chunkDupes,
-      },
-      null,
-      2,
-    ),
-  )
-} else {
-  console.log(`=== BUNNYMEADOW STORY AUDIT (${selectedAudits.length}/${cleanAuditsAll.length} playable stations + 1 lore-only [w0_setting], ${registry.size} runtime chunks) ===`)
-  if (orphanedChunkFiles.length) {
-    console.log(`Orphaned chunk files not referenced by any station: ${orphanedChunkFiles.join(", ")}`)
-  }
-  if (mismatchedChunkFiles.length) {
-    console.log(`Chunk files whose filename does not match internal id: ${mismatchedChunkFiles.join(", ")}`)
-  }
-  console.log(`\n--- STATION SUMMARY ---`)
-  for (const s of selectedAudits) {
-    const ep = s.enemyPlacements
-    const peer = s.nearestPeer ? `${s.nearestPeer.peer}@${Math.round(s.nearestPeer.layoutSim * 100)}%(${s.nearestPeer.mode})` : "-"
-    console.log(
-      [
-        s.id.padEnd(23),
-        `w=${String(s.widthPx).padStart(4)}(${s.screens.toFixed(2)}s/${s.chunkCount}c)`,
-        `climb=${String(s.peakClimbPx).padStart(4)}/span=${String(s.verticalSpanPx).padStart(4)}`,
-        `sec=${s.distinctSections}/${s.uniquePatterns}(intra=${s.maxIntraChunkSim})`,
-        `peer=${peer.padEnd(36)}`,
-        `dec=${String(s.decorCount).padStart(2)}(${s.propsPerScreen}/s,cov=${s.propCoveragePct}%,cv=${s.propCV ?? "-"})`,
-        `feat=${String(s.envFeatureCount).padStart(2)}(${s.featuresPerScreen}/s)`,
-        `coll=${String(s.collectibleTotal).padStart(2)}[${s.carrotCount}c+${s.itemCount}i](${s.collMinGap ?? "-"}/${s.collMedGap ?? "-"}/${s.collMaxGap ?? "-"} stk=${s.collStackedCount} tgt=${s.collTightCount} off=${s.collOffPathCount})`,
-        `enm=${String(s.enemyCount).padStart(2)}(pad:${ep.on_pad},emb:${ep.embedded_pad + ep.embedded_wall},flt:${ep.floating_ground},air:${ep.fly_air},wat:${ep.water_bound})`,
-        `dead=${s.maxDeadStretchPx} noProp=${s.maxNoPropPx} noColl=${s.maxNoCollPx}`,
-        s.issues.length ? `ISSUES=[${s.issues.join(",")}]` : "",
-      ].join(" | "),
-    )
-  }
-
-  console.log(`\n--- FLAGGED NEAR-DUPLICATE STATION PAIRS (layoutSim or combined >= ${PAIR_THRESHOLD}: ${flaggedPairs.length} pairs) ---`)
-  for (const p of flaggedPairs) {
-    console.log(
-      `${p.a.padEnd(23)} <-> ${p.b.padEnd(23)} | layout=${(p.layoutSim * 100).toFixed(1)}% comb=${(p.combined * 100).toFixed(1)}% (geom=${(p.geomSim * 100).toFixed(0)}% seq=${(p.seqSim * 100).toFixed(0)}% chk=${(p.chunkSim * 100).toFixed(0)}%[${p.matchedChunks}] prop=${p.propSim === null ? "N/A" : (p.propSim * 100).toFixed(0) + "%"}) mode=${p.mode}${p.mode === "offset" ? `(dx=${p.shift.dx},dy=${p.shift.dy})` : ""}${p.sameWorld ? " [SAME_WORLD]" : ""}`,
-    )
-  }
-
-  console.log(`\n--- TOP CHUNK-LEVEL NEAR-DUPLICATES (sim >= ${CHUNK_THRESHOLD}: ${chunkDupes.length} pairs) ---`)
-  for (const c of chunkDupes.slice(0, 35)) {
-    console.log(
-      `${c.chunkA.padEnd(24)} (${c.stationA.padEnd(22)}) <-> ${c.chunkB.padEnd(24)} (${c.stationB.padEnd(22)}) | sim=${(c.sim * 100).toFixed(1)}% mode=${c.mode}${c.sameStation ? " [INTRA]" : ""}`,
-    )
-  }
-
-  console.log(`\n--- COLLECTIBLE ANOMALIES ---`)
-  for (const s of selectedAudits) {
-    if (s.collOffPathCount > 0 || s.collStackedCount > 0 || s.collTightCount > 0) {
-      console.log(`${s.id}: offPath=${s.collOffPathCount} (${s.collOffPathDetails.join("; ")}) | stacked(<24px)=${s.collStackedCount} tight(24-32px)=${s.collTightCount} (${s.collClumpedDetails.join("; ")})`)
-    }
-  }
-
-  console.log(`\n--- ENEMY PLACEMENT ANOMALIES ---`)
-  for (const s of selectedAudits) {
-    if (s.enemyPlacements.details.length > 0 || s.enemyPlacements.near_spawn > 0) {
-      console.log(`${s.id}: nearSpawn=${s.enemyPlacements.near_spawn} | ${s.enemyPlacements.details.join("; ")}`)
-    }
-  }
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main()
 }
