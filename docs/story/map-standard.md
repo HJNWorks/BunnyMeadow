@@ -37,7 +37,21 @@ Viewport is `1920 × 1080 px` (`1 screen = 1920 px`, standard chunk = `960 px`).
 | **Collectibles** | Density & counts | `≥ 6.0 / screen`, `≥ 8` carrots, `≥ 2` items | `≥ 10` total, `≥ 7` carrots | `≥ 4.0 / screen`, `≥ 6` carrots |
 | **Collectibles** | Max X-gap / cleanliness | `≤ 760 px`, `0` stacked (`< 24 px`), `0` off-path/embedded | `≤ 700 px`, `0` stacked, `0` off-path/embedded | `≤ 760 px`, `0` stacked, `0` off-path/embedded |
 | **Integrity** | Max dead stretch | `≤ 480 px` | `≤ 480 px` | `≤ 480 px` |
-| **Integrity** | Structural cleanliness | `0` overhanging chunk platforms, `0` flat-slab chunks, `0` floating/sunk Moon Pools, `0` solid-embedded/void creatures, non-empty `moonLine` & `objective`, checkpoint unless `noCheckpoint: true`, `0` TODO markers | Same | Same |
+| **Integrity** | Structural cleanliness | `0` overhanging chunk platforms, `0` flat-slab chunks, `0` exits sliced by solids (`exit_in_solid`), `0` solid-embedded/void creatures, non-empty `moonLine` & `objective`, checkpoint unless `noCheckpoint: true`, `0` TODO markers | Same | Same |
+
+### Mechanical placement checks (`audit:story:check`)
+
+In addition to the numeric thresholds above, `audit:story:check` runs seven geometry and physics placement checks (`scripts/audit-reach.mjs` and `scripts/audit-placement-checks.mjs`) so placement regressions fail mechanically rather than only on visual review:
+
+| # | Token in `--check-standard` | Kind | What it checks & data-driven allow-lists |
+| --- | --- | --- | --- |
+| 1 | `unreachableColl:<n>` | Fail | Every carrot and item must be reachable from `playerSpawn` under the full `ReachSim` jump/gravity/mover/ride/vent model (matching `check:reach`). |
+| 2 | `pickupInSolid:<n>`, `pickupHidden:<n>` | Fail | No carrot or item sprite box may overlap a solid (`platform` excl. `reed`, `wall`, `ceiling`) or foreground decor (`depth >= 2` in `spawnDecor.ts`). Background decor (`heartwood`, `moonDoor`, `crater`, `chimeFrame`, `mast`, `reflection`, `grass`) is allowed behind pickups. |
+| 3 | `decorFloating:<n>`, `decorClip:<n>` | Fail | Grounded props and visible `walls` must sit on solid non-breakable support (including stationary `amplitude=0` docks or world floor `y >= 1076`), never on breakable ledges or in mid-air, and must not clip into platforms or walls. Data-driven allow-lists: backdrop/illusion (`heartwood`, `wound`, `falseMouth`, `reflection`), ceiling/underside (`stalactite`, `rim`, must still touch a solid above/below), Dust Sea (`crater` in `dust`/sea floor `bot >= 980`, `mast` in `dust`), `mortar` wrapping `bowl`, `moonDoor` framing gate walls or top 20% arch lintels, and floor-reaching `column` piers (`bot >= 1076`). |
+| 4 | `hazardFooting:<n>` | Fail | No decor over deadly `water` or `dust` hazards that reads as footing. Allow-lists: `reflection` only in stations that have both `well_silver` and `dim` platforms (Quiet Wells / Mirror Sky), `crater` and `mast` in `dust`, floor-reaching `column` piers, and grounded props resting on solid pads above the water line. |
+| 5 | `moverSweep:<n>`, `rideBlocked:<n>` | Fail | No platform (including `reed`), wall, ceiling, or foreground decor inside a moving mover's travel sweep or a `ride` (tiger ride) waypoint corridor (including Mei's rider clearance). Mechanical pairings from `moversHazards.ts` are allowed: `screen` behind its gate pier wall, `bark` in `wound` trunk wood, `pestle` resting in `mortar`/`bowl`, and `roller` inside `trough`. |
+| 6 | `poolPlacement:<n>` | Fail | Every Moon Pool must sit cleanly on solid non-breakable ground (`10 <= floorY - y <= 44`; catches sunk, floating, and unsupported pools) and must not rest on or overlap foreground decor (`log`, `bowl`, `column`, etc.). |
+| 7 | `WARN: propPadding:...` | Warning | Non-blocking padding signal when a multi-screen station (`>= 6` slices, `>= 8` props) has near-zero slice CV (`<= 0.10`), ruler-fixed prop X-spacing (`gapCV <= 0.22`), or `>= 5` same-kind props stamped at fixed intervals (`gapCV <= 0.12`). |
 
 Every map change must also keep the repo build and smoke gates green (`npm run build`, which runs `check:reach`, `check:path`, `check:endless`, contrast tests, and `tsc`, plus `npm run test:smoke`).
 
