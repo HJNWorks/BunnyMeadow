@@ -77,6 +77,7 @@ export type StillFightOpts = {
   onStreamHurt?: () => void
   onTsunamiPush?: (dir: number) => void
   onPortalReady?: () => void
+  onEatCake?: (x: number, y: number) => void
 }
 
 export function stillTextureKey(size: StillSize): string {
@@ -114,6 +115,7 @@ export class StillFight {
   private onStreamHurt?: () => void
   private onTsunamiPush?: (dir: number) => void
   private onPortalReady?: () => void
+  private onEatCake?: (x: number, y: number) => void
   private portal: Phaser.GameObjects.Image | null = null
   private fxGfx: Phaser.GameObjects.Graphics
   private dripAcc = 0
@@ -139,6 +141,7 @@ export class StillFight {
     this.onStreamHurt = opts.onStreamHurt
     this.onTsunamiPush = opts.onTsunamiPush
     this.onPortalReady = opts.onPortalReady
+    this.onEatCake = opts.onEatCake
     const rail = opts.shoreRail ?? this.measureShoreRail(x, y)
     this.shoreLeft = rail.left
     this.shoreRight = Math.max(rail.left + 120, rail.right)
@@ -232,6 +235,9 @@ export class StillFight {
     this.portal?.destroy()
     this.portal = null
     this.fxGfx.destroy()
+    if (this.player?.active && this.player.tintTopLeft === 0xffe8b0) {
+      this.player.clearTint()
+    }
   }
 
   update(dt: number): void {
@@ -241,10 +247,10 @@ export class StillFight {
     this.warmth = Math.max(0, this.warmth - dt)
     this.hitCd = Math.max(0, this.hitCd - dt)
     this.dripAcc += dt
-    if (this.warmth <= 0) {
-      this.player.clearTint()
-    } else {
+    if (this.warmth > 0) {
       this.player.setTint(0xffe8b0)
+    } else if (this.player.tintTopLeft === 0xffe8b0) {
+      this.player.clearTint()
     }
     this.tickCakes(dt)
     this.tickStreams(dt)
@@ -278,11 +284,14 @@ export class StillFight {
       if (Math.abs(this.player.x - slot.cake.x) > 40 || Math.abs(this.player.y - slot.cake.y) > 56) {
         continue
       }
+      const cx = slot.cake.x
+      const cy = slot.cake.y
       slot.cake.destroy()
       slot.cake = null
       slot.cd = 1.4
       this.warmth = STILL_WARMTH
-      getAudio().playSfx("pickup")
+      getAudio().playSfx("pickup_buff")
+      this.onEatCake?.(cx, cy)
       return
     }
   }

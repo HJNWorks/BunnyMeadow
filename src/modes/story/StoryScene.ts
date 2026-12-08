@@ -30,6 +30,22 @@ import { ITEM_TRAY_CSS, bindItemTray, renderItemTray, type TrayBuff } from "../.
 import { STORY_TICKER_CSS, bindStoryTicker, type StoryTicker } from "../../ui/StoryTicker"
 import { ensureStoryTextures } from "./shared/storyTextures"
 import { getItemLook } from "./shared/itemLooks"
+import { paintActiveBuffAura, playPickupFeedback } from "./shared/pickupFeedback"
+import {
+  blossomTrayLabel,
+  DEW_DURATION_S,
+  dewPhysicsTimeScale,
+  getPickupFeedbackSpec,
+  GLOW_DURATION_S,
+  GLOW_SPECS,
+  isGlowKind,
+  JUMP_BOOST_DURATION_S,
+  PICKUP_RESPAWN_DELAY_S,
+  resetPlayerBuffsOnRespawn,
+  SLOW_FALL_DURATION_S,
+  tickPickupRespawnQueue,
+  type PendingPickupRespawn,
+} from "./shared/pickupRules"
 import {
   applyContactBody,
   EXIT_CONTACT,
@@ -95,6 +111,7 @@ import {
 
 type Hud = {
   hearts: HTMLElement
+  carrots: HTMLElement
   gravStat: HTMLElement
   objective: HTMLElement
   levelName: HTMLElement
@@ -152,7 +169,10 @@ function shellHtml(): string {
   <div class="bm-playfield-hud" data-ui="playHud">
     <div class="bm-play-hearts" aria-label="${t("hud.hearts")}">
       <strong data-ui="hearts">♥ ♥ ♥</strong>
-      <span data-ui="gravStat"></span>
+      <div class="bm-play-substats">
+        <span data-ui="gravStat"></span>
+        <span class="bm-play-carrots" data-ui="carrots" aria-label="${t("hud.carrots")}"></span>
+      </div>
     </div>
     <div class="bm-play-center">
       <div class="bm-story-ticker" data-ui="ticker" hidden role="status" aria-live="polite">
@@ -300,10 +320,39 @@ ${STORY_TICKER_CSS}
   letter-spacing: 0.08em;
   color: #c45c5c;
 }
-.bm-play-hearts [data-ui=gravStat] {
+.bm-play-hearts .bm-play-substats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.bm-play-hearts [data-ui=gravStat],
+.bm-play-hearts .bm-play-carrots {
   font: 700 13px system-ui, sans-serif;
   letter-spacing: 0;
   color: #2a3d48;
+}
+.bm-play-carrots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.bm-play-carrots::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffb85c, #d8681c);
+  border: 1px solid #5c280a88;
+  flex: 0 0 10px;
+}
+.bm-hud-pulse {
+  animation: bm-hud-pop 240ms ease-out;
+}
+@keyframes bm-hud-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.22); }
+  100% { transform: scale(1); }
 }
 .bm-play-center {
   position: absolute;
@@ -519,6 +568,8 @@ export class StoryScene extends Phaser.Scene {
   private lanternGlow: Phaser.GameObjects.Image | null = null
   private lanternGlowAlways = false
   private dewVeil: Phaser.GameObjects.Rectangle | null = null
+  private dewFrame: Phaser.GameObjects.Rectangle | null = null
+  private buffAuraGfx: Phaser.GameObjects.Graphics | null = null
   private glowKind: string | null = null
   private checkpoint: { x: number; y: number } | null = null
   private won = false
@@ -538,7 +589,8 @@ export class StoryScene extends Phaser.Scene {
   private editorSelMode: "pick" | "region" | null = null
   private gravityScale = 1
   private pickups!: Phaser.Physics.Arcade.StaticGroup
-  private heartCakeRespawns: { id: string; x: number; y: number; at: number }[] = []
+  private heartCakeRespawns: PendingPickupRespawn[] = []
+  private runCarrots = 0
   private glowTimer = 0
   private dashFx: PhaserDashFx | null = null
   private decorSprites: Phaser.GameObjects.Image[] = []
@@ -618,6 +670,10 @@ export class StoryScene extends Phaser.Scene {
     this.waterGrace = 0
     this.glowTimer = 0
     this.glowKind = null
+    this.heartCakeRespawns = []
+    this.runCarrots = 0
+    this.buffAuraGfx = null
+    this.dewFrame = null
     this.poolRipple = null
     this.cartFinishX = null
     this.cartFlagSprite = null
@@ -627,6 +683,7 @@ export class StoryScene extends Phaser.Scene {
     this.lastGround = null
     this.afterEpilogue = null
     this.physics.world.isPaused = false
+    this.physics.world.timeScale = 1
 
     this.style = document.createElement("style")
     this.style.textContent = CSS
@@ -635,6 +692,7 @@ export class StoryScene extends Phaser.Scene {
     const shell = mountDomShell(this, shellHtml(), { keepCanvas: true, rootClass: "bm-story-hud" })
     this.hud = {
       hearts: requireEl(shell.root, "[data-ui=hearts]"),
+      carrots: requireEl(shell.root, "[data-ui=carrots]"),
       gravStat: requireEl(shell.root, "[data-ui=gravStat]"),
       objective: requireEl(shell.root, "[data-ui=objective]"),
       levelName: requireEl(shell.root, "[data-ui=levelName]"),
@@ -834,6 +892,12 @@ export class StoryScene extends Phaser.Scene {
     this.dewVeil.setScrollFactor(0)
     this.dewVeil.setDepth(19)
     this.dewVeil.setVisible(false)
+    this.dewFrame = this.add.rectangle(960, 540, 1904, 1064, 0x8ad8f8, 0)
+    this.dewFrame.setStrokeStyle(10, 0x8ad8f8, 0.72)
+    this.dewFrame.setScrollFactor(0)
+    this.dewFrame.setDepth(19.1)
+    this.dewFrame.setVisible(false)
+    this.buffAuraGfx = this.add.graphics().setDepth(19.2)
     if (look?.fog) {
       this.add
         .rectangle(960, 540, 1920, 1080, hexToNum(palette.fog), 0.16)
@@ -1121,6 +1185,7 @@ export class StoryScene extends Phaser.Scene {
       sprite.setData("editKind", "pickup")
       sprite.setData("editIndex", i)
       sprite.setData("itemId", item.id)
+      this.attachPickupGlint(sprite, item.id)
     }
     this.physics.add.overlap(this.player, this.pickups, (_p, obj) => {
       this.collectPickup(obj as Phaser.GameObjects.Image)
@@ -1421,6 +1486,7 @@ export class StoryScene extends Phaser.Scene {
       pause: () => this.setPaused(true),
     })
     this.syncHearts()
+    this.syncCarrots()
     ;(window as unknown as { __bmStory?: () => Record<string, number | boolean | string> }).__bmStory = () => ({
       x: this.player?.x ?? 0,
       y: this.player?.y ?? 0,
@@ -1441,8 +1507,15 @@ export class StoryScene extends Phaser.Scene {
     })
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       getAudio().stopMusic()
+      if (this.physics?.world) {
+        this.physics.world.timeScale = 1
+      }
       delete (window as unknown as { __bmStory?: unknown }).__bmStory
       this.cleanupInput()
+      this.buffAuraGfx?.destroy()
+      this.buffAuraGfx = null
+      this.dewFrame = null
+      this.heartCakeRespawns = []
       this.dashFx?.destroy()
       this.dashFx = null
       this.han?.destroy()
@@ -1460,34 +1533,73 @@ export class StoryScene extends Phaser.Scene {
     })
   }
 
-  private playSeedPing(x: number, y: number): void {
+  private attachPickupGlint(sprite: Phaser.GameObjects.Image, id: string): void {
+    if (this.editorMode === "build" || id !== "osmanthus_seed") {
+      return
+    }
+    const halo = this.add
+      .circle(sprite.x, sprite.y, 15, 0xffe490, 0.16)
+      .setStrokeStyle(1.8, 0xffe490, 0.72)
+      .setDepth(1.9)
+    let tween: Phaser.Tweens.Tween | null = null
+    if (!this.reducedMotion) {
+      tween = this.tweens.add({
+        targets: halo,
+        scaleX: 1.24,
+        scaleY: 1.24,
+        alpha: 0.35,
+        duration: 900,
+        yoyo: true,
+        repeat: -1,
+        ease: "Sine.easeInOut",
+      })
+    }
+    sprite.once(Phaser.GameObjects.Events.DESTROY, () => {
+      tween?.stop()
+      if (halo.scene) {
+        halo.destroy()
+      }
+    })
+  }
+
+  private pulseHudEl(el: HTMLElement): void {
     if (this.reducedMotion) {
       return
     }
-    const ring = this.add.ellipse(x, y, 22, 22, 0xffe08a, 0.7).setDepth(8)
-    ring.setBlendMode(Phaser.BlendModes.ADD)
-    this.tweens.add({
-      targets: ring,
-      scaleX: 2.4,
-      scaleY: 2.4,
-      alpha: 0,
-      duration: 520,
-      ease: "Sine.easeOut",
-      onComplete: () => {
-        ring.destroy()
-      },
-    })
-    const glint = this.add.ellipse(x, y - 6, 10, 10, 0xfff6d0, 0.9).setDepth(9)
-    this.tweens.add({
-      targets: glint,
-      y: y - 28,
-      alpha: 0,
-      duration: 640,
-      ease: "Sine.easeOut",
-      onComplete: () => {
-        glint.destroy()
-      },
-    })
+    el.classList.remove("bm-hud-pulse")
+    void el.offsetWidth
+    el.classList.add("bm-hud-pulse")
+  }
+
+  private syncCarrots(pulse = false): void {
+    this.hud.carrots.textContent = String(this.runCarrots)
+    this.hud.carrots.setAttribute("aria-label", `${t("hud.carrots")}: ${this.runCarrots}`)
+    if (pulse) {
+      this.pulseHudEl(this.hud.carrots)
+    }
+  }
+
+  private syncGlowVisual(): void {
+    if (!this.lanternGlow) {
+      return
+    }
+    if (this.glowTimer > 0 && isGlowKind(this.glowKind)) {
+      const spec = GLOW_SPECS[this.glowKind]
+      const fade = Math.min(1, this.glowTimer / 0.3)
+      const alpha = this.lanternGlowAlways
+        ? Math.max(0.55, spec.alpha * fade)
+        : spec.alpha * fade
+      this.lanternGlow.setVisible(true)
+      this.lanternGlow.setTint(spec.tint)
+      this.lanternGlow.setAlpha(alpha)
+      this.lanternGlow.setScale(1 + (spec.scale - 1) * fade)
+      return
+    }
+    this.glowKind = null
+    this.lanternGlow.clearTint()
+    this.lanternGlow.setScale(1)
+    this.lanternGlow.setVisible(this.lanternGlowAlways)
+    this.lanternGlow.setAlpha(this.lanternGlowAlways ? 0.55 : 1)
   }
 
   private collectPickup(sprite: Phaser.GameObjects.Image): void {
@@ -1498,56 +1610,119 @@ export class StoryScene extends Phaser.Scene {
     const atX = sprite.x
     const atY = sprite.y
     sprite.destroy()
-    getAudio().playSfx("pickup")
+    getAudio().playSfx(getPickupFeedbackSpec(id).sfx)
+
     if (id === "mooncake" || id === "heart_cake") {
+      const healed = this.health < this.maxHearts
       this.health = Math.min(this.maxHearts, this.health + 1)
       this.syncHearts()
-      if (id === "heart_cake") {
-        this.heartCakeRespawns.push({ id, x: atX, y: atY, at: this.time.now + 9000 })
+      this.pulseHudEl(this.hud.hearts)
+      playPickupFeedback(this, atX, atY, id, {
+        label: healed ? t("hud.pickup.heal") : t("hud.pickup.full"),
+        reducedMotion: this.reducedMotion,
+      })
+      const delay = PICKUP_RESPAWN_DELAY_S[id]
+      if (delay) {
+        this.heartCakeRespawns.push({ id, x: atX, y: atY, remaining: delay })
       }
       return
     }
     if (id === "dew") {
-      this.playerState.dewSlow = 1.2
+      this.playerState.dewSlow = DEW_DURATION_S
+      this.physics.world.timeScale = dewPhysicsTimeScale(this.playerState.dewSlow)
       this.dewVeil?.setVisible(true)
+      this.dewFrame?.setVisible(true)
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.buff.dew"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "osmanthus_blossom") {
       this.playerState.glideCharges += 1
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.pickup.glide_charge"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "lantern" || id === "sparkler") {
-      this.glowTimer = 1.6
+      this.glowTimer = GLOW_DURATION_S
       this.glowKind = id
-      this.lanternGlow?.setVisible(true)
+      this.syncGlowVisual()
+      playPickupFeedback(this, atX, atY, id, {
+        label: t(`hud.buff.${id}`),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     // Buff pickups come back so a fall never strands a gap that needs one.
     if (id === "star_grit") {
-      this.playerState.jumpBoost = 2.5
-      this.heartCakeRespawns.push({ id, x: atX, y: atY, at: this.time.now + 5000 })
+      this.playerState.jumpBoost = JUMP_BOOST_DURATION_S
+      this.heartCakeRespawns.push({
+        id,
+        x: atX,
+        y: atY,
+        remaining: PICKUP_RESPAWN_DELAY_S.star_grit ?? 5,
+      })
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.buff.star_grit"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "elixir_crumb") {
-      this.playerState.slowFall = 2.5
-      this.heartCakeRespawns.push({ id, x: atX, y: atY, at: this.time.now + 5000 })
+      this.playerState.slowFall = SLOW_FALL_DURATION_S
+      this.heartCakeRespawns.push({
+        id,
+        x: atX,
+        y: atY,
+        remaining: PICKUP_RESPAWN_DELAY_S.elixir_crumb ?? 5,
+      })
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.buff.elixir_crumb"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "well_silver") {
-      this.glowTimer = 1.6
+      this.glowTimer = GLOW_DURATION_S
       this.glowKind = "well_silver"
-      this.lanternGlow?.setVisible(true)
+      this.syncGlowVisual()
       this.revealWellLight(atX, atY, 460)
-      this.heartCakeRespawns.push({ id, x: atX, y: atY, at: this.time.now + 5000 })
+      this.heartCakeRespawns.push({
+        id,
+        x: atX,
+        y: atY,
+        remaining: PICKUP_RESPAWN_DELAY_S.well_silver ?? 5,
+      })
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.buff.well_silver"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "glide") {
       this.playerState.glide = true
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.pickup.glide"),
+        reducedMotion: this.reducedMotion,
+      })
+      this.syncItemTray()
       return
     }
     if (id === "osmanthus_seed") {
-      this.playSeedPing(atX, atY)
       if (this.editorMode) {
+        playPickupFeedback(this, atX, atY, id, {
+          label: t("hud.pickup.seed", { n: 1, total: KEEPSAKE_TOTAL }),
+          reducedMotion: this.reducedMotion,
+        })
         return
       }
       const save = getSave()
@@ -1559,6 +1734,10 @@ export class StoryScene extends Phaser.Scene {
         save.progress.story.keepsakes.push(this.level.id)
       }
       const n = save.progress.story.keepsakes.length
+      playPickupFeedback(this, atX, atY, id, {
+        label: t("hud.pickup.seed", { n, total: KEEPSAKE_TOTAL }),
+        reducedMotion: this.reducedMotion,
+      })
       this.hud.ticker.show(t("story.seed.count", { n, total: KEEPSAKE_TOTAL }))
       if (fresh && n === 1) {
         this.hud.ticker.show(t("story.seed.blossom"))
@@ -1575,6 +1754,12 @@ export class StoryScene extends Phaser.Scene {
     if (id !== "carrot") {
       return
     }
+    this.runCarrots += 1
+    this.syncCarrots(true)
+    playPickupFeedback(this, atX, atY, "carrot", {
+      label: t("hud.pickup.carrot"),
+      reducedMotion: this.reducedMotion,
+    })
     if (this.editorMode) {
       return
     }
@@ -1583,27 +1768,44 @@ export class StoryScene extends Phaser.Scene {
     void persistSave()
   }
 
-  private tickHeartCakeRespawns(): void {
+  private spawnRespawnedPickup(spot: { id: string; x: number; y: number }): void {
+    const look = getItemLook(spot.id)
+    const sprite = this.add.image(spot.x, spot.y, look.texture).setDepth(2)
+    this.physics.add.existing(sprite, true)
+    this.pickups.add(sprite)
+    sprite.setData("itemId", spot.id)
+    if (!this.reducedMotion) {
+      sprite.setScale(0.4).setAlpha(0.5)
+      this.tweens.add({
+        targets: sprite,
+        scaleX: 1,
+        scaleY: 1,
+        alpha: 1,
+        duration: 240,
+        ease: "Back.easeOut",
+      })
+    }
+  }
+
+  private tickHeartCakeRespawns(dt: number): void {
     if (this.heartCakeRespawns.length === 0 || this.editorMode === "build") {
       return
     }
-    const now = this.time.now
-    const due: { id: string; x: number; y: number }[] = []
-    const pending: { id: string; x: number; y: number; at: number }[] = []
-    for (const row of this.heartCakeRespawns) {
-      if (row.at <= now) {
-        due.push({ id: row.id, x: row.x, y: row.y })
-      } else {
-        pending.push(row)
-      }
-    }
+    const { due, pending } = tickPickupRespawnQueue(this.heartCakeRespawns, dt)
     this.heartCakeRespawns = pending
     for (const spot of due) {
-      const look = getItemLook(spot.id)
-      const sprite = this.add.image(spot.x, spot.y, look.texture).setDepth(2)
-      this.physics.add.existing(sprite, true)
-      this.pickups.add(sprite)
-      sprite.setData("itemId", spot.id)
+      this.spawnRespawnedPickup(spot)
+    }
+  }
+
+  private flushPickupRespawns(): void {
+    if (this.heartCakeRespawns.length === 0) {
+      return
+    }
+    const pending = this.heartCakeRespawns
+    this.heartCakeRespawns = []
+    for (const spot of pending) {
+      this.spawnRespawnedPickup(spot)
     }
   }
 
@@ -1951,6 +2153,7 @@ export class StoryScene extends Phaser.Scene {
     this.player.setVelocity(0, 0)
     if (this.physics.world) {
       this.physics.world.isPaused = true
+      this.physics.world.timeScale = 1
     }
     this.hud.title.textContent = t("story.dead.title")
     this.hud.message.textContent = message
@@ -1982,6 +2185,7 @@ export class StoryScene extends Phaser.Scene {
   private respawn(): void {
     if (this.physics.world) {
       this.physics.world.isPaused = false
+      this.physics.world.timeScale = 1
     }
     const point = this.checkpoint ?? this.level.playerSpawn
     this.player.setPosition(point.x, point.y)
@@ -1991,6 +2195,15 @@ export class StoryScene extends Phaser.Scene {
     this.invuln = 1.2
     this.syncHearts()
     this.player.clearTint()
+    resetPlayerBuffsOnRespawn(this.playerState)
+    this.dewVeil?.setVisible(false)
+    this.dewFrame?.setVisible(false)
+    this.glowTimer = 0
+    this.glowKind = null
+    this.syncGlowVisual()
+    this.buffAuraGfx?.clear()
+    this.flushPickupRespawns()
+    this.syncItemTray()
     this.breaks?.restore()
     resetDrops(this.drops)
     this.runMs = 0
@@ -2473,29 +2686,49 @@ export class StoryScene extends Phaser.Scene {
   private syncItemTray(): void {
     const buffs: TrayBuff[] = []
     if (this.han && this.han.warmth > 0) {
-      buffs.push({ id: "mooncake", remaining: this.han.warmth, duration: HAN_WARMTH })
+      buffs.push({ id: "mooncake", name: t("hud.buff.warmth"), remaining: this.han.warmth, duration: HAN_WARMTH })
     }
     if (this.stillFight && this.stillFight.warmth > 0) {
-      buffs.push({ id: "mooncake", remaining: this.stillFight.warmth, duration: STILL_WARMTH })
+      buffs.push({ id: "mooncake", name: t("hud.buff.warmth"), remaining: this.stillFight.warmth, duration: STILL_WARMTH })
     }
     if (this.playerState.jumpBoost > 0) {
-      buffs.push({ id: "star_grit", remaining: this.playerState.jumpBoost, duration: 2.5 })
+      buffs.push({
+        id: "star_grit",
+        name: t("hud.buff.star_grit"),
+        remaining: this.playerState.jumpBoost,
+        duration: JUMP_BOOST_DURATION_S,
+      })
     }
     if (this.playerState.slowFall > 0) {
-      buffs.push({ id: "elixir_crumb", remaining: this.playerState.slowFall, duration: 2.5 })
+      buffs.push({
+        id: "elixir_crumb",
+        name: t("hud.buff.elixir_crumb"),
+        remaining: this.playerState.slowFall,
+        duration: SLOW_FALL_DURATION_S,
+      })
     }
     if (this.playerState.dewSlow > 0) {
-      buffs.push({ id: "dew", remaining: this.playerState.dewSlow, duration: 1.2 })
+      buffs.push({
+        id: "dew",
+        name: t("hud.buff.dew"),
+        remaining: this.playerState.dewSlow,
+        duration: DEW_DURATION_S,
+      })
     }
-    if (this.glowTimer > 0 && (this.glowKind === "well_silver" || this.glowKind === "lantern" || this.glowKind === "sparkler")) {
-      buffs.push({ id: this.glowKind, remaining: this.glowTimer, duration: 1.6 })
+    if (this.glowTimer > 0 && isGlowKind(this.glowKind)) {
+      buffs.push({
+        id: this.glowKind,
+        name: t(`hud.buff.${this.glowKind}`),
+        remaining: this.glowTimer,
+        duration: GLOW_DURATION_S,
+      })
     }
     if (this.playerState.glideCharges > 0) {
       buffs.push({
         id: "osmanthus_blossom",
         remaining: this.playerState.glideCharges,
         duration: this.playerState.glideCharges,
-        label: this.playerState.glideCharges > 1 ? String(this.playerState.glideCharges) : t("hud.glide.on"),
+        label: blossomTrayLabel(this.playerState.glideCharges, this.playerState.glide, t),
       })
     }
     if (this.playerState.glide) {
@@ -2568,6 +2801,13 @@ export class StoryScene extends Phaser.Scene {
         this.hud.objective.textContent = t("story.exit.portal")
         this.syncBossHits()
         getAudio().playMusic("moon")
+      },
+      onEatCake: (cx, cy) => {
+        playPickupFeedback(this, cx, cy, "boss_mooncake", {
+          label: t("hud.buff.warmth"),
+          reducedMotion: this.reducedMotion,
+        })
+        this.syncItemTray()
       },
     })
     const primary = this.stillFight.primarySprite
@@ -2722,6 +2962,13 @@ export class StoryScene extends Phaser.Scene {
         courtRight: this.hanCourtRight,
         onBeamHurt: (info) => {
           this.breaks?.hurtRay(info.ox, info.oy, info.ux, info.uy, info.len, info.dt, "beam")
+        },
+        onEatCake: (cx, cy) => {
+          playPickupFeedback(this, cx, cy, "boss_mooncake", {
+            label: t("hud.buff.warmth"),
+            reducedMotion: this.reducedMotion,
+          })
+          this.syncItemTray()
         },
       },
     )
@@ -3095,6 +3342,10 @@ export class StoryScene extends Phaser.Scene {
     this.finalePhase = null
     this.player.setVelocity(0, 0)
     this.physics.world.isPaused = true
+    this.physics.world.timeScale = 1
+    this.dewVeil?.setVisible(false)
+    this.dewFrame?.setVisible(false)
+    this.buffAuraGfx?.clear()
     const runMs = this.runMs
     if (!this.editorMode) {
       try {
@@ -3281,6 +3532,10 @@ export class StoryScene extends Phaser.Scene {
     }
     this.player.setVelocity(0, 0)
     this.physics.world.isPaused = true
+    this.physics.world.timeScale = 1
+    this.dewVeil?.setVisible(false)
+    this.dewFrame?.setVisible(false)
+    this.buffAuraGfx?.clear()
     this.hud.controlsFloat.hidden = true
     this.hud.pausePanel.hidden = true
 
@@ -3339,15 +3594,19 @@ export class StoryScene extends Phaser.Scene {
       return
     }
     const rawDt = delta / 1000
-    const dt = this.playerState.dewSlow > 0 ? rawDt * 0.45 : rawDt
+    const dewActive = this.playerState.dewSlow > 0
+    const dt = dewActive ? rawDt * 0.45 : rawDt
+    this.physics.world.timeScale = dewPhysicsTimeScale(this.playerState.dewSlow)
     const input = getInput().snapshot()
     if (this.editorMode !== "build") {
       this.hud.ticker.tick(rawDt, this.reducedMotion, input.confirmPressed)
     }
-    if (this.dewVeil) {
-      this.dewVeil.setVisible(this.playerState.dewSlow > 0)
-    }
+    this.dewVeil?.setVisible(dewActive)
+    this.dewFrame?.setVisible(dewActive)
     this.playerState.dewSlow = Math.max(0, this.playerState.dewSlow - rawDt)
+    if (this.playerState.dewSlow <= 0) {
+      this.physics.world.timeScale = 1
+    }
     this.applyStairGravity()
     this.syncRunStats()
     if (!this.editorMode) {
@@ -3376,7 +3635,7 @@ export class StoryScene extends Phaser.Scene {
     this.waterGrace = Math.max(0, this.waterGrace - dt * 0.5)
     this.tickHanCourt()
     this.updateBoss(dt)
-    this.tickHeartCakeRespawns()
+    this.tickHeartCakeRespawns(dt)
     this.syncItemTray()
     this.han?.tryEatCake()
     this.tickHanMoon()
@@ -3448,12 +3707,25 @@ export class StoryScene extends Phaser.Scene {
     }
     if (this.glowTimer > 0) {
       this.glowTimer = Math.max(0, this.glowTimer - dt)
-      if (this.glowTimer <= 0 && this.lanternGlow && !this.lanternGlowAlways) {
-        this.lanternGlow.setVisible(false)
-      }
+      this.syncGlowVisual()
     }
     if (this.lanternGlow && (this.lanternGlowAlways || this.lanternGlow.visible || this.glowTimer > 0)) {
       this.lanternGlow.setPosition(this.player.x, this.player.y)
+    }
+    if (this.buffAuraGfx) {
+      paintActiveBuffAura(
+        this.buffAuraGfx,
+        this.player.x,
+        this.player.y,
+        {
+          jumpBoost: this.playerState.jumpBoost,
+          slowFall: this.playerState.slowFall,
+          glowTimer: this.glowTimer,
+          glowKind: this.glowKind,
+        },
+        this.time.now,
+        this.reducedMotion,
+      )
     }
   }
 }

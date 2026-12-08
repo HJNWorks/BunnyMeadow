@@ -6,6 +6,18 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Story Mode collectible effects and feedback: `dew` now slows Arcade Physics (`world.timeScale`)
+  alongside scene timers; death respawn clears expired timed buffs and in-flight glide spend
+  without losing permanent `glide` or unused `osmanthus_blossom` charges, and immediately
+  restores pending respawning buffs; pending buff respawns clear cleanly on station switch/restart;
+  `lantern` and `sparkler` visibly boost glow on always-lit lantern stations; `well_silver` tints
+  silver; `StillFight` preserves Mei's hurt flash and boss fights clear warmth tints on teardown;
+  `KEEPSAKE_TOTAL` matches all 16 shipped `osmanthus_seed` stations; Story HUD adds a pulsing
+  carrot counter, contrast-safe pickup pops/floating labels on light and dark skies, distinct
+  category pickup tones, and labeled in-place `ItemTray` buff chips.
+
 ### Added
 
 - Han's moon (I12). After Han settles, his moon drifts to rest above the court, the four

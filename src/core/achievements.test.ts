@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest"
 import de from "../data/i18n/de.json"
 import en from "../data/i18n/en.json"
 import zh from "../data/i18n/zh.json"
+import { ChunkAssembler } from "../systems/ChunkAssembler"
+import { listStoryLevels } from "../modes/story/levels"
 import { earnedFromSave, earnsPerfectHearts, KEEPSAKE_TOTAL, listAchievements } from "./achievements"
 import { createDefaultSave } from "./save"
 
@@ -50,5 +52,13 @@ describe("achievements", () => {
     [{ world: 0, stumbled: false, invincible: false }, false],
   ])("Soft Landing for %o is %s", (run, expected) => {
     expect(earnsPerfectHearts(run)).toBe(expected)
+  })
+
+  it("matches KEEPSAKE_TOTAL to shipped story stations with an osmanthus_seed", () => {
+    const assembler = new ChunkAssembler()
+    const stationsWithSeed = listStoryLevels().filter((level) =>
+      assembler.assemble(level.chunks).items.some((item) => item.id === "osmanthus_seed"),
+    )
+    expect(KEEPSAKE_TOTAL).toBe(stationsWithSeed.length)
   })
 })
