@@ -8,7 +8,8 @@ import { addPantryCarrots } from "../../core/unlocks"
 import { mountDomShell, requireEl, type DomShellHandle } from "../../ui/DomShell"
 import { attachPlayfieldFrame, measureChromeInsets } from "../../ui/playfieldFrame"
 import { equippedDashDef, PhaserDashFx } from "../../fx/dash"
-import { ITEM_TRAY_CSS, bindItemTray, renderItemTray } from "../../ui/ItemTray"
+import { ITEM_TRAY_CSS, bindItemTray, renderItemTray, type TrayBuff } from "../../ui/ItemTray"
+import { blossomTrayLabel } from "../story/shared/pickupRules"
 import { ENDLESS_CHUNKS } from "../../systems/ChunkAssembler"
 import { t } from "../../core/i18n"
 import { getAudio, musicIdForEnv } from "../../core/audio"
@@ -702,10 +703,23 @@ export class EndlessScene extends Phaser.Scene {
     renderItemTray(this.hud.itemTray, this.trayBuffs())
   }
 
-  private trayBuffs(): { id: string; remaining: number; duration: number }[] {
-    const buffs: { id: string; remaining: number; duration: number }[] = []
+  private trayBuffs(): TrayBuff[] {
+    const buffs: TrayBuff[] = []
     if (this.glowTimer > 0) {
-      buffs.push({ id: "lantern", remaining: this.glowTimer, duration: LANTERN_GLOW_S })
+      buffs.push({
+        id: "lantern",
+        name: t("hud.buff.lantern"),
+        remaining: this.glowTimer,
+        duration: LANTERN_GLOW_S,
+      })
+    }
+    if (this.playerState.glideCharges > 0) {
+      buffs.push({
+        id: "osmanthus_blossom",
+        remaining: this.playerState.glideCharges,
+        duration: this.playerState.glideCharges,
+        label: blossomTrayLabel(this.playerState.glideCharges, this.playerState.glide, t),
+      })
     }
     return buffs
   }

@@ -5,7 +5,7 @@ import { allMeadowMapsUnlocked } from "./unlocks"
 
 export type AchievementDef = { id: string; name: string; description: string; planned?: boolean }
 
-export const KEEPSAKE_TOTAL = 15
+export const KEEPSAKE_TOTAL = 16
 
 const CLEARED_BY: Record<string, string> = {
   WORLD1_CLEAR: "w1_3_cart_chase",

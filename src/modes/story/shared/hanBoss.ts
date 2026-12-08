@@ -99,6 +99,7 @@ export type HanFightOpts = {
     uy: number
     len: number
   }) => void
+  onEatCake?: (x: number, y: number) => void
 }
 
 export class HanFight {
@@ -142,6 +143,7 @@ export class HanFight {
   private platforms: Phaser.Physics.Arcade.StaticGroup
   private clipExtras: Phaser.GameObjects.GameObject[]
   private onBeamHurt?: HanFightOpts["onBeamHurt"]
+  private onEatCake?: HanFightOpts["onEatCake"]
   private settlePhase: SettlePhase = "none"
   private settleT = 0
   private settleX = 0
@@ -170,6 +172,7 @@ export class HanFight {
     this.platforms = opts.platforms
     this.clipExtras = opts.clipExtras ?? []
     this.onBeamHurt = opts.onBeamHurt
+    this.onEatCake = opts.onEatCake
     this.aimX = x
     this.aimY = y
     ensureScorch(scene)
@@ -235,6 +238,9 @@ export class HanFight {
     this.moon = null
     this.drop(this.cake)
     this.cake = null
+    if (this.player?.active && this.player.tintTopLeft === 0xffe6a8) {
+      this.player.clearTint()
+    }
     if (this.projectiles?.scene) {
       this.projectiles.getChildren().slice().forEach((obj) => {
         const shot = obj as Phaser.Physics.Arcade.Image
@@ -305,11 +311,14 @@ export class HanFight {
     if (Math.abs(this.player.x - this.cake.x) > 40 || Math.abs(this.player.y - this.cake.y) > 56) {
       return
     }
+    const cx = this.cake.x
+    const cy = this.cake.y
     this.cake.destroy()
     this.cake = null
     this.warmth = HAN_WARMTH
     this.cakeCd = 1.35
-    getAudio().playSfx("pickup")
+    getAudio().playSfx("pickup_buff")
+    this.onEatCake?.(cx, cy)
   }
 
   tryDashHit(dashTime: number): "hit" | "hurt" | "none" {

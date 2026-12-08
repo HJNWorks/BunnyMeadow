@@ -39,6 +39,10 @@ const SFX: Record<string, SfxSpec> = {
   jump: { f0: 480, f1: 320, dur: 0.09, type: "square", vol: 0.11 },
   dash: { f0: 220, f1: 90, dur: 0.12, type: "sawtooth", vol: 0.1 },
   pickup: { f0: 660, f1: 990, dur: 0.12, type: "sine", vol: 0.13 },
+  pickup_heal: { f0: 523, f1: 784, dur: 0.18, type: "triangle", vol: 0.14 },
+  pickup_buff: { f0: 587, f1: 1175, dur: 0.15, type: "sine", vol: 0.13 },
+  pickup_glow: { f0: 740, f1: 1109, dur: 0.16, type: "triangle", vol: 0.12 },
+  pickup_seed: { f0: 587, f1: 880, dur: 0.22, type: "sine", vol: 0.14 },
   hurt: { f0: 240, f1: 90, dur: 0.16, type: "sawtooth", vol: 0.15 },
   heart: { f0: 150, f1: 70, dur: 0.22, type: "triangle", vol: 0.18 },
   mist: { f0: 90, f1: 40, dur: 0.55, type: "sawtooth", vol: 0.2 },
@@ -146,7 +150,13 @@ export class AudioBus {
     if (!spec || !this.ctx || !this.sfxGain) {
       return
     }
-    this.beep(spec.f0, spec.f1, spec.dur, spec.type, this.sfxGain, spec.vol, this.ctx.currentTime)
+    const now = this.ctx.currentTime
+    this.beep(spec.f0, spec.f1, spec.dur, spec.type, this.sfxGain, spec.vol, now)
+    if (id === "pickup_seed") {
+      this.beep(880, 1175, 0.24, "triangle", this.sfxGain, spec.vol * 0.9, now + 0.11)
+    } else if (id === "pickup_heal") {
+      this.beep(659, 988, 0.16, "sine", this.sfxGain, spec.vol * 0.8, now + 0.07)
+    }
   }
 
   playMusic(id: string): void {

@@ -162,7 +162,7 @@ festival ash. Han still has no fireballs.
 | Field | Value |
 | --- | --- |
 | Category | keepsake |
-| Status | live (fifteen stations) |
+| Status | live (sixteen stations: 15 Chapter 1 + Far Silver `ch2_silver_2_steps`) |
 | Effect | Increments `progress.story.keepsakes`. Unlocks Customize flecks (blossom at 1, osmanthus at 8) and achievements. No hop power |
 | Duration | permanent collectible. Never respawns |
 | Home biomes | one hidden spawn per playable Chapter 1 station |
