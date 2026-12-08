@@ -551,16 +551,11 @@ export function checkMoverAndRideSweeps(assembled) {
           { x: tx - 16, y: ty - rh / 2 - 26, w: 32, h: 26 },
         ]
 
+        // Tiger ride renders at depth 4 and Mei at depth 5 (StoryScene.ts), in front of all
+        // non-solid decor (depth <= 3 in spawnDecor.ts), so only solid geometry and movers can
+        // block or knock Mei off a tiger ride.
         const testList = [
           ...allStaticGeometry.map((o, idx) => ({ ...o, key: `geom:${idx}`, label: `${o.kind}@(${o.x},${o.y})` })),
-          ...fgDecor.map((d, idx) => ({
-            x: d.worldX,
-            y: d.worldY,
-            w: d.w,
-            h: d.h,
-            key: `decor:${idx}`,
-            label: `${d.kind}@(${d.worldX},${d.worldY})`,
-          })),
           ...moverSweeps.map((ms, idx) => ({ ...ms, key: `mover:${idx}`, label: `${ms.kind}@(${ms.x},${ms.y})` })),
         ]
 
@@ -591,7 +586,7 @@ export function checkMoverAndRideSweeps(assembled) {
  * `story_pool` texture is 80x36 (POOL_CONTACT is 74x30), normally seated at dy = floorY - mp.y in [10, 44].
  */
 export function checkMoonPools(assembled) {
-  const { platforms, movers, authoredDecor, moonPools } = assembled
+  const { def, platforms, movers, authoredDecor, moonPools } = assembled
   const solidSupports = [
     ...platforms
       .filter((p) => p.asset !== "reed" && !p.break)
@@ -633,6 +628,12 @@ export function checkMoonPools(assembled) {
         })
       }
     }
+
+    // StoryScene.ts skips spawning `story_pool` checkpoint sprites when `noCheckpoint: true`
+    // (e.g. Still Silver uses `moonPools[0]` only as a logical anchor for its floating depth-4
+    // victory portal above a ceremonial `bowl`). Still enforce solid ground above, but only
+    // check `story_pool` overlap against foreground decor when a checkpoint sprite spawns.
+    if (def?.noCheckpoint) continue
 
     // Check overlap with foreground decor directly under/behind the pool sprite down to its floor support
     const poolTop = mp.y - 15

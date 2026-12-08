@@ -17,7 +17,7 @@
   "moonPool": {
     "chunk": 2,
     "x": 170,
-    "y": 840,
+    "y": 820,
     "line": "Cakes keep the time. Pound, do not cook."
   },
   "exit": {
@@ -34,7 +34,7 @@
     {
       "chunk": 2,
       "x": 170,
-      "y": 840,
+      "y": 820,
       "line": "Cakes keep the time. Pound, do not cook."
     }
   ]

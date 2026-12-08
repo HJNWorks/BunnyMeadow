@@ -43,13 +43,13 @@
   ],
   "decor": [
     {
-      "kind": "crater",
-      "x": 700,
-      "y": 540,
-      "w": 300,
-      "h": 140,
+      "kind": "rim",
+      "x": 770,
+      "y": 560,
+      "w": 180,
+      "h": 24,
       "rotation": 0,
-      "asset": "crater"
+      "asset": "rim"
     },
     {
       "kind": "crater",

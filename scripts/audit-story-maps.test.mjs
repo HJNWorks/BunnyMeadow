@@ -430,6 +430,31 @@ describe("Check 5: mover sweeps and ride paths (moverSweep, rideBlocked)", () =>
     const good = makeCleanFixture({ def: { ride } })
     expect(good.audit.rideBlockedCount).toBe(0)
     expect(good.standard.pass).toBe(true)
+
+    // Non-solid decor (depth <= 3) standing behind the tiger ride (depth 4) does not block Mei
+    const rideBehindDecor = makeCleanFixture({
+      def: {
+        ride: {
+          w: 118,
+          h: 44,
+          speed: 130,
+          waypoints: [
+            { chunk: 0, x: 140, y: 840 },
+            { chunk: 0, x: 420, y: 840 },
+          ],
+        },
+      },
+      c0: {
+        decor: [
+          { kind: "lantern", x: 120, y: 852, w: 28, h: 48, asset: "lantern" },
+          { kind: "hedge", x: 310, y: 820, w: 36, h: 80, asset: "hedge" }, // tiger passes in front of hedge
+          { kind: "lantern", x: 740, y: 752, w: 28, h: 48, asset: "lantern" },
+          { kind: "rack", x: 890, y: 704, w: 64, h: 96, asset: "rack" },
+        ],
+      },
+    })
+    expect(rideBehindDecor.audit.rideBlockedCount).toBe(0)
+    expect(rideBehindDecor.standard.pass).toBe(true)
   })
 })
 
@@ -466,6 +491,29 @@ describe("Check 6: Moon Pool placement (poolPlacement)", () => {
     })
     expect(good.audit.poolPlacementCount).toBe(0)
     expect(good.standard.pass).toBe(true)
+
+    // When noCheckpoint: true, StoryScene.ts does not spawn a ground story_pool sprite
+    // (e.g. Still Silver uses moonPools[0] only as a floating portal anchor over a ceremonial bowl).
+    // Decor beneath the anchor is allowed, while floating/sunk anchors still fail.
+    const portalOverBowl = makeCleanFixture({
+      def: { noCheckpoint: true, moonPools: [{ chunk: 0, x: 240, y: 868 }] },
+      c0: {
+        decor: [
+          { kind: "lantern", x: 120, y: 852, w: 28, h: 48, asset: "lantern" },
+          { kind: "bowl", x: 180, y: 872, w: 120, h: 28, asset: "bowl" },
+          { kind: "lantern", x: 740, y: 752, w: 28, h: 48, asset: "lantern" },
+          { kind: "rack", x: 890, y: 704, w: 64, h: 96, asset: "rack" },
+        ],
+      },
+    })
+    expect(portalOverBowl.audit.poolPlacementCount).toBe(0)
+    expect(portalOverBowl.standard.pass).toBe(true)
+
+    const floatingPortalAnchor = makeCleanFixture({
+      def: { noCheckpoint: true, moonPools: [{ chunk: 0, x: 240, y: 800 }] },
+    })
+    expect(floatingPortalAnchor.audit.poolPlacementCount).toBe(1)
+    expect(floatingPortalAnchor.standard.fails).toContain("poolPlacement:1")
   })
 })
 
