@@ -21,6 +21,8 @@ jobs:
         run: npm ci
       - name: Build gate
         run: npm run build
+      - name: Story map audit
+        run: npm run audit:story:check
 
   smoke:
     runs-on: ubuntu-latest
