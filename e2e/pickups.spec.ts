@@ -35,20 +35,23 @@ type StoryInspect = {
   add: { image: (x: number, y: number, key: string) => { setDepth: (d: number) => { setData: (k: string, v: unknown) => void } } }
 }
 
-async function spawnAndCollect(page: Page, id: string): Promise<void> {
-  await page.evaluate((itemId) => {
-    const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as StoryInspect & {
-      textures: { exists: (k: string) => boolean }
-      physics: { add: { existing: (o: unknown, s: boolean) => void } }
-      pickups: { add: (o: unknown) => void }
-    }
-    const tex = story.textures.exists(`story_item_${itemId}`) ? `story_item_${itemId}` : "story_item_carrot"
-    const sp = story.add.image(story.player.x, story.player.y, tex).setDepth(2)
-    story.physics.add.existing(sp, true)
-    story.pickups.add(sp)
-    sp.setData("itemId", itemId)
-    story.collectPickup(sp)
-  }, id)
+async function spawnAndCollect(page: Page, id: string, offsetX = 0): Promise<void> {
+  await page.evaluate(
+    ([itemId, dx]) => {
+      const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as StoryInspect & {
+        textures: { exists: (k: string) => boolean }
+        physics: { add: { existing: (o: unknown, s: boolean) => void } }
+        pickups: { add: (o: unknown) => void }
+      }
+      const tex = story.textures.exists(`story_item_${itemId}`) ? `story_item_${itemId}` : "story_item_carrot"
+      const sp = story.add.image(story.player.x + dx, story.player.y, tex).setDepth(2)
+      story.physics.add.existing(sp, true)
+      story.pickups.add(sp)
+      sp.setData("itemId", itemId)
+      story.collectPickup(sp)
+    },
+    [id, offsetX] as const,
+  )
 }
 
 test("dew slows physics timeScale to 0.45 and restores 1.0 on expiry and respawn", async ({ game }) => {
@@ -93,8 +96,9 @@ test("respawn clears timed buffs, preserves glide and unused blossom charges, an
   await startScene(game, "Story", { levelId: "ch2_dust_1_rims" })
   await game.waitForTimeout(400)
 
-  await spawnAndCollect(game, "star_grit")
-  await spawnAndCollect(game, "elixir_crumb")
+  // Place respawning buffs away from playerSpawn so flushing them on respawn does not overlap Mei.
+  await spawnAndCollect(game, "star_grit", 240)
+  await spawnAndCollect(game, "elixir_crumb", 280)
   await spawnAndCollect(game, "osmanthus_blossom")
   await spawnAndCollect(game, "glide")
 
@@ -103,7 +107,7 @@ test("respawn clears timed buffs, preserves glide and unused blossom charges, an
     s.playerState.usedGlideCharge = true
     s.respawn()
   })
-  await game.waitForTimeout(120)
+  await game.waitForTimeout(160)
 
   const state = await game.evaluate(() => {
     const s = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as StoryInspect
