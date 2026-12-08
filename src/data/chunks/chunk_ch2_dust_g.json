@@ -71,13 +71,13 @@
       "asset": "crater"
     },
     {
-      "kind": "crater",
-      "x": 480,
-      "y": 640,
-      "w": 80,
-      "h": 90,
+      "kind": "rim",
+      "x": 565,
+      "y": 628,
+      "w": 110,
+      "h": 24,
       "rotation": 0,
-      "asset": "crater"
+      "asset": "rim"
     },
     {
       "kind": "rim",
