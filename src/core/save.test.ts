@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest"
 import type { Platform } from "./platform"
-import { createDefaultSave } from "./save"
+import { createDefaultSave, migrateSave } from "./save"
 
 const data = new Map<string, string>()
 const full = { on: false }
@@ -107,5 +107,21 @@ describe("loading a save", () => {
     const session = await boot()
     expect(session.getSave().progress.achievements).toEqual(expect.arrayContaining(["PANTRY_5", "ALL_MAPS"]))
     expect(unlocked).toContain("PANTRY_5")
+  })
+})
+
+describe("global board fields", () => {
+  it("start with sharing off and no id", () => {
+    const save = createDefaultSave(0)
+    expect(save.settings.shareTimes).toBe(false)
+    expect(save.player.boardId).toBe("")
+  })
+
+  it("keep good values and drop broken ones", () => {
+    const id = "c".repeat(32)
+    const kept = migrateSave({ version: 1, settings: { shareTimes: true }, player: { boardId: id, boardName: 37 } })
+    expect([kept.settings.shareTimes, kept.player.boardId, kept.player.boardName]).toEqual([true, id, 37])
+    const fixed = migrateSave({ version: 1, settings: { shareTimes: "yes" }, player: { boardId: "me", boardName: 999 } })
+    expect([fixed.settings.shareTimes, fixed.player.boardId, fixed.player.boardName]).toEqual([false, "", 0])
   })
 })
