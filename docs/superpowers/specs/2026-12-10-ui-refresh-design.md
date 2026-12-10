@@ -109,9 +109,12 @@ and a quiet "Saved" line confirms it. Fullscreen moves into Assists.
 
 ### Play bars
 
-One component, `src/ui/playBar.ts`, replaces `.meadow-header` plus `.meadow-bar` in Story and,
-later, the other modes. It floats on the playfield with `position: absolute`, so
-`measureChromeInsets` lets the field use the full height. The phone layout in
+One component, `src/ui/playBar.ts`, turns `.meadow-header` plus `.meadow-bar` into one slim row
+in Story and, later, the other modes. Built in PR 6, it differs from D7 in two ways. The bar
+stays above the playfield instead of floating on it, because a floating bar hides the top of
+the level and the contrast test samples that area. One 50 px row still gives the field 90% of a
+900 px screen. The goal also stays in the bar, cut with an ellipsis when long, instead of a 5 s
+toast, so a player never loses it. Pause shows it in full. The phone layout in
 `TouchControls.ts` keeps its compact form and reads the same tokens.
 
 ## Pull requests

@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { PLAY_BAR_CSS, playIconButton, setPlayIcon } from "../../ui/playBar"
 import { ChunkAssembler, type AssembledRect } from "../../systems/ChunkAssembler"
 import { getStoryLevel, poolsOf, type StoryLevelDef } from "./levels"
 import { getStation, worldIdForLevelId } from "./path"
@@ -153,20 +154,22 @@ type RideState = {
 function shellHtml(): string {
   return `
 <div class="bm-shell bm-wide story-shell">
-  <header class="meadow-header">
+  <div class="bm-play-top">
+  <header class="meadow-header bm-play-title">
     <div class="bm-eyebrow" data-ui="worldLabel">${t("mode.story")}</div>
     <h1 data-ui="levelName"></h1>
     <p class="bm-tagline" data-ui="objective"></p>
   </header>
-  <div class="meadow-bar">
+  <div class="meadow-bar bm-play-actions">
     <div class="meadow-bar-main">
-    <div class="story-controls-dock" data-ui="controlsDock" hidden aria-label="${t("common.controls")}"></div>
-    <button type="button" class="bm-btn ghost" data-ui="muteBtn">${t("story.hud.mute")}</button>
-    <button type="button" class="bm-btn" data-ui="pauseBtn">${t("story.hud.pause")}</button>
-    <button type="button" class="bm-btn ghost" data-ui="back">${t("story.hud.back")}</button>
+    ${playIconButton({ icon: "sound", label: t("story.hud.mute"), ui: "muteBtn" })}
+    ${playIconButton({ icon: "pause", label: t("story.hud.pause"), ui: "pauseBtn", solid: true })}
+    ${playIconButton({ icon: "map", label: t("story.hud.back"), ui: "back" })}
     </div>
   </div>
+  </div>
   <div class="bm-playfield-hud" data-ui="playHud">
+    <div class="story-controls-dock" data-ui="controlsDock" hidden aria-label="${t("common.controls")}"></div>
     <div class="bm-play-hearts" aria-label="${t("hud.hearts")}">
       <strong data-ui="hearts">♥ ♥ ♥</strong>
       <div class="bm-play-substats">
@@ -213,6 +216,7 @@ function shellHtml(): string {
   <div class="meadow-overlay" data-ui="pausePanel" hidden>
     <div class="meadow-card">
       <h2>${t("common.pause")}</h2>
+      <p class="story-pause-goal" data-ui="pauseGoal"></p>
       <div class="meadow-pause-actions">
         <button type="button" class="bm-btn warm" data-ui="resume">${t("story.hud.resume")}</button>
         <button type="button" class="bm-btn ghost" data-ui="quit">${t("story.hud.quit")}</button>
@@ -232,8 +236,15 @@ const CSS = `
 }
 .bm-story-hud .bm-shell {
   max-width: none;
-  padding: 12px 20px 0;
+  padding: 10px 20px 0;
   pointer-events: none;
+}
+.bm-playfield-hud .story-controls-dock {
+  position: absolute; left: 16px; bottom: 14px; opacity: 0.9;
+}
+.story-pause-goal { margin: 4px 0 0; color: var(--bm-muted); font-size: 15px; }
+@media (max-height: 500px) {
+  .bm-playfield-hud .story-controls-dock { display: none; }
 }
 .bm-story-hud .meadow-header,
 .bm-story-hud .meadow-bar,
@@ -295,6 +306,7 @@ const CSS = `
 ${CONTROL_COACH_CSS}
 ${ITEM_TRAY_CSS}
 ${STORY_TICKER_CSS}
+${PLAY_BAR_CSS}
 .bm-story-hud .bm-playfield-hud {
   display: none;
 }
@@ -741,7 +753,8 @@ export class StoryScene extends Phaser.Scene {
     const muteBtn = requireEl<HTMLButtonElement>(shell.root, "[data-ui=muteBtn]")
     const syncMute = (): void => {
       const muted = getAudio().isMuted()
-      muteBtn.textContent = muted ? t("story.hud.unmute") : t("story.hud.mute")
+      const label = muted ? t("story.hud.unmute") : t("story.hud.mute")
+      setPlayIcon(muteBtn, muted ? "muted" : "sound", label)
       muteBtn.setAttribute("aria-pressed", muted ? "true" : "false")
     }
     syncMute()
@@ -1979,6 +1992,10 @@ export class StoryScene extends Phaser.Scene {
     }
     this.hud.pausePanel.hidden = !value
     if (value) {
+      const goal = this.hud.pausePanel.querySelector<HTMLElement>("[data-ui=pauseGoal]")
+      if (goal) {
+        goal.textContent = this.hud.objective.textContent ?? ""
+      }
       getInput().clearKeys()
     }
   }

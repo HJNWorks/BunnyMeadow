@@ -11,7 +11,7 @@ then the Pages workflow deploys `main`.
 - [x] PR 3 — Settings
 - [x] PR 4 — Title
 - [x] PR 5 — World Map
-- [ ] PR 6 — Story bar
+- [x] PR 6 — Story bar
 - [ ] PR 7 — other play bars, alias cleanup
 
 ## PR 1 — Tokens, Night theme, fonts (`feat/ui-tokens`)
@@ -54,9 +54,10 @@ then the Pages workflow deploys `main`.
 
 ## PR 6 — Story bar (`feat/ui-story-bar`)
 
-1. `src/ui/playBar.ts` builds the bar. Story uses it. Goal toast 5 s, readable in Pause.
-2. Key chips move to ControlCoach's bottom-left spot. Touch layout keeps its compact form.
-3. e2e: canvas top at most 72 px at 1440×900, bar text at least 4.5:1 in both themes.
+1. `src/ui/playBar.ts` holds the bar styles and icon buttons. Story uses it. The goal stays in the
+   bar, cut with an ellipsis when long, and shows in full in Pause.
+2. Key chips move to the bottom left of the playfield. Touch layout keeps its compact form.
+3. e2e: playfield top at most 72 px at 1440×900, bar text at least 4.5:1 in both themes.
 
 ## PR 7 — Other play bars (`feat/ui-play-bars`)
 

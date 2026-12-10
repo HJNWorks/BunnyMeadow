@@ -239,7 +239,7 @@ const TOUCH_CSS = `
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .bm-story-hud .meadow-bar .bm-btn,
+  .bm-story-hud .meadow-bar .bm-btn:not(.bm-play-icon),
   .bm-endless-hud .endless-bar .bm-btn,
   .bm-jump-hud .jump-bar .bm-btn { padding: 4px 12px; font-size: 13px; min-height: 32px; }
   .bm-story-hud .meadow-bar .bm-btn.ghost { background: var(--bm-glass); }
