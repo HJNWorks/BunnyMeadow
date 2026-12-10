@@ -30,6 +30,7 @@ import {
   type PlayerState,
 } from "../story/shared/playerController"
 import { spawnEnemy, updateEnemies } from "../story/shared/enemyKit"
+import { PLAY_BAR_CSS, playIconButton } from "../../ui/playBar"
 import {
   applyWaterPhysics,
   createMovers,
@@ -76,12 +77,14 @@ function diffLabel(id: DifficultyId): string {
 function hudHtml(): string {
   return `
 <div class="bm-shell bm-wide endless-shell">
-  <div class="meadow-header endless-bar">
-    <span>${t("hud.distance")} <strong data-ui="dist">0 m</strong></span>
-    <span>${t("hud.best")} <strong data-ui="best">0 m</strong></span>
-    <span>${t("hud.hearts")} <strong data-ui="hearts">♥ ♥ ♥</strong></span>
-    <span data-ui="env">${t("env.meadow")}</span>
-    <button type="button" class="bm-btn" data-ui="pauseBtn">${t("common.pause")}</button>
+  <div class="meadow-header endless-bar bm-play-top">
+    <div class="bm-play-stats">
+      <span>${t("hud.distance")} <strong data-ui="dist">0 m</strong></span>
+      <span>${t("hud.best")} <strong data-ui="best">0 m</strong></span>
+      <span>${t("hud.hearts")} <strong data-ui="hearts">♥ ♥ ♥</strong></span>
+      <strong data-ui="env">${t("env.meadow")}</strong>
+    </div>
+    <div class="bm-play-actions">${playIconButton({ icon: "pause", label: t("common.pause"), ui: "pauseBtn", solid: true })}</div>
   </div>
   <div class="bm-item-tray" data-ui="itemTray" hidden></div>
   <div class="endless-hint" data-ui="hint" hidden></div>
@@ -121,34 +124,26 @@ const CSS = `
 .bm-endless-hud .meadow-overlay,
 .bm-endless-hud .meadow-overlay *,
 .bm-endless-hud button { pointer-events: auto; }
-.bm-endless-hud .endless-bar {
-  display: flex; gap: 18px; align-items: center;
-  background: linear-gradient(180deg, #f7f3e8f0, #ebe4d4e6);
-  backdrop-filter: blur(6px);
-  border-radius: 14px; padding: 8px 14px; border: 1px solid #d5dcc4;
-  box-shadow: 0 8px 18px #2a3d2412; font: 15px system-ui, sans-serif; color: #304c39;
-}
-.bm-endless-hud .endless-bar button { margin-left: auto; }
 .bm-endless-hud .endless-hint {
   margin: 10px auto 0; width: max-content; pointer-events: none;
-  background: #2a3d24cc; color: #f4f7e8; padding: 6px 14px; border-radius: 12px;
-  font: 14px system-ui, sans-serif;
+  background: var(--bm-ink); color: var(--bm-surface); padding: 6px 14px; border-radius: 12px;
+  font: 14px var(--bm-font-ui);
 }
 .bm-endless-hud .meadow-overlay {
   position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-  background: #2a3d2455; z-index: 60;
+  background: var(--bm-scrim); z-index: 60;
 }
 .bm-endless-hud .meadow-overlay[hidden] { display: none; }
 .bm-endless-hud .meadow-card {
-  background: #fffaf0; padding: 28px; border-radius: 24px; max-width: 440px; text-align: center;
+  background: var(--bm-surface); color: var(--bm-ink); padding: 28px; border-radius: 24px; max-width: 440px; text-align: center;
 }
 .bm-endless-hud .meadow-pause-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .endless-lobby .endless-board { width: 100%; border-collapse: collapse; margin-top: 8px; }
 .endless-lobby .endless-board th, .endless-lobby .endless-board td {
-  text-align: left; padding: 6px 10px; border-bottom: 1px solid #e3e7d4; font-size: 14px;
+  text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--bm-line); font-size: 14px;
 }
-.endless-lobby .meadow-diff-chip.selected { background: #34583e; color: #fffaf0; }
-` + ITEM_TRAY_CSS
+.endless-lobby .meadow-diff-chip.selected { background: var(--bm-accent); color: var(--bm-on-accent); }
+` + ITEM_TRAY_CSS + PLAY_BAR_CSS
 
 const LANTERN_GLOW_S = 1.6
 

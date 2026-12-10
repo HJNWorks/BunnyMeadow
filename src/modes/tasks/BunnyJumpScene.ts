@@ -38,6 +38,7 @@ import {
   type JumpPadPlan,
 } from "./jumpWorld"
 import { TaskRunner } from "./TaskRunner"
+import { PLAY_BAR_CSS, playIconButton } from "../../ui/playBar"
 
 type PadSprite = Phaser.GameObjects.Image
 
@@ -52,25 +53,9 @@ const HUD_CSS = `
   max-width: none;
   padding: 12px 20px 0;
   pointer-events: none;
-  font: 16px Georgia, serif;
-  color: #304c39;
+  font: 16px var(--bm-font-ui);
+  color: var(--bm-ink);
 }
-.bm-jump-hud .jump-bar {
-  pointer-events: auto;
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  flex-wrap: wrap;
-  background: linear-gradient(180deg, #f7f3e8f0, #ebe4d4e6);
-  backdrop-filter: blur(6px);
-  border-radius: 14px;
-  padding: 8px 14px;
-  border: 1px solid #d5dcc4;
-  box-shadow: 0 8px 18px #2a3d2412;
-}
-.bm-jump-hud .jump-bar strong { font-size: 18px; }
-.bm-jump-hud .jump-bar .bm-btn { pointer-events: auto; margin-left: 0; }
-.bm-jump-hud .jump-bar .bm-btn.ghost { margin-left: auto; }
 .bm-jump-hud .jump-overlay {
   pointer-events: auto;
   position: fixed;
@@ -78,7 +63,7 @@ const HUD_CSS = `
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #34563855;
+  background: var(--bm-scrim);
   z-index: 60;
 }
 .bm-jump-hud .jump-overlay[hidden] { display: none; }
@@ -86,13 +71,13 @@ const HUD_CSS = `
   max-width: 420px;
   margin: 16px;
   text-align: center;
-  background: #fffaf0;
-  color: #3d4934;
+  background: var(--bm-surface);
+  color: var(--bm-ink);
   padding: 28px;
   border-radius: 24px;
 }
-.bm-jump-hud .jump-card h2 { font: 32px Georgia; margin: 0 0 12px; }
-.bm-jump-hud .jump-card p { line-height: 1.55; color: #71816e; }
+.bm-jump-hud .jump-card h2 { font: 32px var(--bm-font-display); margin: 0 0 12px; }
+.bm-jump-hud .jump-card p { line-height: 1.55; color: var(--bm-muted); }
 .bm-jump-hud .jump-card .jump-actions {
   display: flex;
   flex-direction: column;
@@ -102,8 +87,8 @@ const HUD_CSS = `
 .bm-jump-hud .jump-note {
   margin: 10px auto 0;
   width: max-content;
-  background: #fffaf0ee;
-  color: #34583e;
+  background: var(--bm-glass);
+  color: var(--bm-accent);
   padding: 8px 14px;
   border-radius: 12px;
   font-size: 14px;
@@ -574,13 +559,17 @@ export class BunnyJumpScene extends Phaser.Scene {
       this,
       `
       <div class="jump-hud">
-        <div class="jump-bar">
-          <span>${t("hud.hearts")} <strong data-ui="hearts"></strong></span>
-          <span>${t("hud.distance")} <strong data-ui="height">0 m</strong></span>
-          <span>${t("hud.best")} <strong data-ui="best">${save.progress.bunnyJumpBest} m</strong></span>
-          <span>${t("hud.dash")} <strong data-ui="dash">${t("common.ready")}</strong></span>
-          <button type="button" class="bm-btn" data-ui="pause">${t("common.pause")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="back">${t("task.run.back")}</button>
+        <div class="jump-bar bm-play-top">
+          <div class="bm-play-stats">
+            <span>${t("hud.hearts")} <strong data-ui="hearts"></strong></span>
+            <span>${t("hud.distance")} <strong data-ui="height">0 m</strong></span>
+            <span>${t("hud.best")} <strong data-ui="best">${save.progress.bunnyJumpBest} m</strong></span>
+            <span>${t("hud.dash")} <strong data-ui="dash">${t("common.ready")}</strong></span>
+          </div>
+          <div class="bm-play-actions">
+            ${playIconButton({ icon: "pause", label: t("common.pause"), ui: "pause", solid: true })}
+            ${playIconButton({ icon: "back", label: t("task.run.back"), ui: "back" })}
+          </div>
         </div>
         <div class="jump-note" data-ui="note" hidden></div>
         <div class="jump-overlay" data-ui="overlay" hidden>
@@ -605,7 +594,7 @@ export class BunnyJumpScene extends Phaser.Scene {
           </div>
         </div>
       </div>
-      <style>${HUD_CSS}</style>
+      <style>${HUD_CSS}${PLAY_BAR_CSS}</style>
       `,
       { keepCanvas: true, rootClass: "bm-jump-hud" },
     )

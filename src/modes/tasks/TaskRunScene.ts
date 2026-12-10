@@ -4,25 +4,28 @@ import { TaskRunner, type TaskId } from "./TaskRunner"
 import { TaskRuntime } from "./TaskRuntime"
 import { t } from "../../core/i18n"
 import { getAudio } from "../../core/audio"
+import { PLAY_BAR_CSS, playIconButton } from "../../ui/playBar"
 
 function shellHtml(): string {
   return `
 <div class="bm-shell bm-wide meadow-shell task-shell">
-  <header class="meadow-header">
-    <div>
+  <div class="bm-play-top meadow-top">
+    <header class="meadow-header bm-play-title">
       <div class="bm-eyebrow">${t("tasks.select.eyebrow")}</div>
       <h1 data-ui="taskName">${t("mode.tasks")}</h1>
       <p class="bm-tagline">${t("task.run.tagline")}</p>
+    </header>
+    <div class="meadow-bar bm-play-stats">
+      <span>${t("hud.map")} <strong data-ui="mapName">${t("map.meadow_home")}</strong></span>
+      <span>${t("hud.held")} <strong data-ui="score">0 / 0</strong></span>
+      <span>${t("hud.hearts")} <strong data-ui="hearts">♥ ♥ ♥</strong></span>
+      <span>${t("hud.dash")} <strong data-ui="dash">${t("common.ready")}</strong></span>
+      <span data-ui="timerWrap">${t("hud.timer")} <strong data-ui="timer"></strong></span>
     </div>
-  </header>
-  <div class="meadow-bar">
-    <span>${t("hud.map")} <strong data-ui="mapName">${t("map.meadow_home")}</strong></span>
-    <span>${t("hud.held")} <strong data-ui="score">0 / 0</strong></span>
-    <span>${t("hud.hearts")} <strong data-ui="hearts">♥ ♥ ♥</strong></span>
-    <span>${t("hud.dash")} <strong data-ui="dash">${t("common.ready")}</strong></span>
-    <span data-ui="timerWrap">${t("hud.timer")} <strong data-ui="timer"></strong></span>
-    <button type="button" class="bm-btn" data-ui="pause">${t("common.pause")}</button>
-    <button type="button" class="bm-btn ghost" data-ui="back">${t("task.run.back")}</button>
+    <div class="bm-play-actions">
+      ${playIconButton({ icon: "pause", label: t("common.pause"), ui: "pause", solid: true })}
+      ${playIconButton({ icon: "back", label: t("task.run.back"), ui: "back" })}
+    </div>
   </div>
   <div class="meadow-field">
     <canvas data-ui="canvas" width="960" height="540" aria-label="${t("mode.tasks")}"></canvas>
@@ -59,29 +62,23 @@ function shellHtml(): string {
 }
 
 const TASK_CSS = `
-.meadow-header { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-.meadow-header h1 { font-size:42px; margin:6px 0; }
-.meadow-bar { display:flex; gap:20px; align-items:center; margin:26px 0 12px; font-size:14px; flex-wrap:wrap; }
-.meadow-bar strong { font-size:18px; }
-.meadow-bar .bm-btn { margin-left:auto; }
-.meadow-bar .bm-btn.ghost { margin-left:0; }
+.meadow-top { margin:0 0 12px; }
+.meadow-top .bm-play-stats { flex:none; }
+@media (max-width:900px) { .meadow-top { flex-wrap:wrap; } .meadow-top .bm-play-title { flex-basis:100%; } }
 .meadow-field { position:relative; overflow:hidden; border-radius:24px; box-shadow:0 14px 40px #415c3620; background:#b7ce88; }
 .meadow-field > canvas[data-ui="canvas"] { display:block; width:100%; aspect-ratio:16/9; touch-action:none; }
-.meadow-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#34563835; backdrop-filter:blur(3px); }
+.meadow-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bm-scrim); backdrop-filter:blur(3px); }
 .meadow-overlay[hidden] { display:none; }
-.meadow-card { max-width:420px; margin:16px; text-align:center; background:#fffaf0; padding:28px; border-radius:24px; box-shadow:0 12px 30px #26432425; }
+.meadow-card { max-width:420px; margin:16px; text-align:center; background:var(--bm-surface); color:var(--bm-ink); padding:28px; border-radius:24px; box-shadow:0 12px 30px #26432425; }
 .meadow-card .emoji { font-size:36px; margin-bottom:12px; }
-.meadow-card h2 { font:32px Georgia; margin:0 0 12px; }
-.meadow-card p { line-height:1.6; color:#71816e; }
+.meadow-card h2 { font:32px var(--bm-font-display); margin:0 0 12px; }
+.meadow-card p { line-height:1.6; color:var(--bm-muted); }
 .meadow-end-actions, .meadow-pause-actions { display:flex; flex-direction:column; gap:10px; margin-top:16px; }
-.meadow-footer { display:flex; justify-content:space-between; gap:16px; color:#71816e; font-size:12px; margin-top:20px; }
-.meadow-footer kbd { border:1px solid #c9cfba; padding:3px 6px; border-radius:5px; background:#fffaf0; }
+.meadow-footer { display:flex; justify-content:space-between; gap:16px; color:var(--bm-muted); font-size:12px; margin-top:20px; }
+.meadow-footer kbd { border:1px solid var(--bm-line); padding:3px 6px; border-radius:5px; background:var(--bm-surface); }
 .meadow-touch { display:none; justify-content:center; gap:12px; margin-top:16px; }
 @media (pointer:coarse) { .meadow-touch { display:flex; } }
 @media (max-width:600px) {
-  .meadow-header h1 { font-size:32px; }
-  .meadow-bar { gap:12px; font-size:12px; }
-  .meadow-bar strong { font-size:15px; }
   .meadow-footer { flex-direction:column; }
 }
 `
@@ -108,7 +105,7 @@ export class TaskRunScene extends Phaser.Scene {
     }
 
     this.style = document.createElement("style")
-    this.style.textContent = TASK_CSS
+    this.style.textContent = TASK_CSS + PLAY_BAR_CSS
     document.head.appendChild(this.style)
 
     const shell = mountDomShell(this, shellHtml())

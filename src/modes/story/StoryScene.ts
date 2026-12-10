@@ -244,6 +244,7 @@ const CSS = `
 }
 .story-pause-goal { margin: 4px 0 0; color: var(--bm-muted); font-size: 15px; }
 @media (max-height: 500px) {
+  .bm-story-hud .bm-play-top { display: contents; }
   .bm-playfield-hud .story-controls-dock { display: none; }
 }
 .bm-story-hud .meadow-header,

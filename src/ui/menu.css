@@ -17,10 +17,6 @@
   --bm-focus: #dc9d4a;
   --bm-font-display: "Fraunces Variable", Georgia, "Noto Serif SC", "Songti SC", serif;
   --bm-font-ui: "Nunito Variable", system-ui, "PingFang SC", "Noto Sans SC", sans-serif;
-  /* Aliases kept until the play bars move over (plan PR 7). */
-  --bm-card: var(--bm-surface);
-  --bm-border: var(--bm-line);
-  --bm-eyebrow: var(--bm-muted);
 }
 
 html,
@@ -122,8 +118,8 @@ html.a11y-reduced-motion *::after {
   height: 42px;
   padding: 0 10px;
   border-radius: 12px;
-  border: 1px solid var(--bm-border);
-  background: var(--bm-card);
+  border: 1px solid var(--bm-line);
+  background: var(--bm-surface);
   color: var(--bm-ink);
   font: inherit;
   font-size: 13px;
@@ -282,7 +278,7 @@ html.bm-theme-dark .bm-title-art::after {
   letter-spacing: 3px;
   font-size: 11px;
   font-weight: 800;
-  color: var(--bm-eyebrow);
+  color: var(--bm-muted);
 }
 
 .bm-shell h1 {
@@ -370,8 +366,8 @@ html.bm-theme-dark .bm-title-art::after {
 
 .bm-card {
   text-align: left;
-  background: var(--bm-card);
-  border: 1px solid var(--bm-border);
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-line);
   border-radius: 20px;
   padding: 18px 20px;
   cursor: pointer;
@@ -438,11 +434,11 @@ html.bm-theme-dark .bm-title-art::after {
 
 .bm-field input,
 .bm-field select {
-  border: 1px solid var(--bm-border);
+  border: 1px solid var(--bm-line);
   border-radius: 12px;
   padding: 10px 12px;
   font: inherit;
-  background: var(--bm-card);
+  background: var(--bm-surface);
   color: var(--bm-ink);
 }
 
@@ -470,7 +466,7 @@ html.bm-theme-dark .bm-title-art::after {
 
 .bm-list li {
   padding: 10px 0;
-  border-bottom: 1px solid var(--bm-border);
+  border-bottom: 1px solid var(--bm-line);
   font-size: 14px;
 }
 
@@ -496,7 +492,7 @@ html.bm-theme-dark .bm-title-art::after {
   width: 96px;
   height: 64px;
   border-radius: 10px;
-  border: 1px solid var(--bm-border);
+  border: 1px solid var(--bm-line);
   background: #c5d48a;
 }
 
@@ -527,8 +523,8 @@ html.bm-theme-dark .bm-title-art::after {
 
 .bm-tool-card {
   text-align: left;
-  background: var(--bm-card);
-  border: 1px solid var(--bm-border);
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-line);
   border-radius: 20px;
   padding: 18px 20px;
 }
@@ -549,8 +545,8 @@ html.bm-theme-dark .bm-title-art::after {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  border: 1px solid var(--bm-border);
-  background: var(--bm-card);
+  border: 1px solid var(--bm-line);
+  background: var(--bm-surface);
   color: var(--bm-ink);
   cursor: pointer;
 }
@@ -849,7 +845,7 @@ html.bm-theme-dark .bm-btn.ghost:hover {
   margin: 0 auto 16px;
   border-radius: 16px;
   background: #efe6c8;
-  border: 1px solid var(--bm-border);
+  border: 1px solid var(--bm-line);
   cursor: crosshair;
   touch-action: none;
   image-rendering: pixelated;
@@ -870,7 +866,7 @@ html.bm-theme-dark .bm-btn.ghost:hover {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  border: 1px solid var(--bm-border);
+  border: 1px solid var(--bm-line);
   margin-bottom: 4px;
   flex: 0 0 28px;
 }

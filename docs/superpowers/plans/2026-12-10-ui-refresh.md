@@ -11,8 +11,8 @@ then the Pages workflow deploys `main`.
 - [x] PR 3 — Settings
 - [x] PR 4 — Title
 - [x] PR 5 — World Map
-- [x] PR 6 — Story bar
-- [ ] PR 7 — other play bars, alias cleanup
+- [x] PR 6 — Story bar (#26)
+- [x] PR 7 — other play bars, alias cleanup
 
 ## PR 1 — Tokens, Night theme, fonts (`feat/ui-tokens`)
 
@@ -61,6 +61,9 @@ then the Pages workflow deploys `main`.
 
 ## PR 7 — Other play bars (`feat/ui-play-bars`)
 
-1. Meadow, TaskRun, Endless and Bunny Jump use `playBar.ts`. Their colours move to tokens.
+1. Meadow, TaskRun, Endless and Bunny Jump use `playBar.ts`. Their colours move to tokens. The bar
+   gains a stats row (`.bm-play-stats`) and a compact row on phones. Story alone splits the bar
+   apart on phones. Game art colours (field and preview fills) stay as they are.
 2. Remove the `--bm-card`, `--bm-border` and `--bm-eyebrow` aliases.
-3. Smoke covers every bar in both themes.
+3. e2e `play-bars.spec.ts`: every bar is one row at 1280×720 and all its text is at least 4.5:1 in
+   both themes.
