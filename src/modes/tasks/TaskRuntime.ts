@@ -318,7 +318,7 @@ export class TaskRuntime {
       }
       const label =
         this.task.kind === "night_watch"
-          ? `Dawn ${Math.max(0, Math.ceil(this.timerLeft))}s`
+          ? t("hud.dawn", { n: Math.max(0, Math.ceil(this.timerLeft)) })
           : `${Math.max(0, Math.ceil(this.timerLeft))}s`
       this.ui.timer.textContent = label
     } else {

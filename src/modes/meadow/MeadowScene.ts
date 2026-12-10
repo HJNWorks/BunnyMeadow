@@ -9,11 +9,7 @@ function shellHtml(): string {
   return `
 <div class="bm-shell bm-wide meadow-shell">
   <div class="bm-play-top meadow-top">
-    <header class="meadow-header bm-play-title">
-      <div class="bm-eyebrow">${t("meadow.arcade")}</div>
-      <h1>Bunny Meadow<span>.</span></h1>
-      <p class="bm-tagline">${t("meadow.tagline")}</p>
-    </header>
+    <h1 class="bm-play-name">Bunny Meadow<span>.</span></h1>
     <div class="meadow-bar bm-play-stats">
       <span>${t("hud.carrots")} <strong data-ui="score">0</strong></span>
       <span>${t("hud.hearts")} <strong data-ui="hearts">♥ ♥ ♥</strong></span>
@@ -73,9 +69,7 @@ function shellHtml(): string {
 const MEADOW_CSS = `
 .meadow-shell { max-width:1080px; }
 .meadow-top { margin:0 0 12px; }
-.meadow-top .bm-play-stats { flex:none; }
 .meadow-top h1 span { color:var(--bm-accent); }
-@media (max-width:900px) { .meadow-top { flex-wrap:wrap; } .meadow-top .bm-play-title { flex-basis:100%; } }
 .meadow-field { position:relative; overflow:hidden; border-radius:24px; box-shadow:0 14px 40px #415c3620; background:#b7ce88; }
 .meadow-field > canvas[data-ui="canvas"] { display:block; width:100%; aspect-ratio:16/9; touch-action:none; }
 .meadow-overlay, .meadow-lobby { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bm-scrim); backdrop-filter:blur(3px); }

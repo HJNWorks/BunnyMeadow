@@ -364,6 +364,21 @@ html.bm-theme-dark .bm-title-art::after {
   margin-top: 24px;
 }
 
+/* Phones held sideways: menu shells drop their air so Mode Select fits without a scroll. */
+@media (max-height: 520px) {
+  .bm-shell { padding: 10px 24px; }
+  .bm-shell h1 { font-size: 34px; margin: 2px 0 4px; }
+  .bm-shell > .bm-grid { gap: 10px; margin-top: 12px; }
+  .bm-shell .bm-card { padding: 12px 18px; }
+  .bm-shell > .bm-actions { margin-top: 14px; }
+  .bm-shell > .bm-tagline { display: none; }
+  .bm-shell > .bm-workshop-tabs { margin-top: 8px; }
+  .bm-shell > .bm-workshop-tabs .bm-btn { min-height: 36px; padding: 6px 18px; }
+}
+@media (max-height: 520px) and (min-width: 640px) {
+  .bm-shell > .bm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .bm-card {
   text-align: left;
   background: var(--bm-surface);
@@ -566,7 +581,7 @@ html.bm-theme-dark .bm-btn.ghost:hover {
 
 .bm-settings2 {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 272px minmax(0, 1fr);
   min-height: 100%;
   max-width: 1080px;
   margin: 0 auto;
@@ -581,7 +596,7 @@ html.bm-theme-dark .bm-btn.ghost:hover {
 }
 
 .bm-set-rail h1 {
-  font: 600 40px/1.05 var(--bm-font-display);
+  font: 600 34px/1.05 var(--bm-font-display);
   letter-spacing: -0.015em;
   margin: 0 0 18px 8px;
 }

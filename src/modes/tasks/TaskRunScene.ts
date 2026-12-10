@@ -10,11 +10,7 @@ function shellHtml(): string {
   return `
 <div class="bm-shell bm-wide meadow-shell task-shell">
   <div class="bm-play-top meadow-top">
-    <header class="meadow-header bm-play-title">
-      <div class="bm-eyebrow">${t("tasks.select.eyebrow")}</div>
-      <h1 data-ui="taskName">${t("mode.tasks")}</h1>
-      <p class="bm-tagline">${t("task.run.tagline")}</p>
-    </header>
+    <h1 class="bm-play-name" data-ui="taskName">${t("mode.tasks")}</h1>
     <div class="meadow-bar bm-play-stats">
       <span>${t("hud.map")} <strong data-ui="mapName">${t("map.meadow_home")}</strong></span>
       <span>${t("hud.held")} <strong data-ui="score">0 / 0</strong></span>
@@ -63,8 +59,6 @@ function shellHtml(): string {
 
 const TASK_CSS = `
 .meadow-top { margin:0 0 12px; }
-.meadow-top .bm-play-stats { flex:none; }
-@media (max-width:900px) { .meadow-top { flex-wrap:wrap; } .meadow-top .bm-play-title { flex-basis:100%; } }
 .meadow-field { position:relative; overflow:hidden; border-radius:24px; box-shadow:0 14px 40px #415c3620; background:#b7ce88; }
 .meadow-field > canvas[data-ui="canvas"] { display:block; width:100%; aspect-ratio:16/9; touch-action:none; }
 .meadow-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bm-scrim); backdrop-filter:blur(3px); }

@@ -63,6 +63,7 @@ export const PLAY_BAR_CSS = `
   }
   .bm-play-top .bm-play-actions > div { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; width: auto; }
 }
+.bm-play-top .bm-play-name { flex: none; margin: 0; font: 600 22px/1.1 var(--bm-font-display); white-space: nowrap; color: var(--bm-ink); }
 .bm-play-top .bm-play-actions { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .bm-play-stats {
   display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: wrap;
@@ -75,6 +76,7 @@ export const PLAY_BAR_CSS = `
 }
 @media (max-height: 500px) {
   .bm-play-top { min-height: 0; gap: 10px; padding: 3px 4px 3px 10px; font-size: 13px; }
+  .bm-play-top .bm-play-name { font-size: 17px; }
   .bm-play-stats { gap: 2px 12px; font-size: 12px; }
   .bm-play-stats strong { font-size: 14px; }
   .bm-btn.bm-play-icon { width: 34px; height: 34px; min-height: 34px; }
