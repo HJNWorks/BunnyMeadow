@@ -244,11 +244,11 @@ const CSS = `
 }
 .bm-story-hud .meadow-header,
 .bm-story-hud .meadow-bar {
-  background: linear-gradient(180deg, #f7f3e8f0, #ebe4d4e6);
+  background: linear-gradient(180deg, var(--bm-glass), var(--bm-glass));
   backdrop-filter: blur(6px);
   border-radius: 14px;
   padding: 8px 14px;
-  border: 1px solid #d5dcc4;
+  border: 1px solid var(--bm-line);
   box-shadow: 0 8px 18px #2a3d2412;
 }
 .bm-story-hud .meadow-header {
@@ -270,15 +270,15 @@ const CSS = `
 .meadow-bar-main .bm-btn { margin-left:auto; }
 .meadow-bar-main .bm-btn.ghost { margin-left:0; }
 .meadow-bar-main [data-ui=muteBtn] { margin-left: auto; }
-.meadow-overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:#34563866; z-index:60; pointer-events:auto; }
+.meadow-overlay { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bm-scrim); z-index:60; pointer-events:auto; }
 .meadow-overlay[hidden] { display:none !important; }
 .meadow-overlay.bm-ledger-fit { inset: auto; }
 .bm-ledger h2 { margin: 0 0 6px; font-size: 22px; }
 .bm-ledger-body { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 18px; overflow: auto; flex: 1 1 auto; min-height: 0; }
-.bm-ledger-chapter { margin: 0 0 4px; font: 700 11px Georgia, serif; letter-spacing: 0.04em; text-transform: uppercase; color: #3d5a48; }
-.bm-ledger-row { display: flex; justify-content: space-between; gap: 8px; font: 13px Georgia, serif; padding: 0; line-height: 1.35; }
+.bm-ledger-chapter { margin: 0 0 4px; font: 700 11px var(--bm-font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--bm-ink); }
+.bm-ledger-row { display: flex; justify-content: space-between; gap: 8px; font: 13px var(--bm-font-display); padding: 0; line-height: 1.35; }
 .bm-ledger-time { font-variant-numeric: tabular-nums; }
-.meadow-card { background:#fffaf0; padding:28px; border-radius:24px; max-width:420px; text-align:center; position:relative; z-index:61; }
+.meadow-card { background:var(--bm-surface); padding:28px; border-radius:24px; max-width:420px; text-align:center; position:relative; z-index:61; }
 .meadow-card.bm-ledger {
   max-width: none;
   width: min(1040px, 94%);
@@ -313,8 +313,8 @@ ${STORY_TICKER_CSS}
   gap: 2px;
   padding: 6px 12px;
   border-radius: 12px;
-  background: #fffaf0ee;
-  border: 1px solid #d5dcc4;
+  background: var(--bm-glass);
+  border: 1px solid var(--bm-line);
   box-shadow: 0 8px 16px #15203333;
   font: 800 26px Georgia, "Times New Roman", serif;
   letter-spacing: 0.08em;
@@ -327,9 +327,9 @@ ${STORY_TICKER_CSS}
 }
 .bm-play-hearts [data-ui=gravStat],
 .bm-play-hearts .bm-play-carrots {
-  font: 700 13px system-ui, sans-serif;
+  font: 700 13px var(--bm-font-ui);
   letter-spacing: 0;
-  color: #2a3d48;
+  color: var(--bm-ink);
 }
 .bm-play-carrots {
   display: inline-flex;
@@ -370,14 +370,14 @@ ${STORY_TICKER_CSS}
   margin: 0;
   padding: 8px 14px;
   border-radius: 12px;
-  background: #fffaf0ee;
-  border: 1px solid #d5dcc4;
+  background: var(--bm-glass);
+  border: 1px solid var(--bm-line);
   box-shadow: 0 8px 16px #15203333;
   pointer-events: auto;
 }
 .bm-playfield-hud .bm-story-ticker-line {
   text-align: center;
-  color: #2a3d48;
+  color: var(--bm-ink);
 }
 .bm-play-boss {
   display: flex;
@@ -386,12 +386,12 @@ ${STORY_TICKER_CSS}
   gap: 4px;
 }
 .bm-play-boss [data-ui=bossHits] {
-  font: 700 14px system-ui, sans-serif;
-  color: #2a3d48;
+  font: 700 14px var(--bm-font-ui);
+  color: var(--bm-ink);
   padding: 4px 10px;
   border-radius: 10px;
-  background: #fffaf0ee;
-  border: 1px solid #d5dcc4;
+  background: var(--bm-glass);
+  border: 1px solid var(--bm-line);
 }
 .bm-playfield-hud .bm-item-tray {
   position: absolute;
@@ -408,8 +408,8 @@ ${STORY_TICKER_CSS}
   pointer-events: none;
   padding: 6px 12px;
   border-radius: 12px;
-  background: #fffaf0ee;
-  border: 1px solid #d5dcc4;
+  background: var(--bm-glass);
+  border: 1px solid var(--bm-line);
   box-shadow: 0 8px 16px #15203333;
   font: 800 26px Georgia, "Times New Roman", serif;
   letter-spacing: 0.18em;

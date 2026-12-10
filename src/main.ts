@@ -1,4 +1,6 @@
 import Phaser from "phaser"
+import "@fontsource-variable/fraunces"
+import "@fontsource-variable/nunito"
 import { initPlatform } from "./core/platform"
 import { BootScene } from "./scenes/BootScene"
 import { PreloadScene } from "./scenes/PreloadScene"

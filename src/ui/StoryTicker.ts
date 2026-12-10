@@ -39,7 +39,7 @@ export const STORY_TICKER_CSS = `
 .bm-story-ticker-line {
   margin: 0;
   font: 600 15px Georgia, "Times New Roman", serif;
-  color: #2a3d48;
+  color: var(--bm-ink);
   letter-spacing: 0.01em;
   white-space: normal;
   overflow-wrap: anywhere;

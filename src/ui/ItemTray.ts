@@ -33,14 +33,14 @@ export const ITEM_TRAY_CSS = `
   background: #fffaf0f2;
   border: 1.5px solid #304c3938;
   box-shadow: 0 8px 16px #15203333;
-  color: #243c2c;
-  font: 700 13px system-ui, sans-serif;
+  color: var(--bm-ink);
+  font: 700 13px var(--bm-font-ui);
   animation: bm-chip-in 180ms ease-out;
 }
 html.a11y-high-contrast .bm-item-chip {
   background: #fffef8;
-  border: 2px solid #1a2a1c;
-  color: #1a2a1c;
+  border: 2px solid var(--bm-ink);
+  color: var(--bm-ink);
 }
 @keyframes bm-chip-in {
   0% { transform: scale(0.92); opacity: 0.5; }
