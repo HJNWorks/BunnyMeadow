@@ -5,6 +5,7 @@ import type {
   SaveStore,
   WindowControl,
 } from "./types"
+import { createWebLeaderboard } from "./webLeaderboard"
 
 const ACHIEVEMENT_KEY = "bunnymeadow.achievements"
 
@@ -106,5 +107,6 @@ export function createWebPlatform(): Platform {
     achievements: new WebAchievements(),
     window: new WebWindowControl(),
     presence: new WebPresence(),
+    leaderboard: createWebLeaderboard(),
   }
 }

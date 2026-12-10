@@ -10,6 +10,12 @@ export type BoardRun =
   | { kind: "endless"; difficulty: DifficultyId; meters: number; ms: number; seed: number }
   | { kind: "jump"; difficulty: DifficultyId; meters: number; ms: number }
 
+/** A board row as anyone may see it: never the player id, which is the only key to rename or remove. */
+export type BoardRow = { rank: number; name: number; tag: string; value: number; at: string; mine: boolean }
+
+/** The top rows of a scope, plus the asking player's own row when it falls outside them. */
+export type BoardView = { rows: BoardRow[]; me: BoardRow | null }
+
 /** What one stored row ranks: Story stores ms per station, the others metres per difficulty. */
 export function boardKey(run: BoardRun): string {
   return run.kind === "story" ? `story:${run.station}` : `${run.kind}:${run.difficulty}`

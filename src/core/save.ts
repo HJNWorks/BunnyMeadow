@@ -1,4 +1,5 @@
 import { getPlatform } from "./platform"
+import { isName, isPlayerId } from "./leaderboard/names"
 
 export type FurOption = "cream" | "brown" | "gray" | "moon-white"
 export type EarsOption = "upright" | "lop" | "tufted"
@@ -50,6 +51,10 @@ export type SaveV1 = {
     ears: EarsOption
     accessory: AccessoryOption
     equippedDash: string
+    /** Global board: random id made when sharing first turns on, "" until then. */
+    boardId: string
+    /** Global board: packed adjective and animal, see `core/leaderboard/names`. */
+    boardName: number
   }
   settings: {
     difficulty: DifficultyId
@@ -59,6 +64,8 @@ export type SaveV1 = {
     language: LanguageId
     theme: "light" | "dark"
     bindings: Bindings
+    /** Send eligible runs to the global board. Off until the player turns it on. */
+    shareTimes: boolean
   }
   progress: {
     pantryLevel: number
@@ -123,6 +130,8 @@ export function createDefaultSave(slot = 0): SaveV1 {
       ears: "upright",
       accessory: "none",
       equippedDash: "meadow",
+      boardId: "",
+      boardName: 0,
     },
     settings: {
       difficulty: "hopper",
@@ -139,6 +148,7 @@ export function createDefaultSave(slot = 0): SaveV1 {
       audio: { master: 1, music: 0.8, sfx: 1, muted: false },
       language: "en",
       theme: "light",
+      shareTimes: false,
       bindings: { ...DEFAULT_BINDINGS, moveUp: [...DEFAULT_BINDINGS.moveUp], moveDown: [...DEFAULT_BINDINGS.moveDown], moveLeft: [...DEFAULT_BINDINGS.moveLeft], moveRight: [...DEFAULT_BINDINGS.moveRight], dash: [...DEFAULT_BINDINGS.dash], jump: [...DEFAULT_BINDINGS.jump], pause: [...DEFAULT_BINDINGS.pause], confirm: [...DEFAULT_BINDINGS.confirm], cancel: [...DEFAULT_BINDINGS.cancel] },
     },
     progress: {
@@ -311,6 +321,13 @@ export function tryMigrateSave(raw: unknown, slot = 0): SaveV1 | null {
       merged.progress.bunnyJumpBest = 0
     }
     merged.settings.audio.muted = merged.settings.audio.muted === true
+    merged.settings.shareTimes = merged.settings.shareTimes === true
+    if (!isPlayerId(merged.player.boardId)) {
+      merged.player.boardId = ""
+    }
+    if (!isName(merged.player.boardName)) {
+      merged.player.boardName = 0
+    }
     if (typeof merged.player.equippedDash !== "string" || !merged.player.equippedDash) {
       merged.player.equippedDash = "meadow"
     }
