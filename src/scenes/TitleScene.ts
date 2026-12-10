@@ -6,6 +6,21 @@ import { warmStoryMapArt } from "../modes/story/mapArt"
 import type { LanguageId } from "../core/save"
 import { getSave, getSaveNotice, persistSave } from "../core/session"
 import { applyThemeDom } from "../core/a11y"
+import type { SaveV1 } from "../core/save"
+import { iconButton } from "../ui/controls"
+import { chapterOfWorld, defaultExpandedWorld, worldClearCount } from "../modes/story/path"
+
+/** "Burrow to Moon · Cloud Stair · 0 of 3": the world the map opens on. */
+function progressLine(save: SaveV1): string {
+  const world = defaultExpandedWorld(save)
+  const { done, total } = worldClearCount(save, world)
+  return t("title.progress", {
+    chapter: t(`story.chapter.${chapterOfWorld(world)}.title`),
+    world: t(`story.world.${world}.title`),
+    done,
+    total,
+  })
+}
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -40,22 +55,21 @@ export class TitleScene extends Phaser.Scene {
           </select>
         </label>
       </div>
-      <div class="bm-shell bm-center-text">
-        <div class="bm-eyebrow">${t("title.eyebrow")}</div>
-        <h1>Bunny Meadow<span>.</span></h1>
-        <p class="bm-tagline">${t("title.tagline")}</p>
+      <h1 class="bm-sr-only">Bunny Meadow</h1>
+      <div class="bm-title-art" role="img" aria-label="${t("title.artAlt")}"></div>
+      <div class="bm-title-low">
         ${notice ? `<p class="bm-tagline" role="status" data-ui="saveNotice">${t(`title.save.${notice}`)}</p>` : ""}
-        <div class="bm-actions">
-          <button type="button" class="bm-btn" data-ui="play">${t("title.play")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="settings">${t("title.settings")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="customize">${t("title.customize")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="achievements">${t("title.achievements")}</button>
+        <button type="button" class="bm-btn bm-title-play" data-ui="play">${t("title.play")}</button>
+        <button type="button" class="bm-title-progress" data-ui="progress">${progressLine(save)}</button>
+        <div class="bm-title-icons">
+          ${iconButton({ icon: "settings", label: t("title.settings"), attr: 'data-ui="settings"', showLabel: true })}
+          ${iconButton({ icon: "bunny", label: t("title.customize"), attr: 'data-ui="customize"', showLabel: true })}
+          ${iconButton({ icon: "trophy", label: t("title.achievements"), attr: 'data-ui="achievements"', showLabel: true })}
         </div>
       </div>
-      <div class="bm-title-motif" aria-hidden="true"></div>
       <p class="bm-dedication">${t("title.dedication")}</p>
       `,
-      { center: true },
+      { rootClass: "bm-title" },
     )
 
     const themeBtn = requireEl<HTMLButtonElement>(root, "[data-ui=theme]")
@@ -83,6 +97,10 @@ export class TitleScene extends Phaser.Scene {
     requireEl<HTMLButtonElement>(root, "[data-ui=play]").onclick = () => {
       getAudio().playSfx("confirm")
       this.scene.start("ModeSelect")
+    }
+    requireEl<HTMLButtonElement>(root, "[data-ui=progress]").onclick = () => {
+      getAudio().playSfx("confirm")
+      this.scene.start("WorldMap", { chapter: chapterOfWorld(defaultExpandedWorld(getSave())) })
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=settings]").onclick = () => {
       getAudio().playSfx("confirm")

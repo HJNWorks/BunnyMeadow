@@ -7,6 +7,8 @@
   "title.achievements": "Erfolge",
   "title.dedication": "Für 蒙漪.",
   "title.utils": "Anzeigeoptionen",
+  "title.progress": "{chapter} · {world} · {done} von {total}",
+  "title.artAlt": "Mei hält eine Karotte vor ihrem Bau. Laternen und der Vollmond erhellen die Wiese.",
   "mode.title": "Wähle einen Pfad",
   "mode.meadow": "Wiese",
   "mode.meadow.desc": "Karotten sammeln. Füchse meiden. Heimkehren.",

@@ -7,6 +7,8 @@
   "title.achievements": "成就",
   "title.dedication": "致 蒙漪.",
   "title.utils": "显示选项",
+  "title.progress": "{chapter} · {world} · {done}/{total}",
+  "title.artAlt": "梅在洞口抱着胡萝卜，灯笼和满月照亮草地。",
   "mode.title": "选择一条路",
   "mode.meadow": "草地",
   "mode.meadow.desc": "收集胡萝卜。躲开狐狸。回家。",

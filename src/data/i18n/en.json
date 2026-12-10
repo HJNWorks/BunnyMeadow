@@ -7,6 +7,8 @@
   "title.achievements": "Achievements",
   "title.dedication": "For 蒙漪.",
   "title.utils": "Display options",
+  "title.progress": "{chapter} · {world} · {done} of {total}",
+  "title.artAlt": "Mei holds a carrot by her burrow. Lanterns and the full moon light the meadow.",
   "mode.title": "Choose a path",
   "mode.meadow": "Meadow",
   "mode.meadow.desc": "Collect carrots. Dodge foxes. Come home.",
