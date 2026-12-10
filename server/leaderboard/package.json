@@ -1,0 +1,13 @@
+{
+  "name": "bunnymeadow-board",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "schema": "wrangler d1 execute bunnymeadow-board --remote --file schema.sql",
+    "tail": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.0"
+  }
+}

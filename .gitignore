@@ -12,3 +12,4 @@ desktop/release
 *.tsbuildinfo
 test-results
 playwright-report
+.wrangler
