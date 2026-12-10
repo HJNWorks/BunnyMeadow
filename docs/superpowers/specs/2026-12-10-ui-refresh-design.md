@@ -1,7 +1,7 @@
 # UI refresh: Meadow Day and Lantern Night
 
-Date: 2026-12-10 · Status: draft, waiting for the author · Hub: [docs index](../../README.md) ·
-Plan: written after this spec is approved
+Date: 2026-12-10 · Status: approved 2026-12-10 with the defaults · Hub: [docs index](../../README.md) ·
+Plan: [2026-12-10-ui-refresh.md](../plans/2026-12-10-ui-refresh.md)
 
 ## Intent
 
