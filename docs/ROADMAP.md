@@ -33,7 +33,8 @@ Web playable after M2: **Meadow** and **Moon Tasks** (Night Watch + Hide and See
 
 Story milestones M0–M5, web iterations I1–I10 and the release track (I11–I13) are done. Story times are local only:
 station attempts, chapter sums, and a full-story total on the path Leaderboard.
-A global board and a persistence server come later. Current phase is
+An opt-in global board is in progress
+([spec](superpowers/specs/2026-12-10-global-leaderboard-design.md)). Current phase is
 desktop and store postponed. Remaining palace walk length toward 18 chunks is
 later, not a numbered iteration. Han's moon is live (I12). Hub:
 [story/chapter1-overhaul.md](story/chapter1-overhaul.md).
