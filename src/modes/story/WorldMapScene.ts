@@ -21,14 +21,43 @@ import {
   type StoryWorldId,
 } from "./path"
 import { mountStoryMapArt } from "./mapArt"
+import { iconButton } from "../../ui/controls"
+import { icon } from "../../ui/icons"
 import { formatStoryTime, storyTimeRows } from "./storyTimes"
 
 const PATH_CSS = `
-.story-path-shell { max-width: 1100px; }
+.bm-root.story-map-root { overflow: hidden; }
+.story-map {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 16px 24px 20px;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+.story-map-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.story-map-head .bm-icon-btn i { width: 42px; height: 42px; }
+.story-map-board { margin-left: auto; padding: 10px 20px; }
+.story-map-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+  gap: 20px;
+  min-height: 0;
+}
+.story-map-stage { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.story-map-stage .story-path-frame { width: min(100cqw, calc(100cqh * 1672 / 941)); }
+.story-map-side {
+  align-self: center; max-height: 100%;
+  display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto;
+  padding: 18px; border-radius: 22px; background: var(--bm-surface); border: 1px solid var(--bm-line);
+}
+.story-map-side h2 { margin: 0; font: 600 26px/1.1 var(--bm-font-display); }
+.story-map-side .bm-tagline { margin: 0 0 4px; font-size: 14px; }
+.story-map-close { display: none; }
 .story-path-frame {
   position: relative;
-  margin-top: 18px;
-  border-radius: 28px;
+  border-radius: 22px;
   border: 1px solid var(--bm-line);
   overflow: hidden;
   background:
@@ -97,33 +126,43 @@ const PATH_CSS = `
 }
 .story-path-chapters {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 8px 0 0;
+  gap: 2px;
+  padding: 3px;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: 16px;
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-line);
+  scrollbar-width: none;
 }
 .story-path-chapter {
-  border-radius: 14px;
-  border: 1px solid var(--bm-line-strong);
-  background: var(--bm-glass);
-  color: var(--bm-ink);
-  font: inherit;
-  padding: 8px 12px;
+  flex: none;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  color: var(--bm-muted);
+  font: 800 14px var(--bm-font-ui);
+  padding: 9px 16px;
+  white-space: nowrap;
   cursor: pointer;
 }
-.story-path-chapter.is-on { border-color: var(--bm-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bm-accent) 20%, transparent); }
+.story-path-chapter:hover { color: var(--bm-ink); }
+.story-path-chapter.is-on { background: var(--bm-accent); color: var(--bm-on-accent); }
+.story-path-chapter:focus-visible { outline: 3px solid var(--bm-focus); outline-offset: 1px; }
 .story-path-chapter.is-locked,
 .story-path-chapter.is-soon { opacity: 0.55; cursor: default; }
 .story-path-rail {
-  margin-top: 16px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .story-path-rail[hidden] { display: none; }
 .story-path-station {
   display:flex; gap:14px; align-items:center; text-align:left;
-  width:100%; padding:14px 16px; border-radius:18px;
-  border:1px solid var(--bm-line); background:var(--bm-surface); color:inherit; font:inherit; cursor:pointer;
+  width:100%; padding:10px 12px; border-radius:16px;
+  border:1px solid var(--bm-line); background:var(--bm-bg); color:inherit; font:inherit; cursor:pointer;
 }
+.story-path-station:not(:disabled):hover { border-color: var(--bm-accent); }
+.story-path-station .bm-eyebrow { margin-left: auto; font-size: 10px; letter-spacing: 1.5px; }
 .story-path-station:disabled { opacity:0.55; cursor:not-allowed; }
 .story-path-station .idx {
   flex:0 0 auto; width:34px; height:34px; border-radius:12px;
@@ -131,8 +170,8 @@ const PATH_CSS = `
   background:var(--bm-icon-well); color:var(--bm-accent); font-weight:800; font-size:12px;
 }
 .story-path-station .copy { display:flex; flex-direction:column; gap:2px; min-width:0; }
-.story-path-station strong { font-size:15px; }
-.story-path-station span { font-size:12px; color:var(--bm-muted); }
+.story-path-station strong { font-size:14px; }
+.story-path-station span { font-size:12px; color:var(--bm-muted); line-height: 1.35; }
 .story-beat {
   position: fixed; inset: 0; z-index: 50;
   display:flex; align-items:center; justify-content:center;
@@ -148,12 +187,31 @@ const PATH_CSS = `
 .story-beat-card h2 { margin: 0 0 10px; font-size: 28px; font-weight: 400; }
 .story-beat-card p { margin: 0 0 10px; line-height: 1.45; }
 .story-beat-card .bm-btn { margin-top: 12px; }
-.story-board { margin: 12px 0 0; }
-.story-board[hidden] { display: none; }
-.story-board h2 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+.story-board { font: 15px var(--bm-font-ui); max-height: 82vh; display: flex; flex-direction: column; }
+.story-board-body { overflow: auto; min-height: 0; margin-bottom: 12px; }
+.story-board h2 { margin: 0 0 8px; font-size: 24px; font-weight: 600; font-family: var(--bm-font-display); }
 .story-board p { margin: 0 0 8px; }
 .story-board ul { margin: 0 0 12px; padding-left: 18px; }
-.story-path-dev { margin-left: auto; opacity: 0.72; font-size: 12px; }
+.story-path-dev { opacity: 0.72; font-size: 12px; padding: 10px 14px; }
+@media (max-width: 900px) and (min-height: 561px) {
+  .story-map-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .story-map-stage { container-type: inline-size; }
+  .story-map-stage .story-path-frame { width: 100%; }
+}
+@media (max-height: 560px) {
+  .story-map { padding: 8px 12px 10px; gap: 8px; }
+  .story-map-head .bm-icon-btn i { width: 36px; height: 36px; }
+  .story-path-chapter { padding: 7px 12px; font-size: 13px; }
+  .story-map-board { padding: 8px 14px; font-size: 13px; }
+  .story-map-body { grid-template-columns: 1fr; position: relative; }
+  .story-map-side {
+    position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 70%); z-index: 5; max-height: none; align-self: stretch;
+    transform: translateX(calc(100% + 16px)); transition: transform 0.2s; box-shadow: -10px 0 30px #0003;
+  }
+  .story-map-side.is-open { transform: none; }
+  .story-map-close { display: inline-grid; place-items: center; align-self: flex-start; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--bm-line); background: var(--bm-bg); color: var(--bm-ink); cursor: pointer; transform: scaleX(-1); }
+  .story-map-side h2 { font-size: 20px; }
+}
 .story-path-dev[aria-pressed="true"] {
   opacity: 1;
   background: var(--bm-accent);
@@ -229,23 +287,32 @@ export class WorldMapScene extends Phaser.Scene {
     const { root } = mountDomShell(
       this,
       `
-      <div class="bm-shell bm-wide story-path-shell">
-        <div class="bm-eyebrow">${t("story.path.eyebrow")}</div>
-        <h1>${t(`story.path.title.${this.chapter}`)}</h1>
-        <p class="bm-tagline" data-ui="pathTagline">${t(`story.path.tagline.${this.chapter}`)}</p>
-        <div class="story-path-chapters">${chapterChips}</div>
-        <div class="story-path-frame is-art" data-ui="frame">
-          ${nodes}
-        </div>
-        <div class="story-path-rail" data-ui="rail"></div>
-        <div class="bm-actions bm-start">
-          <button type="button" class="bm-btn ghost" data-ui="back">${t("common.modes")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="board">${t("story.board.open")}</button>
+      <div class="story-map">
+        <header class="story-map-head">
+          ${iconButton({ icon: "back", label: t("common.modes"), attr: 'data-ui="back"' })}
+          <h1 class="bm-sr-only">${t(`story.path.title.${this.chapter}`)}</h1>
+          <nav class="story-path-chapters" aria-label="${t("story.path.eyebrow")}">${chapterChips}</nav>
+          <button type="button" class="bm-btn ghost story-map-board" data-ui="board">${t("story.board.open")}</button>
           ${devToolsEnabled() ? `<button type="button" class="bm-btn ghost story-path-dev" data-ui="devUnlock" aria-pressed="${save.progress.story.devUnlockAll ? "true" : "false"}">${save.progress.story.devUnlockAll ? t("story.path.devLock") : t("story.path.devUnlock")}</button>` : ""}
+        </header>
+        <div class="story-map-body">
+          <div class="story-map-stage">
+            <div class="story-path-frame is-art" data-ui="frame">
+              ${nodes}
+            </div>
+          </div>
+          <aside class="story-map-side" data-ui="side">
+            <button type="button" class="story-map-close" data-ui="sideClose" aria-label="${t("common.back")}">${icon("back", 18)}</button>
+            <h2 data-ui="worldTitle"></h2>
+            <p class="bm-tagline" data-ui="pathTagline">${t(`story.path.tagline.${this.chapter}`)}</p>
+            <div class="story-path-rail" data-ui="rail"></div>
+          </aside>
         </div>
-        <section class="bm-card story-board" data-ui="boardPanel" hidden>
+      </div>
+      <div class="story-beat" data-ui="boardPanel" hidden>
+        <section class="story-beat-card story-board">
           <h2>${t("story.board.title")}</h2>
-          <div data-ui="boardBody"></div>
+          <div class="story-board-body" data-ui="boardBody"></div>
           <button type="button" class="bm-btn ghost" data-ui="boardClose">${t("common.back")}</button>
         </section>
       </div>
@@ -259,6 +326,7 @@ export class WorldMapScene extends Phaser.Scene {
       </div>
       <style>${PATH_CSS}</style>
       `,
+      { rootClass: "story-map-root" },
     )
 
     this.beatRoot = requireEl<HTMLElement>(root, "[data-ui=beat]")
@@ -267,9 +335,13 @@ export class WorldMapScene extends Phaser.Scene {
     const rail = requireEl<HTMLElement>(root, "[data-ui=rail]")
     const tagline = requireEl<HTMLElement>(root, "[data-ui=pathTagline]")
 
+    const side = requireEl<HTMLElement>(root, "[data-ui=side]")
+    const worldTitle = requireEl<HTMLElement>(root, "[data-ui=worldTitle]")
+    requireEl<HTMLButtonElement>(root, "[data-ui=sideClose]").onclick = () => side.classList.remove("is-open")
     const renderRail = (): void => {
       const stations = listStations(this.expanded)
       const world = worlds.find((entry) => entry.id === this.expanded)
+      worldTitle.textContent = world ? t(`story.world.${world.id}.title`) : ""
       if (!world || world.status === "soon" || !isWorldUnlocked(getSave(), world.id)) {
         rail.hidden = true
         rail.innerHTML = ""
@@ -313,6 +385,7 @@ export class WorldMapScene extends Phaser.Scene {
         }
         getAudio().playSfx("confirm")
         this.expanded = world.id
+        side.classList.add("is-open")
         syncNodes()
       }
     }
