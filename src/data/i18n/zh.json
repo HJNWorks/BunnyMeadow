@@ -834,5 +834,18 @@
   "board.animal.12": "猫头鹰",
   "board.animal.13": "雄鹿",
   "board.animal.14": "貂",
-  "board.animal.15": "飞蛾"
+  "board.animal.15": "飞蛾",
+  "board.view.mine": "我的",
+  "board.view.all": "所有人",
+  "board.share": "分享我的成绩",
+  "board.you": "你的名字：{name}",
+  "board.reroll": "换个名字",
+  "board.remove": "删除我的成绩",
+  "board.removeConfirm": "再点一次确认删除",
+  "board.privacy": "分享只会发送一个随机编号、这个名字和你的成绩。开启无敌、慢动作或自动冲刺的成绩只保存在本机。",
+  "board.loading": "加载中…",
+  "board.offline": "暂时无法连接排行榜。",
+  "board.empty": "还没有成绩，来做第一个吧。",
+  "board.jump.top": "所有人 · {diff}",
+  "endless.lobby.scoresShared": "每个难度在本机保留你最好的 10 次成绩。可以在“所有人”里分享。"
 }
