@@ -39,6 +39,7 @@ import {
 } from "./jumpWorld"
 import { TaskRunner } from "./TaskRunner"
 import { PLAY_BAR_CSS, playIconButton } from "../../ui/playBar"
+import { shareRun } from "../../core/leaderboard/share"
 
 type PadSprite = Phaser.GameObjects.Image
 
@@ -108,6 +109,8 @@ export class BunnyJumpScene extends Phaser.Scene {
   private hearts = 3
   private invuln = 0
   private ended = false
+  /** Playing time of this run, pauses left out. The global board checks height against it. */
+  private runMs = 0
   private pausedPlay = false
   private discClaimed = false
   private peak = 0
@@ -150,6 +153,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     this.pausedPlay = false
     this.discClaimed = false
     this.peak = 0
+    this.runMs = 0
     this.mobs = []
     this.slides = []
     this.band = "meadow"
@@ -220,6 +224,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     if (this.pausedPlay) {
       return
     }
+    this.runMs += dt * 1000
 
     tickPlayerTimers(this.state, dt)
     this.invuln = Math.max(0, this.invuln - dt)
@@ -514,6 +519,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     if (rounded > save.progress.bunnyJumpBest) {
       save.progress.bunnyJumpBest = rounded
     }
+    shareRun(save, { kind: "jump", difficulty: save.settings.difficulty, meters: rounded, ms: Math.round(this.runMs) })
     await persistSave()
   }
 

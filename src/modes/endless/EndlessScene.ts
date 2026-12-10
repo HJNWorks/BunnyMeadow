@@ -50,6 +50,7 @@ import {
   type Palette,
   type WeatherHandle,
 } from "../story/shared/themeKit"
+import { shareRun } from "../../core/leaderboard/share"
 
 type Ember = {
   sprite: Phaser.GameObjects.Image
@@ -203,6 +204,8 @@ export class EndlessScene extends Phaser.Scene {
   private safeSampleT = 0
   private currentEnv = "meadow"
   private paused = false
+  /** Playing time of this run, pauses left out. The global board checks distance against it. */
+  private runMs = 0
   private ended = false
   private hintFlash = 0
 
@@ -352,6 +355,7 @@ export class EndlessScene extends Phaser.Scene {
     this.nextOriginX = 0
     this.maxX = 0
     this.distanceM = 0
+    this.runMs = 0
     this.carrotsCollected = 0
     this.waterGrace = 0
     this.invuln = 0
@@ -671,6 +675,7 @@ export class EndlessScene extends Phaser.Scene {
     runs.sort((a, b) => b.distance - a.distance)
     save.progress.endlessRuns[preset] = runs.slice(0, 10)
     const rank = save.progress.endlessRuns[preset].findIndex((r) => r.seed === this.generator.seed && r.distance === distance) + 1
+    shareRun(save, { kind: "endless", difficulty: preset, meters: distance, ms: Math.round(this.runMs), seed: this.generator.seed })
     await persistSave()
     if (this.hud) {
       this.hud.resultTitle.textContent = isBest ? t("endless.result.best") : t("endless.result.caught")
@@ -723,6 +728,7 @@ export class EndlessScene extends Phaser.Scene {
     if (this.state !== "playing" || this.paused || !this.player?.body) {
       return
     }
+    this.runMs += delta
     const dt = delta / 1000
     this.invuln = Math.max(0, this.invuln - dt)
     this.waterGrace = Math.max(0, this.waterGrace - dt * 0.5)
