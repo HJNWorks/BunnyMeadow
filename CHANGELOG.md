@@ -20,6 +20,8 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Moon Tasks tabs. Meadow, Night Watch and Hide and Seek sit under a Meadow tab, Bunny
+  Jump and Endless under Climbs. Leaving a task returns to its tab.
 - Han's moon (I12). After Han settles, his moon drifts to rest above the court, the four
   cards play, and Mei jumps onto it to clear Guanghan and open Chapter 2. The burrow exit is
   gone. The last card sends Yue and the kits home while Mei stays.

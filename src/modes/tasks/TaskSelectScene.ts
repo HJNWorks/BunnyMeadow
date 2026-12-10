@@ -64,6 +64,14 @@ function modeCard(opts: {
   `
 }
 
+type TaskTab = "meadow" | "climbs"
+
+/** Meadow-ground tasks share one tab; the rest climb toward the moon. */
+const MEADOW_TASKS: readonly string[] = ["night_watch", "hide_and_seek"]
+
+// Kept across scene restarts so leaving a task returns to its tab.
+let lastTab: TaskTab = "meadow"
+
 export class TaskSelectScene extends Phaser.Scene {
   constructor() {
     super("TaskSelect")
@@ -83,21 +91,18 @@ export class TaskSelectScene extends Phaser.Scene {
         })
       : ""
 
-    const cards = runner
-      .list()
-      .map((id) => {
-        const def = runner.getDef(id)
-        if (!def) {
-          return ""
-        }
-        return modeCard({
-          attr: `data-task="${id}"`,
-          title: t(`task.${id}.name`),
-          desc: t(`task.${id}.desc`),
-          icon: TASK_ICONS[id] ?? MEADOW_ICON,
-        })
-      })
-      .join("")
+    const taskCard = (id: TaskId): string =>
+      runner.getDef(id)
+        ? modeCard({
+            attr: `data-task="${id}"`,
+            title: t(`task.${id}.name`),
+            desc: t(`task.${id}.desc`),
+            icon: TASK_ICONS[id] ?? MEADOW_ICON,
+          })
+        : ""
+    const tasks = runner.list()
+    const meadowTaskCards = tasks.filter((id) => MEADOW_TASKS.includes(id)).map(taskCard).join("")
+    const climbTaskCards = tasks.filter((id) => !MEADOW_TASKS.includes(id)).map(taskCard).join("")
 
     const endlessCard = flags.endless
       ? modeCard({
@@ -108,6 +113,18 @@ export class TaskSelectScene extends Phaser.Scene {
         })
       : ""
 
+    const panes: Record<TaskTab, string> = {
+      meadow: `${meadowCard}${meadowTaskCards}`,
+      climbs: `${climbTaskCards}${endlessCard}`,
+    }
+    const tabs = (Object.keys(panes) as TaskTab[]).filter((id) => panes[id] !== "")
+    const initial = tabs.includes(lastTab) ? lastTab : tabs[0]
+    lastTab = initial ?? lastTab
+    const tabBtn = (id: TaskTab): string =>
+      `<button type="button" class="bm-btn ${id === initial ? "warm" : "ghost"}" role="tab" data-tab="${id}" aria-selected="${id === initial}">${t(`tasks.tab.${id}`)}</button>`
+    const pane = (id: TaskTab): string =>
+      `<div class="bm-grid bm-task-pane" role="tabpanel" data-pane="${id}" ${id === initial ? "" : "hidden"}>${panes[id]}</div>`
+
     const { root } = mountDomShell(
       this,
       `
@@ -115,13 +132,34 @@ export class TaskSelectScene extends Phaser.Scene {
         <div class="bm-eyebrow">${t("tasks.select.eyebrow")}</div>
         <h1>${t("tasks.select.title")}</h1>
         <p class="bm-tagline">${t("tasks.select.tagline")}</p>
-        <div class="bm-grid">${meadowCard}${cards}${endlessCard}</div>
+        ${tabs.length > 1 ? `<div class="bm-workshop-tabs" role="tablist">${tabs.map(tabBtn).join("")}</div>` : ""}
+        ${tabs.map(pane).join("")}
         <div class="bm-actions bm-start">
           <button type="button" class="bm-btn ghost" data-ui="back">${t("common.back")}</button>
         </div>
       </div>
       `,
     )
+
+    for (const btn of root.querySelectorAll<HTMLButtonElement>("[data-tab]")) {
+      btn.onclick = () => {
+        const id = btn.dataset.tab as TaskTab
+        if (id === lastTab) {
+          return
+        }
+        getAudio().playSfx("confirm")
+        lastTab = id
+        for (const other of root.querySelectorAll<HTMLButtonElement>("[data-tab]")) {
+          const on = other.dataset.tab === id
+          other.classList.toggle("warm", on)
+          other.classList.toggle("ghost", !on)
+          other.setAttribute("aria-selected", String(on))
+        }
+        for (const p of root.querySelectorAll<HTMLElement>("[data-pane]")) {
+          p.hidden = p.dataset.pane !== id
+        }
+      }
+    }
 
     const meadowBtn = root.querySelector("[data-ui=meadow]") as HTMLButtonElement | null
     if (meadowBtn) {

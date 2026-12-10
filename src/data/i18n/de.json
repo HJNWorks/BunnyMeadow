@@ -395,6 +395,8 @@
   "tasks.select.eyebrow": "Mondaufgaben",
   "tasks.select.title": "Kurze Hüpfer",
   "tasks.select.tagline": "Wiesen-Freispiel, kurze Mondziele und der Nebellauf.",
+  "tasks.tab.meadow": "Wiese",
+  "tasks.tab.climbs": "Aufstiege",
   "task.night_watch.name": "Nachtwache",
   "task.night_watch.desc": "Halte den Bau gegen Fuchswellen bis zur Dämmerung.",
   "task.hide_and_seek.name": "Versteckspiel",
