@@ -547,7 +547,8 @@ html.bm-theme-dark .bm-btn.ghost:hover {
   margin: 20px 0 8px;
 }
 
-.bm-workshop-pane[hidden] {
+.bm-workshop-pane[hidden],
+.bm-task-pane[hidden] {
   display: none !important;
 }
 
