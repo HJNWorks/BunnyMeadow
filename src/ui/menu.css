@@ -1,15 +1,26 @@
+/* Meadow Day (light) and Lantern Night (dark). Text pairs are checked by themeTokens.test.ts. */
 :root {
   --bm-bg: #f5f1e6;
-  --bm-ink: #304c39;
-  --bm-muted: #71816e;
+  --bm-surface: #fffaf0;
+  --bm-glass: #fbf8efe8;
+  --bm-ink: #2f4a37;
+  --bm-muted: #5f6e59;
   --bm-accent: #34583e;
   --bm-accent-hover: #3f6949;
+  --bm-on-accent: #ffffff;
   --bm-warm: #dc854e;
-  --bm-eyebrow: #7b8765;
-  --bm-card: #fffaf0;
-  --bm-border: #cbd2ba;
-  --bm-on-accent: #fff;
+  --bm-on-warm: #2b1d12;
+  --bm-line: #d6dac6;
+  --bm-line-strong: #a7b38f;
   --bm-icon-well: #eef2e0;
+  --bm-scrim: #34563866;
+  --bm-focus: #dc9d4a;
+  --bm-font-display: "Fraunces Variable", Georgia, "Noto Serif SC", "Songti SC", serif;
+  --bm-font-ui: "Nunito Variable", system-ui, "PingFang SC", "Noto Sans SC", sans-serif;
+  /* Aliases kept until the play bars move over (plan PR 7). */
+  --bm-card: var(--bm-surface);
+  --bm-border: var(--bm-line);
+  --bm-eyebrow: var(--bm-muted);
 }
 
 html,
@@ -21,25 +32,41 @@ html.a11y-larger-text {
   font-size: 112%;
 }
 
+html.bm-theme-dark {
+  color-scheme: dark;
+  --bm-bg: #141b2e;
+  --bm-surface: #1d2540;
+  --bm-glass: #141b2ed9;
+  --bm-ink: #f3ecdc;
+  --bm-muted: #aab1c6;
+  --bm-accent: #f0c76a;
+  --bm-accent-hover: #f5d68a;
+  --bm-on-accent: #1b2236;
+  --bm-warm: #e8823a;
+  --bm-on-warm: #1b2236;
+  --bm-line: #2f3852;
+  --bm-line-strong: #465070;
+  --bm-icon-well: #262f4d;
+  --bm-scrim: #0a0f1cb3;
+  --bm-focus: #f0c76a;
+}
+
 html.a11y-high-contrast {
   --bm-bg: #fffef8;
+  --bm-surface: #ffffff;
   --bm-ink: #1a2a1c;
   --bm-muted: #3d4f3f;
   --bm-accent: #1f3d28;
+  --bm-line: #7d8a72;
 }
 
-html.bm-theme-dark {
-  color-scheme: dark;
-  --bm-bg: #304c39;
-  --bm-ink: #f5f1e6;
-  --bm-muted: #d7decc;
-  --bm-accent: #f5f1e6;
-  --bm-accent-hover: #fffaf0;
-  --bm-eyebrow: #d5dcc4;
-  --bm-card: #3c5a48;
-  --bm-border: #6d8a78;
-  --bm-on-accent: #304c39;
-  --bm-icon-well: #24382c;
+html.bm-theme-dark.a11y-high-contrast {
+  --bm-bg: #0b0f1a;
+  --bm-surface: #141b2e;
+  --bm-ink: #ffffff;
+  --bm-muted: #d8dcea;
+  --bm-accent: #ffd98a;
+  --bm-line: #8a93b0;
 }
 
 html.a11y-reduced-motion *,
@@ -56,7 +83,7 @@ html.a11y-reduced-motion *::after {
   overflow: auto;
   background: var(--bm-bg);
   color: var(--bm-ink);
-  font-family: system-ui, sans-serif;
+  font-family: var(--bm-font-ui);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -74,7 +101,7 @@ html.a11y-reduced-motion *::after {
   bottom: 28px;
   margin: 0;
   text-align: center;
-  font-family: Georgia, "Noto Serif SC", "Songti SC", serif;
+  font-family: var(--bm-font-display);
   font-size: 15px;
   color: var(--bm-muted);
   letter-spacing: 0.06em;
@@ -155,10 +182,11 @@ html.a11y-reduced-motion *::after {
 }
 
 .bm-shell h1 {
-  font-family: Georgia, serif;
+  font-family: var(--bm-font-display);
   font-size: clamp(36px, 7vw, 56px);
   margin: 12px 0 8px;
-  font-weight: 400;
+  font-weight: 600;
+  letter-spacing: -0.015em;
   color: var(--bm-ink);
 }
 
@@ -167,7 +195,7 @@ html.a11y-reduced-motion *::after {
 }
 
 .bm-shell h2 {
-  font-family: Georgia, serif;
+  font-family: var(--bm-font-display);
   font-size: 28px;
   margin: 0 0 16px;
 }
@@ -201,7 +229,7 @@ html.a11y-reduced-motion *::after {
   color: var(--bm-on-accent);
   padding: 14px 28px;
   border-radius: 24px;
-  font: 600 15px system-ui, sans-serif;
+  font: 700 15px var(--bm-font-ui);
   cursor: pointer;
 }
 
@@ -210,7 +238,7 @@ html.a11y-reduced-motion *::after {
 }
 
 .bm-btn:focus-visible {
-  outline: 3px solid #dc9d4a;
+  outline: 3px solid var(--bm-focus);
   outline-offset: 3px;
 }
 
@@ -222,6 +250,7 @@ html.a11y-reduced-motion *::after {
 
 .bm-btn.warm {
   background: var(--bm-warm);
+  color: var(--bm-on-warm);
 }
 
 .bm-btn:disabled {
