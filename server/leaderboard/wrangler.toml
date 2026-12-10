@@ -1,0 +1,19 @@
+# Deploy from this folder: see README.md.
+name = "bunnymeadow-board"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://hjnworks.github.io,http://localhost:8080"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bunnymeadow-board"
+database_id = "f76b00b0-376a-4f25-9b06-9540ccdf0494"
+
+# Per IP, writes only. Reads are not limited.
+[[ratelimits]]
+name = "LIMIT"
+namespace_id = "1001"
+simple = { limit = 20, period = 60 }

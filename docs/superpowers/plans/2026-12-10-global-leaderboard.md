@@ -11,7 +11,7 @@ green: squash-merge, then the Pages workflow deploys `main`.
 - [x] PR 3 — Worker and schema
 - [x] PR 4 — platform leaderboard, save fields, sending runs
 - [x] PR 5 — board views and the sharing switch
-- [ ] PR 6 — deploy
+- [x] PR 6 — deploy
 
 ## PR 2 — Shared rules (`feat/board-rules`)
 
