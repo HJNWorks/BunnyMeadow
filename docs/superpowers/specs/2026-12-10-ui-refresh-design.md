@@ -132,8 +132,8 @@ Each PR passes `npm run build` and the smoke test, and stays near 150 changed li
 
 - Contrast test (`e2e/contrast.spec.ts`) samples the playfield. A floating bar covers the top, so
   its sample rows may need to move.
-- Fonts add an estimated 100 to 200 KB, measured in PR 1. They load after the title art and do
-  not count toward the art budget.
+- Fonts add 76 KB (Latin subsets, measured in PR 1). They load after the title art and do not
+  count toward the art budget.
 - German labels run about 30% longer. The rail and the bar are checked in German at 1280×720.
 - New strings (section names, "Saved", the progress line) need the native German and Chinese
   read, added to the existing backlog item.

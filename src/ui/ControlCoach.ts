@@ -2,6 +2,7 @@ import type Phaser from "phaser"
 import type { Bindings } from "../core/save"
 import { t } from "../core/i18n"
 import { usesTouch } from "./TouchControls"
+import { keyLabel } from "./keys"
 
 export type CoachAction = "move" | "jump" | "dash"
 
@@ -10,28 +11,6 @@ type CoachChip = {
   el: HTMLElement
   learned: boolean
   flying: boolean
-}
-
-function formatCode(code: string): string {
-  if (code === "Space") {
-    return "Space"
-  }
-  if (code.startsWith("Key")) {
-    return code.slice(3)
-  }
-  if (code === "ArrowLeft") {
-    return "←"
-  }
-  if (code === "ArrowRight") {
-    return "→"
-  }
-  if (code === "ArrowUp") {
-    return "↑"
-  }
-  if (code === "ArrowDown") {
-    return "↓"
-  }
-  return code
 }
 
 function primaryCodes(codes: string[], limit = 2): string[] {
@@ -97,7 +76,7 @@ export class ControlCoach {
       el.className = "story-coach-chip"
       el.dataset.coach = def.action
       el.innerHTML = `
-        <div class="story-coach-keys">${def.keys.map((code) => `<kbd>${formatCode(code)}</kbd>`).join("")}</div>
+        <div class="story-coach-keys">${def.keys.map((code) => `<kbd>${keyLabel(code)}</kbd>`).join("")}</div>
         <span class="story-coach-label">${def.label}</span>
       `
       const chip: CoachChip = {
