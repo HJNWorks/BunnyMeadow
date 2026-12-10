@@ -51,6 +51,6 @@ describe("board names", () => {
     const t = (key: string, vars?: Record<string, string>): string =>
       ((en as Record<string, string>)[key] ?? key).replace(/\{(\w+)\}/g, (_m, k: string) => vars?.[k] ?? "")
     const id = "0123456789abcdef0123456789abcdef"
-    expect(displayName(packName(0, 0), id, t)).toBe(`Mossy Hare #${nameTag(id)}`)
+    expect(displayName(packName(0, 0), nameTag(id), t)).toBe(`Mossy Hare #${nameTag(id)}`)
   })
 })

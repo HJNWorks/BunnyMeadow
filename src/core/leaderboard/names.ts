@@ -30,10 +30,11 @@ export function nameTag(player: string): string {
   return String((hash >>> 0) % 1000).padStart(3, "0")
 }
 
-export function displayName(name: number, player: string, t: (key: string, vars?: Record<string, string>) => string): string {
+/** `tag` comes from `nameTag`: board rows carry it, never the id it was made from. */
+export function displayName(name: number, tag: string, t: (key: string, vars?: Record<string, string>) => string): string {
   const [adjective, animal] = unpackName(name)
   const words = t("board.name", { adj: t(`board.adj.${adjective}`), animal: t(`board.animal.${animal}`) })
-  return `${words} #${nameTag(player)}`
+  return `${words} #${tag}`
 }
 
 /** A fresh random player id: 16 bytes of hex. */

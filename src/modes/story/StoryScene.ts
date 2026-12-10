@@ -3373,7 +3373,7 @@ export class StoryScene extends Phaser.Scene {
           save.progress.story.cleared.push(this.level.id)
         }
         recordStoryAttempt(save, this.level.id, runMs)
-        shareRun(save, { kind: "story", station: this.level.id, ms: Math.round(runMs) })
+        void shareRun(save, { kind: "story", station: this.level.id, ms: Math.round(runMs) })
         void this.awardPerfectHearts().then(() => persistSave())
       } catch {
         // The ledger still opens if the save fails.

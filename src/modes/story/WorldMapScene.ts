@@ -24,6 +24,7 @@ import { mountStoryMapArt } from "./mapArt"
 import { iconButton } from "../../ui/controls"
 import { icon } from "../../ui/icons"
 import { formatStoryTime, storyTimeRows } from "./storyTimes"
+import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
 
 const PATH_CSS = `
 .bm-root.story-map-root { overflow: hidden; }
@@ -427,7 +428,14 @@ export class WorldMapScene extends Phaser.Scene {
         })
         .join("")
       const total = rows.total === null ? blank : formatStoryTime(rows.total)
-      boardBody.innerHTML = `${chapters}<p><strong>${t("story.board.total")}</strong> ${total}</p>`
+      boardBody.innerHTML = globalBoardHtml(`${chapters}<p><strong>${t("story.board.total")}</strong> ${total}</p>`)
+      bindGlobalBoard(boardBody, {
+        scopes: () => [
+          { value: "story:total", label: t("story.board.total") },
+          ...rows.chapters.map((chapter) => ({ value: `story:${chapter.id}`, label: t(`story.chapter.${chapter.id}.title`) })),
+        ],
+        format: formatStoryTime,
+      })
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=board]").onclick = () => {
       getAudio().playSfx("confirm")
