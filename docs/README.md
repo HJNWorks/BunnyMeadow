@@ -19,6 +19,7 @@ page opens with what it is and links back to its hub.
 10. [ROADMAP.md](ROADMAP.md) and [iterations/README.md](iterations/README.md) - build order and the web iteration track.
 11. [superpowers/specs](superpowers/specs/2026-12-01-release-track-design.md) and [superpowers/plans](superpowers/plans/2026-12-01-release-track.md) - the release track to v0.3.0.
 12. [superpowers/specs](superpowers/specs/2026-12-10-ui-refresh-design.md) and [superpowers/plans](superpowers/plans/2026-12-10-ui-refresh.md) - the UI refresh: Meadow Day and Lantern Night themes.
+13. [superpowers/specs](superpowers/specs/2026-12-10-global-leaderboard-design.md) and [superpowers/plans](superpowers/plans/2026-12-10-global-leaderboard.md) - the opt-in global leaderboard.
 
 ## Map of the tree
 

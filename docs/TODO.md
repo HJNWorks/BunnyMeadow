@@ -41,5 +41,6 @@ Moved here by the author, not dropped. See [the spec](superpowers/specs/2026-12-
 - Art for the nine stations in `e2e/contrast-known.json`: raft and log tops, pins and cliffs,
   crowns, the mortar and stair paintings behind the pads.
 - West Pool court pillars.
+- Daily Endless seed on the global board (out of the leaderboard spec's first version).
 - Version 0.3.0 tag and release, on the author's word. Delete the merged branch
   `cursor/ink-feather-brush-path-8c56` then.
