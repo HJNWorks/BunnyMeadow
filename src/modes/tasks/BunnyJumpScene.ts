@@ -40,6 +40,8 @@ import {
 import { TaskRunner } from "./TaskRunner"
 import { PLAY_BAR_CSS, playIconButton } from "../../ui/playBar"
 import { shareRun } from "../../core/leaderboard/share"
+import { getPlatform } from "../../core/platform"
+import { topFiveHtml } from "../../ui/globalBoard"
 
 type PadSprite = Phaser.GameObjects.Image
 
@@ -79,6 +81,8 @@ const HUD_CSS = `
 }
 .bm-jump-hud .jump-card h2 { font: 32px var(--bm-font-display); margin: 0 0 12px; }
 .bm-jump-hud .jump-card p { line-height: 1.55; color: var(--bm-muted); }
+.bm-jump-hud .jump-board-top h3 { margin: 4px 0 6px; font: 600 16px var(--bm-font-ui); color: var(--bm-ink); }
+.bm-jump-hud .jump-board-top { text-align: left; }
 .bm-jump-hud .jump-card .jump-actions {
   display: flex;
   flex-direction: column;
@@ -135,6 +139,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     message: HTMLElement
     note: HTMLElement
     pausePanel: HTMLElement
+    boardTop: HTMLElement
   }
 
   constructor() {
@@ -519,8 +524,9 @@ export class BunnyJumpScene extends Phaser.Scene {
     if (rounded > save.progress.bunnyJumpBest) {
       save.progress.bunnyJumpBest = rounded
     }
-    shareRun(save, { kind: "jump", difficulty: save.settings.difficulty, meters: rounded, ms: Math.round(this.runMs) })
+    const sent = shareRun(save, { kind: "jump", difficulty: save.settings.difficulty, meters: rounded, ms: Math.round(this.runMs) })
     await persistSave()
+    await sent
   }
 
   private fail(): void {
@@ -529,7 +535,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     }
     this.ended = true
     this.physics.pause()
-    void this.persistBest()
+    void this.persistBest().then(() => this.showBoardTop())
     this.hudEls.overlay.hidden = false
     this.hudEls.title.textContent = t("task.bunny_jump.lost.title")
     this.hudEls.message.textContent = t("task.bunny_jump.lost.body", {
@@ -537,6 +543,19 @@ export class BunnyJumpScene extends Phaser.Scene {
       n: String(Math.floor(this.peak)),
     })
     requireEl<HTMLButtonElement>(this.hudEls.overlay, "[data-ui=play]").textContent = t("meadow.lost.retry")
+  }
+
+  /** While the player shares, the result card lists the global top five for this difficulty. */
+  private async showBoardTop(): Promise<void> {
+    const save = getSave()
+    if (!getPlatform().leaderboard.available || !save.settings.shareTimes) {
+      return
+    }
+    const diff = save.settings.difficulty
+    const list = await topFiveHtml(`jump:${diff}`, (meters) => `${meters} m`)
+    if (list && this.ended) {
+      this.hudEls.boardTop.innerHTML = `<h3>${t("board.jump.top", { diff: t(`diff.${diff}`) })}</h3>${list}`
+    }
   }
 
   private setPaused(on: boolean): void {
@@ -582,6 +601,7 @@ export class BunnyJumpScene extends Phaser.Scene {
           <div class="jump-card">
             <h2 data-ui="title"></h2>
             <p data-ui="message"></p>
+            <div class="jump-board-top" data-ui="boardTop"></div>
             <div class="jump-actions">
               <button type="button" class="bm-btn warm" data-ui="play">${t("meadow.lost.retry")}</button>
               <button type="button" class="bm-btn ghost" data-ui="toSelect">${t("task.run.toSelect")}</button>
@@ -623,6 +643,7 @@ export class BunnyJumpScene extends Phaser.Scene {
       message: requireEl(root, "[data-ui=message]"),
       note: requireEl(root, "[data-ui=note]"),
       pausePanel: requireEl(root, "[data-ui=pausePanel]"),
+      boardTop: requireEl(root, "[data-ui=boardTop]"),
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=pause]").onclick = () => this.setPaused(true)
     requireEl<HTMLButtonElement>(root, "[data-ui=back]").onclick = () => {

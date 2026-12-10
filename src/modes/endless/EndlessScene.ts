@@ -51,6 +51,8 @@ import {
   type WeatherHandle,
 } from "../story/shared/themeKit"
 import { shareRun } from "../../core/leaderboard/share"
+import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
+import { getPlatform } from "../../core/platform"
 
 type Ember = {
   sprite: Phaser.GameObjects.Image
@@ -143,7 +145,13 @@ const CSS = `
 .endless-lobby .endless-board th, .endless-lobby .endless-board td {
   text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--bm-line); font-size: 14px;
 }
-.endless-lobby .meadow-diff-chip.selected { background: var(--bm-accent); color: var(--bm-on-accent); }
+.endless-lobby .meadow-diff-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.endless-lobby .meadow-diff-chip {
+  border: 1px solid var(--bm-line); background: var(--bm-surface); color: var(--bm-ink);
+  border-radius: 999px; padding: 8px 14px; font: 600 13px var(--bm-font-ui); cursor: pointer;
+}
+.endless-lobby .meadow-diff-chip:hover { border-color: var(--bm-line-strong); }
+.endless-lobby .meadow-diff-chip.selected { background: var(--bm-accent); border-color: var(--bm-accent); color: var(--bm-on-accent); }
 ` + ITEM_TRAY_CSS + PLAY_BAR_CSS
 
 const LANTERN_GLOW_S = 1.6
@@ -206,6 +214,7 @@ export class EndlessScene extends Phaser.Scene {
   private paused = false
   /** Playing time of this run, pauses left out. The global board checks distance against it. */
   private runMs = 0
+  private globalBoard: { refresh: () => void } | null = null
   private ended = false
   private hintFlash = 0
 
@@ -250,12 +259,12 @@ export class EndlessScene extends Phaser.Scene {
         <div class="bm-eyebrow">${t("endless.lobby.eyebrow")}</div>
         <h1>${t("endless.lobby.title")}</h1>
         <p class="bm-tagline">${t("endless.lobby.tagline")}</p>
-        <p class="bm-tagline">${t("endless.lobby.scores")}</p>
+        <p class="bm-tagline">${t(getPlatform().leaderboard.available ? "endless.lobby.scoresShared" : "endless.lobby.scores")}</p>
         <div class="bm-field">
           <label>${t("settings.difficulty")}</label>
           <div class="meadow-diff-list" data-ui="diffList" role="listbox">${chips}</div>
         </div>
-        <div class="endless-board-wrap" data-ui="board">${board}</div>
+        <div class="endless-board-wrap">${globalBoardHtml(`<div data-ui="board">${board}</div>`)}</div>
         <div class="bm-actions bm-start">
           <button type="button" class="bm-btn warm" data-ui="start">${t("endless.lobby.start")}</button>
           <button type="button" class="bm-btn ghost" data-ui="back">${t("common.modes")}</button>
@@ -264,6 +273,13 @@ export class EndlessScene extends Phaser.Scene {
       `,
     )
     const root = this.lobbyShell.root
+    this.globalBoard = bindGlobalBoard(root, {
+      scopes: () => {
+        const diff = getSave().settings.difficulty
+        return [{ value: `endless:${diff}`, label: diffLabel(diff) }]
+      },
+      format: (meters) => `${meters} m`,
+    })
     root.querySelectorAll<HTMLButtonElement>("[data-diff]").forEach((btn) => {
       btn.onclick = () => {
         void this.selectDifficulty(btn.dataset.diff as DifficultyId)
@@ -307,6 +323,7 @@ export class EndlessScene extends Phaser.Scene {
       btn.classList.toggle("selected", btn.dataset.diff === id)
     })
     requireEl<HTMLElement>(root, "[data-ui=board]").innerHTML = this.leaderboardHtml(id)
+    this.globalBoard?.refresh()
   }
 
   private startRun(): void {
@@ -675,7 +692,7 @@ export class EndlessScene extends Phaser.Scene {
     runs.sort((a, b) => b.distance - a.distance)
     save.progress.endlessRuns[preset] = runs.slice(0, 10)
     const rank = save.progress.endlessRuns[preset].findIndex((r) => r.seed === this.generator.seed && r.distance === distance) + 1
-    shareRun(save, { kind: "endless", difficulty: preset, meters: distance, ms: Math.round(this.runMs), seed: this.generator.seed })
+    void shareRun(save, { kind: "endless", difficulty: preset, meters: distance, ms: Math.round(this.runMs), seed: this.generator.seed })
     await persistSave()
     if (this.hud) {
       this.hud.resultTitle.textContent = isBest ? t("endless.result.best") : t("endless.result.caught")
