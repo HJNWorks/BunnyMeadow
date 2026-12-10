@@ -203,12 +203,12 @@ const PATH_CSS = `
   .story-map-head .bm-icon-btn i { width: 36px; height: 36px; }
   .story-path-chapter { padding: 7px 12px; font-size: 13px; }
   .story-map-board { padding: 8px 14px; font-size: 13px; }
-  .story-map-body { grid-template-columns: 1fr; position: relative; }
+  .story-map-body { grid-template-columns: 1fr; position: relative; overflow: clip; }
   .story-map-side {
     position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 70%); z-index: 5; max-height: none; align-self: stretch;
-    transform: translateX(calc(100% + 16px)); transition: transform 0.2s; box-shadow: -10px 0 30px #0003;
+    transform: translateX(calc(100% + 16px)); visibility: hidden; transition: transform 0.2s, visibility 0s 0.2s; box-shadow: -10px 0 30px #0003;
   }
-  .story-map-side.is-open { transform: none; }
+  .story-map-side.is-open { transform: none; visibility: visible; transition: transform 0.2s; }
   .story-map-close { display: inline-grid; place-items: center; align-self: flex-start; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--bm-line); background: var(--bm-bg); color: var(--bm-ink); cursor: pointer; transform: scaleX(-1); }
   .story-map-side h2 { font-size: 20px; }
 }
