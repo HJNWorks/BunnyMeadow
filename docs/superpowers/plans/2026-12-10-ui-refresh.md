@@ -6,11 +6,11 @@ then the Pages workflow deploys `main`.
 
 ## Progress
 
-- [ ] PR 1 — tokens, Night theme, fonts
-- [ ] PR 2 — shared controls
-- [ ] PR 3 — Settings
-- [ ] PR 4 — Title
-- [ ] PR 5 — World Map
+- [x] PR 1 — tokens, Night theme, fonts (#24)
+- [x] PR 2 — shared controls (shipped with 3 to 5)
+- [x] PR 3 — Settings
+- [x] PR 4 — Title
+- [x] PR 5 — World Map
 - [ ] PR 6 — Story bar
 - [ ] PR 7 — other play bars, alias cleanup
 
