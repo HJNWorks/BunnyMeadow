@@ -239,11 +239,7 @@ const TOUCH_CSS = `
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .bm-story-hud .meadow-bar .bm-btn:not(.bm-play-icon),
-  .bm-endless-hud .endless-bar .bm-btn,
-  .bm-jump-hud .jump-bar .bm-btn { padding: 4px 12px; font-size: 13px; min-height: 32px; }
   .bm-story-hud .meadow-bar .bm-btn.ghost { background: var(--bm-glass); }
-  .bm-endless-hud .endless-bar, .bm-jump-hud .jump-bar { padding: 3px 10px; font-size: 13px; }
   .bm-play-hearts { top: 8px; left: 10px; padding: 3px 8px; font-size: 15px; }
   .bm-play-hearts [data-ui=gravStat] { font-size: 10px; }
   .bm-play-center { top: 6px; width: min(640px, 54%); }

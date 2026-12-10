@@ -14,26 +14,30 @@ export function setPlayIcon(button: HTMLElement, name: IconName, label: string):
 }
 
 /**
- * One slim glass row above the playfield: eyebrow, name and goal on the left, icon buttons on
- * the right. `.bm-play-top` wraps the scene's own header and button row, which keep their
- * classes. Short screens (touch phones) keep the compact layout from TouchControls. Add this
- * after the scene's own CSS so it wins over the scene's header and bar boxes.
+ * One slim glass row above the playfield. Story puts eyebrow, name and goal on the left
+ * (`.bm-play-title`), the other modes a row of stats (`.bm-play-stats`), and every mode ends
+ * with icon buttons (`.bm-play-actions`). `.bm-play-top` wraps the scene's own elements, which
+ * keep their classes. Add this after the scene's own CSS so it wins over the scene's boxes.
+ * Short screens (touch phones) get a tighter row. Story splits it apart there, see StoryScene.
  */
 export const PLAY_BAR_CSS = `
+.bm-play-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 50px;
+  margin: 0;
+  padding: 5px 6px 5px 16px;
+  border-radius: 16px;
+  background: var(--bm-glass);
+  border: 1px solid var(--bm-line);
+  box-shadow: 0 8px 18px #2a3d2412;
+  backdrop-filter: blur(6px);
+  color: var(--bm-ink);
+  font: 15px var(--bm-font-ui);
+  pointer-events: auto;
+}
 @media (min-height: 501px) {
-  .bm-play-top {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 50px;
-    padding: 5px 6px 5px 16px;
-    border-radius: 16px;
-    background: var(--bm-glass);
-    border: 1px solid var(--bm-line);
-    box-shadow: 0 8px 18px #2a3d2412;
-    backdrop-filter: blur(6px);
-    pointer-events: auto;
-  }
   .bm-play-top > .bm-play-title,
   .bm-play-top > .bm-play-actions {
     background: none;
@@ -57,15 +61,22 @@ export const PLAY_BAR_CSS = `
     flex: 1 1 auto; min-width: 0; margin: 0; font-size: 14px;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .bm-play-top .bm-play-actions,
-  .bm-play-top .bm-play-actions > div { flex: none; display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; width: auto; }
+  .bm-play-top .bm-play-actions > div { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; width: auto; }
 }
+.bm-play-top .bm-play-actions { flex: none; display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.bm-play-stats {
+  display: flex; flex: 1 1 auto; min-width: 0; flex-wrap: wrap;
+  align-items: baseline; gap: 4px 20px; color: var(--bm-muted); font-size: 14px;
+}
+.bm-play-stats strong { margin-left: 4px; color: var(--bm-ink); font-size: 17px; font-weight: 700; }
 .bm-btn.bm-play-icon {
   width: 40px; height: 40px; min-height: 40px; padding: 0; margin: 0 !important;
   display: inline-grid; place-items: center; border-radius: 50%;
 }
 @media (max-height: 500px) {
-  .bm-play-top { display: contents; }
-  .bm-btn.bm-play-icon { width: 36px; height: 36px; min-height: 36px; }
+  .bm-play-top { min-height: 0; gap: 10px; padding: 3px 4px 3px 10px; font-size: 13px; }
+  .bm-play-stats { gap: 2px 12px; font-size: 12px; }
+  .bm-play-stats strong { font-size: 14px; }
+  .bm-btn.bm-play-icon { width: 34px; height: 34px; min-height: 34px; }
 }
 `
