@@ -138,5 +138,9 @@ Each PR passes `npm run build` and the smoke test, and stays near 150 changed li
 - Fonts add 76 KB (Latin subsets, measured in PR 1). They load after the title art and do not
   count toward the art budget.
 - German labels run about 30% longer. The rail and the bar are checked in German at 1280×720.
+  `e2e/languages-fit.spec.ts` does this in English, German and Chinese, at 1280×720 and 844×390.
+  It found the German Settings title and Task bar name running into their neighbours. To fix it,
+  the rail grew to 272 px, and the Meadow and Task bars show only the name, without eyebrow and
+  tagline.
 - New strings (section names, "Saved", the progress line) need the native German and Chinese
   read, added to the existing backlog item.

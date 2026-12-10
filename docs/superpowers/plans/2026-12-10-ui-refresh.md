@@ -67,3 +67,12 @@ then the Pages workflow deploys `main`.
 2. Remove the `--bm-card`, `--bm-border` and `--bm-eyebrow` aliases.
 3. e2e `play-bars.spec.ts`: every bar is one row at 1280×720 and all its text is at least 4.5:1 in
    both themes.
+
+## Follow-up — language and phone fit (`fix/ui-fit`)
+
+1. German Settings title fits the rail. Meadow and Task bars show only the name, so German stats
+   never run into it. The Night Watch timer reads "Dawn" in every language (`hud.dawn`).
+2. Menu shells tighten below 520 px tall: Mode Select and Task Select fit a phone held sideways.
+3. The closed World Map panel is hidden and clipped, so focus can never scroll the page sideways.
+4. e2e `languages-fit.spec.ts`: menus fit and cut no label, bars keep name, stats and buttons
+   apart, in English, German and Chinese.
