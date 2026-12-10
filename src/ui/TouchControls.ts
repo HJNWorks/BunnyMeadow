@@ -178,11 +178,11 @@ const TOUCH_CSS = `
   border-radius: 50%;
   background: #fffaf038;
   border: 2px solid #fffaf0d9;
-  outline: 1.5px solid #34583e99;
-  color: #34583e;
+  outline: 1.5px solid color-mix(in srgb, var(--bm-accent) 60%, transparent);
+  color: var(--bm-accent);
 }
 .bm-touch-btn.is-jump { width: 80px; height: 80px; }
-.bm-touch-btn svg { width: 46%; height: 46%; pointer-events: none; filter: drop-shadow(0 0 2px #fffaf0) drop-shadow(0 0 2px #fffaf0); }
+.bm-touch-btn svg { width: 46%; height: 46%; pointer-events: none; filter: drop-shadow(0 0 2px var(--bm-surface)) drop-shadow(0 0 2px var(--bm-surface)); }
 .bm-touch-btn.is-down { background: #34583ea6; }
 .bm-touch-turn {
   position: fixed;
@@ -197,8 +197,8 @@ const TOUCH_CSS = `
   max-width: 320px;
   padding: 24px;
   border-radius: 24px;
-  background: #fffaf0;
-  color: #34583e;
+  background: var(--bm-surface);
+  color: var(--bm-accent);
   font: 20px Georgia, "Times New Roman", serif;
   text-align: center;
 }
@@ -242,7 +242,7 @@ const TOUCH_CSS = `
   .bm-story-hud .meadow-bar .bm-btn,
   .bm-endless-hud .endless-bar .bm-btn,
   .bm-jump-hud .jump-bar .bm-btn { padding: 4px 12px; font-size: 13px; min-height: 32px; }
-  .bm-story-hud .meadow-bar .bm-btn.ghost { background: #fffaf0e6; }
+  .bm-story-hud .meadow-bar .bm-btn.ghost { background: var(--bm-glass); }
   .bm-endless-hud .endless-bar, .bm-jump-hud .jump-bar { padding: 3px 10px; font-size: 13px; }
   .bm-play-hearts { top: 8px; left: 10px; padding: 3px 8px; font-size: 15px; }
   .bm-play-hearts [data-ui=gravStat] { font-size: 10px; }

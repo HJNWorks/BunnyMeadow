@@ -235,16 +235,16 @@ export const CONTROL_COACH_CSS = `
   gap:4px;
   padding:8px 10px;
   border-radius:14px;
-  background:#fffaf0ee;
-  border:1px solid #cbd2ba;
+  background:var(--bm-glass);
+  border:1px solid var(--bm-line);
   box-shadow:0 8px 18px #26432422;
-  color:#304c39;
-  font:12px system-ui, sans-serif;
+  color:var(--bm-ink);
+  font:12px var(--bm-font-ui);
 }
 .story-coach-chip.is-docked {
   padding:4px 8px;
   box-shadow:none;
-  background:#fffaf0;
+  background:var(--bm-surface);
 }
 .story-coach-chip.is-slot {
   opacity:0;
@@ -268,24 +268,24 @@ export const CONTROL_COACH_CSS = `
   height:28px;
   padding:0 8px;
   border-radius:8px;
-  border:1px solid #a7b38f;
-  background:linear-gradient(#fffdf7, #eef2e0);
-  font:700 12px system-ui, sans-serif;
-  color:#34583e;
-  box-shadow:0 2px 0 #a7b38f;
+  border:1px solid var(--bm-line-strong);
+  background:linear-gradient(var(--bm-surface), var(--bm-icon-well));
+  font:700 12px var(--bm-font-ui);
+  color:var(--bm-accent);
+  box-shadow:0 2px 0 var(--bm-line-strong);
 }
 .story-coach-chip.is-docked .story-coach-keys kbd {
   min-width:22px;
   height:22px;
   font-size:11px;
-  box-shadow:0 1px 0 #a7b38f;
+  box-shadow:0 1px 0 var(--bm-line-strong);
 }
 .story-coach-label {
   letter-spacing:0.04em;
   text-transform:uppercase;
   font-weight:700;
   font-size:10px;
-  color:#71816e;
+  color:var(--bm-muted);
 }
 .story-coach-chip.is-docked .story-coach-label {
   font-size:9px;
