@@ -20,6 +20,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      VITE_LEADERBOARD_URL: https://bunnymeadow-board.wagnerp4.workers.dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,3 +45,13 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Check the global board
+        run: |
+          if curl -fsS --max-time 20 -H "Origin: https://hjnworks.github.io" -D headers.txt \
+            "$VITE_LEADERBOARD_URL/v1/boards?scope=story:total" -o board.json; then
+            cat board.json
+            grep -qi "^access-control-allow-origin: https://hjnworks.github.io" headers.txt \
+              || echo "::warning::The global board did not allow the Pages origin"
+          else
+            echo "::warning::The global board did not answer; the game shows local times only"
+          fi
