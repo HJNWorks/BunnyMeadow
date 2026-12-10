@@ -18,5 +18,7 @@ export default defineConfig({
     command: "npm run dev",
     url: "http://localhost:8080/games/bunny-meadow/",
     reuseExistingServer: !CI,
+    // A board URL nobody serves: e2e/global-board.spec.ts answers it with page.route.
+    env: { VITE_LEADERBOARD_URL: "https://board.test" },
   },
 })
