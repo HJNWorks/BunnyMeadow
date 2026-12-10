@@ -8,7 +8,7 @@ const PATHS = {
   muted: `<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/>`,
   pause: `<path d="M9 6v12M15 6v12"/>`,
   map: `<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>`,
-  assist: `<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/>`,
+  assist: `<circle cx="12" cy="4.6" r="1.9"/><path d="M5 8.6l7 1.6 7-1.6M12 10.2v4.8l-3.2 6M12 15l3.2 6"/>`,
   controls: `<rect x="3" y="7" width="18" height="10" rx="3"/><path d="M7 12h3M8.5 10.5v3M15 11h.01M17 13h.01"/>`,
   tools: `<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>`,
   sun: `<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6"/>`,

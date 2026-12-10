@@ -4,12 +4,26 @@ import { getAudio } from "../core/audio"
 import { getPlatform } from "../core/platform"
 import type { LanguageId } from "../core/save"
 import { getSave, persistSave } from "../core/session"
-import { applyAccessibilityDom, applyThemeDom } from "../core/a11y"
+import { applyAccessibilityDom, applyThemeDom, type ThemeId } from "../core/a11y"
 import { getInput } from "../core/input"
 import { mountDomShell, requireEl } from "../ui/DomShell"
+import { bindKeyCapture, bindSegmented, bindSlider, keyBinder, segmented, slider, toggle } from "../ui/controls"
+import { icon, type IconName } from "../ui/icons"
 import { isEditorEnabled, startEditor } from "../modes/story/editor"
 import { writeAllStoryOverlays } from "../modes/story/editor/applyAllMaps"
 import { getContentFlags } from "../core/ModeContext"
+
+type Section = "audio" | "assists" | "keys" | "tools"
+
+const A11Y_KEYS = ["invincible", "slowTime", "autoDash", "highContrast", "reducedMotion", "largerText"] as const
+const KEY_ACTIONS = [
+  ["dash", "settings.dashKey", "KeyR"],
+  ["jump", "settings.jumpKey", "Space"],
+  ["pause", "settings.pauseKey", "KeyP"],
+] as const
+
+// Kept across restarts (language change) so the open section stays open.
+let lastSection: Section = "audio"
 
 export class SettingsScene extends Phaser.Scene {
   private returnTo = "Title"
@@ -21,10 +35,7 @@ export class SettingsScene extends Phaser.Scene {
 
   init(data?: { returnTo?: string; taskId?: string }): void {
     this.returnTo = data?.returnTo ?? "Title"
-    this.returnData = {}
-    if (data?.taskId) {
-      this.returnData.taskId = data.taskId
-    }
+    this.returnData = data?.taskId ? { taskId: data.taskId } : {}
   }
 
   create(): void {
@@ -32,188 +43,145 @@ export class SettingsScene extends Phaser.Scene {
     const save = getSave()
     const showMap = isEditorEnabled()
     const showWorkshop = showMap || getContentFlags().assetWorkshop === true
+    const sections: [Section, IconName, string][] = [
+      ["audio", "sound", t("settings.section.audio")],
+      ["assists", "assist", t("settings.a11y")],
+      ["keys", "controls", t("settings.section.keys")],
+    ]
+    if (showMap || showWorkshop) {
+      sections.push(["tools", "tools", t("settings.section.tools")])
+    }
+    const open = sections.some(([id]) => id === lastSection) ? lastSection : "audio"
+    const audio = save.settings.audio
+
+    const panes: Record<Section, string> = {
+      audio: `
+        ${slider({ label: t("settings.audio.master"), value: audio.master * 100, attr: 'data-ui="master"' })}
+        ${slider({ label: t("settings.audio.music"), value: audio.music * 100, attr: 'data-ui="music"' })}
+        ${slider({ label: t("settings.audio.sfx"), value: audio.sfx * 100, attr: 'data-ui="sfx"' })}`,
+      assists: `
+        <div class="bm-set-toggles">
+          ${A11Y_KEYS.map((key) => toggle({ label: t(`a11y.${key}`), checked: save.settings.accessibility[key], attr: `data-a11y="${key}"` })).join("")}
+        </div>
+        <div class="bm-actions bm-start"><button type="button" class="bm-btn ghost" data-ui="fullscreen">${t("settings.fullscreen")}</button></div>`,
+      keys: `
+        <div class="bm-set-keys">
+          ${KEY_ACTIONS.map(([action, label, fallback]) => keyBinder({ label: t(label), code: save.settings.bindings[action][0] ?? fallback, attr: `data-bind="${action}"` })).join("")}
+        </div>
+        <p class="bm-tagline">${t("settings.keys.hint")}</p>`,
+      tools: `
+        ${showMap ? `<section class="bm-tool-card"><h3>${t("editor.title")}</h3><p class="bm-tagline">${t("editor.note")}</p>
+          <div class="bm-actions bm-start"><button type="button" class="bm-btn" data-ui="editorOpen">${t("editor.open")}</button>
+          <button type="button" class="bm-btn ghost" data-ui="applyMaps">${t("editor.applyMaps")}</button></div>
+          <p class="bm-tagline" data-ui="applyMapsStatus"></p></section>` : ""}
+        ${showWorkshop ? `<section class="bm-tool-card"><h3>${t("workshop.title")}</h3><p class="bm-tagline">${t("workshop.cardNote")}</p>
+          <div class="bm-actions bm-start"><button type="button" class="bm-btn" data-ui="openWorkshop">${t("workshop.open")}</button></div></section>` : ""}`,
+    }
+
     const { root } = mountDomShell(
       this,
       `
-      <div class="bm-shell bm-settings">
-        <div class="bm-settings-head">
+      <div class="bm-settings2">
+        <nav class="bm-set-rail" role="tablist" aria-label="${t("settings.title")}">
           <h1>${t("settings.title")}</h1>
-          <div class="bm-settings-tools">
-            <div class="bm-field bm-theme-field">
-              <label for="theme">${t("settings.theme")}</label>
-              <button type="button" id="theme" class="bm-theme" data-ui="theme" aria-pressed="${save.settings.theme === "dark" ? "true" : "false"}" aria-label="${t(save.settings.theme === "dark" ? "settings.theme.light" : "settings.theme.dark")}">
-                <svg class="bm-theme-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  <path d="M15 3.2A8.2 8.2 0 1 0 20.8 14 7 7 0 0 1 15 3.2z" fill="currentColor"/>
-                </svg>
-                <svg class="bm-theme-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" fill="currentColor"/>
-                  <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M19.2 4.8l-1.6 1.6M6.4 17.6l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-                </svg>
-              </button>
-            </div>
-            <div class="bm-field">
-              <label for="language">${t("settings.language")}</label>
-              <select id="language" data-ui="language">
-                <option value="en" ${save.settings.language === "en" ? "selected" : ""}>English</option>
-                <option value="de" ${save.settings.language === "de" ? "selected" : ""}>Deutsch</option>
-                <option value="zh" ${save.settings.language === "zh" ? "selected" : ""}>中文</option>
-              </select>
-            </div>
+          ${sections
+            .map(([id, ico, label]) => `<button type="button" role="tab" class="bm-set-tab" data-tab="${id}" aria-selected="${id === open}">${icon(ico)}<span>${label}</span></button>`)
+            .join("")}
+          <button type="button" class="bm-btn ghost bm-set-back" data-ui="back">${t("common.back")}</button>
+        </nav>
+        <main class="bm-set-main">
+          <div class="bm-set-top">
+            <div><span class="bm-set-label">${t("settings.theme")}</span>${segmented({ name: "theme", label: t("settings.theme"), value: save.settings.theme, options: [{ value: "light", label: t("settings.theme.light") }, { value: "dark", label: t("settings.theme.dark") }] })}</div>
+            <div><span class="bm-set-label">${t("settings.language")}</span>${segmented({ name: "language", label: t("settings.language"), value: save.settings.language, options: [{ value: "en", label: "English" }, { value: "de", label: "Deutsch" }, { value: "zh", label: "中文" }] })}</div>
           </div>
-        </div>
-        <h2>${t("settings.section.audio")}</h2>
-        <div class="bm-settings-audio">
-          <div class="bm-field">
-            <label>${t("settings.audio.master")} <span data-ui="masterVal">${Math.round(save.settings.audio.master * 100)}</span>%</label>
-            <input data-ui="master" type="range" min="0" max="100" value="${Math.round(save.settings.audio.master * 100)}" />
-          </div>
-          <div class="bm-field">
-            <label>${t("settings.audio.music")} <span data-ui="musicVal">${Math.round(save.settings.audio.music * 100)}</span>%</label>
-            <input data-ui="music" type="range" min="0" max="100" value="${Math.round(save.settings.audio.music * 100)}" />
-          </div>
-          <div class="bm-field">
-            <label>${t("settings.audio.sfx")} <span data-ui="sfxVal">${Math.round(save.settings.audio.sfx * 100)}</span>%</label>
-            <input data-ui="sfx" type="range" min="0" max="100" value="${Math.round(save.settings.audio.sfx * 100)}" />
-          </div>
-        </div>
-        <h2>${t("settings.a11y")}</h2>
-        <div class="bm-settings-checks">
-        ${(["invincible", "slowTime", "autoDash", "highContrast", "reducedMotion", "largerText"] as const)
-          .map(
-            (key) => `
-          <label class="bm-check">
-            <input type="checkbox" data-a11y="${key}" ${save.settings.accessibility[key] ? "checked" : ""} />
-            ${t(`a11y.${key}`)}
-          </label>`,
-          )
-          .join("")}
-        </div>
-        ${showMap || showWorkshop
-          ? `
-        <div class="bm-tool-row">
-          ${showMap
-            ? `
-          <section class="bm-tool-card">
-            <h2>${t("editor.title")}</h2>
-            <p class="bm-tagline">${t("editor.note")}</p>
-            <div class="bm-actions bm-start">
-              <button type="button" class="bm-btn" data-ui="editorOpen">${t("editor.open")}</button>
-              <button type="button" class="bm-btn" data-ui="applyMaps">${t("editor.applyMaps")}</button>
-            </div>
-            <p class="bm-tagline" data-ui="applyMapsStatus"></p>
-          </section>
-            `
-            : ""}
-          ${showWorkshop
-            ? `
-          <section class="bm-tool-card">
-            <h2>${t("workshop.title")}</h2>
-            <p class="bm-tagline">${t("workshop.cardNote")}</p>
-            <div class="bm-actions bm-start">
-              <button type="button" class="bm-btn" data-ui="openWorkshop">${t("workshop.open")}</button>
-            </div>
-          </section>
-            `
-            : ""}
-        </div>
-          `
-          : ""}
-        <h2>${t("settings.section.keys")}</h2>
-        <div class="bm-settings-keys">
-          <div class="bm-field">
-            <label>${t("settings.dashKey")}</label>
-            <input data-ui="dashKey" value="${save.settings.bindings.dash[0] ?? "KeyR"}" />
-          </div>
-          <div class="bm-field">
-            <label>${t("settings.jumpKey")}</label>
-            <input data-ui="jumpKey" value="${save.settings.bindings.jump[0] ?? "Space"}" />
-          </div>
-          <div class="bm-field">
-            <label>${t("settings.pauseKey")}</label>
-            <input data-ui="pauseKey" value="${save.settings.bindings.pause[0] ?? "KeyP"}" />
-          </div>
-        </div>
-        <div class="bm-actions bm-start">
-          <button type="button" class="bm-btn" data-ui="fullscreen">${t("settings.fullscreen")}</button>
-          <button type="button" class="bm-btn warm" data-ui="save">${t("settings.save")}</button>
-          <button type="button" class="bm-btn ghost" data-ui="back">${t("common.back")}</button>
-        </div>
+          ${sections
+            .map(([id, , label]) => `<section class="bm-set-pane" role="tabpanel" data-pane="${id}" ${id === open ? "" : "hidden"}><h2>${label}</h2>${panes[id]}</section>`)
+            .join("")}
+          <p class="bm-set-saved" data-ui="saved" role="status" aria-live="polite"></p>
+        </main>
       </div>
       `,
     )
 
-    const bindRange = (ui: string, valUi: string, apply: (n: number) => void): void => {
-      const input = requireEl<HTMLInputElement>(root, `[data-ui=${ui}]`)
-      const label = requireEl<HTMLElement>(root, `[data-ui=${valUi}]`)
-      input.oninput = () => {
-        const n = Number(input.value) / 100
-        label.textContent = String(Math.round(n * 100))
-        apply(n)
+    const saved = requireEl<HTMLElement>(root, "[data-ui=saved]")
+    let savedTimer = 0
+    const commit = async (): Promise<void> => {
+      await persistSave()
+      saved.innerHTML = `${icon("check", 16)}<span>${t("settings.saved")}</span>`
+      window.clearTimeout(savedTimer)
+      savedTimer = window.setTimeout(() => (saved.textContent = ""), 1800)
+    }
+
+    for (const tab of root.querySelectorAll<HTMLButtonElement>("[data-tab]")) {
+      tab.onclick = () => {
+        lastSection = tab.dataset.tab as Section
+        getAudio().playSfx("confirm")
+        for (const other of root.querySelectorAll<HTMLButtonElement>("[data-tab]")) {
+          other.setAttribute("aria-selected", String(other === tab))
+        }
+        for (const pane of root.querySelectorAll<HTMLElement>("[data-pane]")) {
+          pane.hidden = pane.dataset.pane !== lastSection
+        }
       }
     }
 
-    const themeBtn = requireEl<HTMLButtonElement>(root, "[data-ui=theme]")
-    themeBtn.onclick = () => {
-      getAudio().playSfx("confirm")
-      const next = getSave()
-      next.settings.theme = next.settings.theme === "dark" ? "light" : "dark"
-      applyThemeDom(next.settings.theme)
-      const dark = next.settings.theme === "dark"
-      themeBtn.setAttribute("aria-pressed", dark ? "true" : "false")
-      themeBtn.setAttribute("aria-label", t(dark ? "settings.theme.light" : "settings.theme.dark"))
-      void persistSave()
+    bindSegmented(root, "theme", (value) => {
+      getSave().settings.theme = value as ThemeId
+      applyThemeDom(value as ThemeId)
+      void commit()
+    })
+    bindSegmented(root, "language", (value) => {
+      getSave().settings.language = value as LanguageId
+      setLanguage(value as LanguageId)
+      void persistSave().then(() => this.scene.restart({ returnTo: this.returnTo, ...this.returnData }))
+    })
+
+    const audioSetters = {
+      master: (n: number) => getAudio().setMaster(n),
+      music: (n: number) => getAudio().setMusic(n),
+      sfx: (n: number) => getAudio().setSfx(n),
+    }
+    for (const [key, set] of Object.entries(audioSetters) as [keyof typeof audioSetters, (n: number) => void][]) {
+      bindSlider(
+        requireEl<HTMLInputElement>(root, `[data-ui=${key}]`),
+        (v) => set(v / 100),
+        (v) => {
+          getSave().settings.audio[key] = v / 100
+          void commit()
+        },
+      )
     }
 
-    bindRange("master", "masterVal", (n) => getAudio().setMaster(n))
-    bindRange("music", "musicVal", (n) => getAudio().setMusic(n))
-    bindRange("sfx", "sfxVal", (n) => getAudio().setSfx(n))
+    for (const key of A11Y_KEYS) {
+      const box = requireEl<HTMLInputElement>(root, `[data-a11y=${key}]`)
+      box.onchange = () => {
+        const next = getSave()
+        next.settings.accessibility[key] = box.checked
+        applyAccessibilityDom(next.settings.accessibility)
+        void commit()
+      }
+    }
+
+    const stops = KEY_ACTIONS.map(([action]) =>
+      bindKeyCapture(requireEl<HTMLButtonElement>(root, `[data-bind=${action}]`), t("settings.keys.press"), (code) => {
+        const next = getSave()
+        next.settings.bindings[action] = [code]
+        getInput().setBindings(next.settings.bindings)
+        void commit()
+      }),
+    )
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      stops.forEach((stop) => stop())
+      window.clearTimeout(savedTimer)
+    })
 
     requireEl<HTMLButtonElement>(root, "[data-ui=fullscreen]").onclick = () => {
       void getPlatform().window.setFullscreen(!getPlatform().window.isFullscreen())
     }
 
-    requireEl<HTMLButtonElement>(root, "[data-ui=save]").onclick = async () => {
-      getAudio().playSfx("confirm")
-      const next = getSave()
-      next.settings.language = requireEl<HTMLSelectElement>(root, "[data-ui=language]")
-        .value as LanguageId
-      next.settings.audio.master =
-        Number(requireEl<HTMLInputElement>(root, "[data-ui=master]").value) / 100
-      next.settings.audio.music =
-        Number(requireEl<HTMLInputElement>(root, "[data-ui=music]").value) / 100
-      next.settings.audio.sfx = Number(requireEl<HTMLInputElement>(root, "[data-ui=sfx]").value) / 100
-      for (const key of [
-        "invincible",
-        "slowTime",
-        "autoDash",
-        "highContrast",
-        "reducedMotion",
-        "largerText",
-      ] as const) {
-        next.settings.accessibility[key] = requireEl<HTMLInputElement>(
-          root,
-          `[data-a11y=${key}]`,
-        ).checked
-      }
-      next.settings.bindings.dash = [
-        requireEl<HTMLInputElement>(root, "[data-ui=dashKey]").value || "KeyR",
-      ]
-      next.settings.bindings.jump = [
-        requireEl<HTMLInputElement>(root, "[data-ui=jumpKey]").value || "Space",
-      ]
-      next.settings.bindings.pause = [
-        requireEl<HTMLInputElement>(root, "[data-ui=pauseKey]").value || "KeyP",
-      ]
-      setLanguage(next.settings.language)
-      getAudio().applyFromSave(next)
-      getInput().setBindings(next.settings.bindings)
-      applyAccessibilityDom(next.settings.accessibility)
-      await persistSave()
-      this.scene.restart()
-    }
-
     requireEl<HTMLButtonElement>(root, "[data-ui=back]").onclick = () => {
       getAudio().playSfx("cancel")
+      lastSection = "audio"
       this.scene.start(this.returnTo, this.returnData)
     }
 
