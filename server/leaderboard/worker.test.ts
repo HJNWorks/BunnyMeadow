@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs"
 import { DatabaseSync } from "node:sqlite"
 import { beforeEach, describe, expect, it } from "vitest"
 import { storyClockChapters } from "../../src/modes/story/path"
-import type { Db, PublicRow, Statement } from "./src/store"
+import type { BoardView } from "../../src/core/leaderboard/boards"
+import type { Db, Statement } from "./src/store"
 import { handle, parseRun, type Env } from "./src/worker"
 
 /** D1's statement API over node:sqlite, so the real SQL runs in tests. */
@@ -39,7 +40,7 @@ const call = async (method: string, path: string, body?: unknown, headers: Recor
   return { status: response.status, json: (response.status === 204 ? null : await response.json()) as Record<string, unknown>, headers: response.headers }
 }
 const board = async (scope: string, player?: string) =>
-  (await call("GET", `/v1/boards?scope=${scope}${player ? `&player=${player}` : ""}`)).json as { rows: PublicRow[]; me: PublicRow | null }
+  (await call("GET", `/v1/boards?scope=${scope}${player ? `&player=${player}` : ""}`)).json as BoardView
 const story = (player: string, station: string, ms: number, name = 0) =>
   call("POST", "/v1/runs", { player, name, run: { kind: "story", station, ms } })
 

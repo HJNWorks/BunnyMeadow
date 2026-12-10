@@ -17,4 +17,4 @@ export function getPlatform(): Platform {
   return platform
 }
 
-export type { Platform, SaveStore, Achievements, WindowControl, Presence } from "./types"
+export type { Platform, SaveStore, Achievements, WindowControl, Presence, Leaderboard } from "./types"
