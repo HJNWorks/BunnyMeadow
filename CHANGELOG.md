@@ -20,6 +20,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Squishy Mochi Bun rendering (`drawBunny.ts`, `storyTextures.ts`): Mei renders as a soft
+  shaded round mochi ball with glossy chestnut eyes, airbrushed blush, pom-pom tail, Holland
+  lop ears framing her cheeks, and dynamic ear/squash/scarf/lantern motion across Story,
+  Endless, Bunny Jump, Meadow, Moon Tasks, and Customize, plus subtle breeze whiskers and
+  breathing on the startup screen painting.
 - Animated startup painting (`titleArt.ts`): stars arc into place on startup and twinkle,
   glowing osmanthus blossoms drift from the moon to awaken silver Moon Pool ripples on the
   pond (also on click/tap), lanterns/sunbeams/moon/windows emit organic light with pollen
