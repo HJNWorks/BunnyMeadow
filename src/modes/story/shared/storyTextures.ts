@@ -1,10 +1,33 @@
 import Phaser from "phaser"
-import { drawBunny } from "../../../render/drawBunny"
+import { drawBunny, type BunnyMotion } from "../../../render/drawBunny"
 import { listStoryStampIds, stampCanvas } from "../../../render/stamps"
 import { getSave } from "../../../core/session"
 import { listWorkshopTextures } from "../../../fx/workshop/overlayStore"
 import { listEnemyKits } from "./enemyKit"
 import { listItemLooks } from "./itemLooks"
+
+export type PlayerPoseId =
+  | "idle"
+  | "breathe"
+  | "blink"
+  | "run0"
+  | "run1"
+  | "rise"
+  | "fall"
+  | "glide"
+  | "dash"
+
+const PLAYER_POSES: readonly (readonly [PlayerPoseId, BunnyMotion])[] = [
+  ["idle", {}],
+  ["breathe", { squashX: 0.986, squashY: 1.016, earBack: 0.06, windX: -0.15, flutter: 0.25, time: 0.7 }],
+  ["blink", { blink: true, earBack: 0.04, windX: -0.1 }],
+  ["run0", { squashX: 0.97, squashY: 1.035, earBack: 0.3, windX: -0.55, flutter: 0.7, time: 0.2 }],
+  ["run1", { squashX: 1.03, squashY: 0.97, earBack: 0.18, earSpread: 0.08, windX: -0.55, flutter: 0.7, time: 0.5 }],
+  ["rise", { squashX: 0.95, squashY: 1.06, earBack: 0.36, earSpread: 0.04, windX: -0.35, flutter: 0.45, time: 0.3 }],
+  ["fall", { squashX: 1.03, squashY: 0.97, earBack: -0.12, earSpread: 0.26, windX: -0.35, flutter: 0.6, time: 0.9 }],
+  ["glide", { squashX: 1.03, squashY: 0.97, earBack: -0.14, earSpread: 0.44, windX: -0.5, flutter: 0.9, time: 1.3 }],
+  ["dash", { squashX: 1.09, squashY: 0.92, earBack: 0.74, earSpread: -0.06, windX: -1.05, flutter: 1.1, time: 1.7 }],
+]
 
 export function buildPlayerTexture(scene: Phaser.Scene): string {
   const save = getSave()
@@ -12,20 +35,75 @@ export function buildPlayerTexture(scene: Phaser.Scene): string {
   if (scene.textures.exists(playerKey)) {
     scene.textures.remove(playerKey)
   }
+  const cellW = 64
+  const cellH = 72
   const canvas = document.createElement("canvas")
-  canvas.width = 64
-  canvas.height = 72
+  canvas.width = cellW * PLAYER_POSES.length
+  canvas.height = cellH
   const ctx = canvas.getContext("2d")
   if (ctx) {
-    drawBunny(ctx, 32, 40, {
+    const cosmetics = {
       fur: save.player.fur,
       ears: save.player.ears,
       accessory: save.player.accessory,
+    }
+    PLAYER_POSES.forEach(([, motion], i) => {
+      drawBunny(ctx, i * cellW + 32, 40, cosmetics, motion)
     })
-    scene.textures.addCanvas(playerKey, canvas)
+    const tex = scene.textures.addCanvas(playerKey, canvas)
+    if (tex) {
+      tex.add(0, 0, 0, 0, cellW, cellH)
+      PLAYER_POSES.forEach(([pose], i) => {
+        tex.add(pose, 0, i * cellW, 0, cellW, cellH)
+      })
+      tex.firstFrame = "idle"
+    }
     return playerKey
   }
   return "story_bunny"
+}
+
+export function pickPlayerPose(opts: {
+  vx: number
+  vy: number
+  onFloor: boolean
+  dashing: boolean
+  gliding?: boolean
+  timeSec: number
+  reducedMotion: boolean
+}): PlayerPoseId {
+  if (opts.dashing) return "dash"
+  if (!opts.onFloor) {
+    if (opts.gliding) return "glide"
+    return opts.vy > 40 ? "fall" : "rise"
+  }
+  if (opts.reducedMotion) return "idle"
+  if (Math.abs(opts.vx) > 24) {
+    return Math.floor(opts.timeSec * 9) % 2 === 0 ? "run0" : "run1"
+  }
+  const blinkMod = ((opts.timeSec % 5.1) + 5.1) % 5.1
+  if (blinkMod > 4.92 && blinkMod < 5.08) return "blink"
+  return Math.sin(opts.timeSec * 2.3) > 0.25 ? "breathe" : "idle"
+}
+
+export function syncPlayerPose(
+  player: Phaser.Physics.Arcade.Sprite,
+  opts: {
+    vx: number
+    vy: number
+    onFloor: boolean
+    dashing: boolean
+    gliding?: boolean
+    facing: number
+    timeSec: number
+    reducedMotion: boolean
+  },
+): void {
+  player.setFlipX(opts.facing < 0)
+  const pose = pickPlayerPose(opts)
+  if (player.frame.name !== pose && player.texture.has(pose)) {
+    player.setFrame(pose)
+  }
 }
 
 export function ensureStoryTextures(scene: Phaser.Scene): void {

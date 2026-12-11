@@ -1,4 +1,4 @@
-import { drawBunny, type BunnyCosmetics } from "../../render/drawBunny"
+import { drawBunny, sampleBunnyMotion, type BunnyCosmetics } from "../../render/drawBunny"
 import { drawDashParticle, spawnDashParticles, spawnDashStream, tickCanvasDashParticles } from "./canvasFx"
 import type { CanvasDashParticle, DashDef } from "./types"
 
@@ -44,6 +44,14 @@ export function paintDashPreview(
   const justStarted = dashing && prev >= 0.34
   const x = 44 + ((width - 88) * phase) / period
   const y = height - 48
+  const pose = sampleBunnyMotion({
+    vx: dashing ? 480 : 190,
+    onFloor: true,
+    dashing,
+    time,
+    reducedMotion,
+    facing: 1,
+  })
 
   if (justStarted) {
     spawnDashParticles(particles, x, y, 1, spec, reducedMotion)
@@ -64,7 +72,7 @@ export function paintDashPreview(
     ctx.globalAlpha = 0.22 / i
     ctx.translate(x - i * 22, y)
     ctx.scale(spec.stretchX, 1)
-    drawBunny(ctx, 0, 0, cosmetics)
+    drawBunny(ctx, 0, 0, cosmetics, pose)
     ctx.restore()
   }
 
@@ -73,6 +81,6 @@ export function paintDashPreview(
   if (dashing) {
     ctx.scale(reducedMotion ? 1.08 : spec.stretchX, 0.92)
   }
-  drawBunny(ctx, 0, 0, cosmetics)
+  drawBunny(ctx, 0, 0, cosmetics, pose)
   ctx.restore()
 }

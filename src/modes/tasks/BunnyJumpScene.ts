@@ -8,7 +8,7 @@ import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
 import { mountDomShell, requireEl } from "../../ui/DomShell"
 import { attachPlayfieldFrame, measureChromeInsets } from "../../ui/playfieldFrame"
-import { ensureStoryTextures } from "../story/shared/storyTextures"
+import { ensureStoryTextures, syncPlayerPose } from "../story/shared/storyTextures"
 import { createPlayerState, tickPlayerTimers, type PlayerState } from "../story/shared/playerController"
 import { BreakField } from "../story/shared/breakables"
 import {
@@ -267,7 +267,15 @@ export class BunnyJumpScene extends Phaser.Scene {
     if (this.state.dashTime > 0) {
       body.velocity.x = this.state.facing * 560
     }
-    this.player.setFlipX(this.state.facing < 0)
+    syncPlayerPose(this.player, {
+      vx: body.velocity.x,
+      vy: body.velocity.y,
+      onFloor: false,
+      dashing: this.state.dashTime > 0,
+      facing: this.state.facing,
+      timeSec: this.time.now / 1000,
+      reducedMotion: getSave().settings.accessibility.reducedMotion,
+    })
   }
 
   private canLand(pad: PadSprite): boolean {
