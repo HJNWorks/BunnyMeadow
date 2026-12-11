@@ -29,7 +29,7 @@ import { mountTouchControls } from "../../ui/TouchControls"
 import { ControlCoach, CONTROL_COACH_CSS, type CoachAction } from "../../ui/ControlCoach"
 import { ITEM_TRAY_CSS, bindItemTray, renderItemTray, type TrayBuff } from "../../ui/ItemTray"
 import { STORY_TICKER_CSS, bindStoryTicker, type StoryTicker } from "../../ui/StoryTicker"
-import { ensureStoryTextures } from "./shared/storyTextures"
+import { ensureStoryTextures, syncPlayerPose } from "./shared/storyTextures"
 import { getItemLook } from "./shared/itemLooks"
 import { paintActiveBuffAura, playPickupFeedback } from "./shared/pickupFeedback"
 import {
@@ -3705,6 +3705,22 @@ export class StoryScene extends Phaser.Scene {
       this.hurt()
     }
     this.applyGale(dt)
+    const pBody = this.player.body as Phaser.Physics.Arcade.Body
+    const pFloor = pBody.blocked.down || pBody.touching.down
+    syncPlayerPose(this.player, {
+      vx: pBody.velocity.x,
+      vy: pBody.velocity.y,
+      onFloor: pFloor,
+      dashing: this.playerState.dashTime > 0,
+      gliding:
+        (this.playerState.glide || this.playerState.glideCharges > 0) &&
+        !pFloor &&
+        input.jumpHeld &&
+        pBody.velocity.y > 0,
+      facing: this.playerState.facing,
+      timeSec: this.time.now / 1000,
+      reducedMotion: this.reducedMotion,
+    })
     this.dashFx?.tick(this.player, this.playerState.dashTime, this.playerState.facing, dt)
 
     updateEnemies(this, this.enemies, this.projectiles, this.platforms, this.player, dt)

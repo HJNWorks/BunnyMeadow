@@ -269,10 +269,21 @@ export function mountTitleArt(container: HTMLElement, options: { reducedMotion: 
     const sec = now / 1000
     const introElapsed = now - introStart
 
-    // 1. Base painting with healed sky
+    // 1. Base painting with healed sky + Mei's subtle chest/carrot breathing
     ctx.globalCompositeOperation = "source-over"
     ctx.globalAlpha = 1
     ctx.drawImage(art.clean, 0, 0)
+
+    const meiBreath = Math.sin(sec * 2.2)
+    const bx0 = Math.floor(0.157 * W)
+    const bw = Math.ceil(0.081 * W)
+    const by0 = Math.floor(0.512 * H)
+    const by1 = Math.ceil(0.745 * H)
+    for (let py = by0; py < by1; py += 2) {
+      const envY = Math.sin(((py - by0) / (by1 - by0)) * Math.PI)
+      const dy = -meiBreath * 1.4 * envY
+      ctx.drawImage(art.raw, bx0, py, bw, 2, bx0, py + dy, bw, 2.2)
+    }
 
     // 2. Water refraction & Chang'e silver Moon Pool ripples
     ctx.save()
@@ -555,6 +566,61 @@ export function mountTitleArt(container: HTMLElement, options: { reducedMotion: 
       ctx.lineWidth = 2
       ctx.beginPath()
       ctx.arc(0.195 * W, 0.416 * H, 7.5, 0.2, Math.PI - 0.2)
+      ctx.stroke()
+    }
+
+    // Subtle sunlit ear/crown rim pulse + breeze-swaying whiskers, crown wisps & fluff on Mei
+    const meiBreeze = Math.sin(sec * 2) * 0.65 + Math.sin(sec * 4.7) * 0.35
+    ctx.save()
+    ctx.globalCompositeOperation = "screen"
+    ctx.globalAlpha = 0.16 + 0.12 * Math.sin(sec * 1.4)
+    ctx.drawImage(art.sunGlow, 0.216 * W - 95, 0.32 * H - 95, 190, 190)
+    ctx.restore()
+
+    ctx.lineCap = "round"
+    const meiWhiskers = [
+      [0.2376, 0.43, 0.2563, 0.415],
+      [0.2398, 0.443, 0.2594, 0.438],
+      [0.2382, 0.457, 0.2556, 0.465],
+    ] as const
+    for (let i = 0; i < meiWhiskers.length; i++) {
+      const [x0, y0, x1, y1] = meiWhiskers[i]!
+      const tipDy = meiBreeze * 2.2 + Math.sin(sec * 5.5 + i) * 0.8
+      ctx.strokeStyle = "rgba(255, 248, 224, 0.58)"
+      ctx.lineWidth = 1.15
+      ctx.beginPath()
+      ctx.moveTo(x0 * W, y0 * H)
+      ctx.quadraticCurveTo(((x0 + x1) * 0.5) * W, ((y0 + y1) * 0.5) * H + tipDy * 0.35, x1 * W, y1 * H + tipDy)
+      ctx.stroke()
+    }
+
+    const crownWisps = [
+      [0.2108, 0.341, 0.2239, 0.313],
+      [0.2158, 0.352, 0.2336, 0.33],
+    ] as const
+    for (const [x0, y0, x1, y1] of crownWisps) {
+      const sway = meiBreeze * 2.6
+      ctx.strokeStyle = "rgba(255, 245, 205, 0.66)"
+      ctx.lineWidth = 1.25
+      ctx.beginPath()
+      ctx.moveTo(x0 * W, y0 * H)
+      ctx.quadraticCurveTo((x0 + 0.006) * W, y1 * H, x1 * W + sway * 0.5, y1 * H + sway)
+      ctx.stroke()
+    }
+
+    const fluffWisps = [
+      [0.1567, 0.458, 0.1499, 0.453],
+      [0.1558, 0.48, 0.1486, 0.482],
+      [0.1219, 0.635, 0.1153, 0.617],
+      [0.1153, 0.66, 0.1082, 0.649],
+    ] as const
+    for (const [x0, y0, x1, y1] of fluffWisps) {
+      const sway = meiBreeze * 1.6
+      ctx.strokeStyle = "rgba(245, 232, 206, 0.54)"
+      ctx.lineWidth = 1.35
+      ctx.beginPath()
+      ctx.moveTo(x0 * W, y0 * H)
+      ctx.quadraticCurveTo(((x0 + x1) * 0.5) * W, y0 * H + sway * 0.4, x1 * W - sway * 0.4, y1 * H + sway)
       ctx.stroke()
     }
     ctx.restore()

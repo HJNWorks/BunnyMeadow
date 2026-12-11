@@ -4,7 +4,7 @@ import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots } from "../../core/unlocks"
 import { getMeadowMap, type MeadowMapDef } from "../../core/maps"
 import { Spawner, type SpawnedEnemy } from "../../systems/Spawner"
-import { drawBunny, type BunnyCosmetics } from "../../render/drawBunny"
+import { drawBunny, sampleBunnyMotion, type BunnyCosmetics } from "../../render/drawBunny"
 import { t } from "../../core/i18n"
 import { getAudio } from "../../core/audio"
 import type { AccessoryOption, EarsOption, FurOption } from "../../core/save"
@@ -110,6 +110,7 @@ export class TaskRuntime {
   private wonSaved = false
   private waveTimer = 0
   private waveIndex = 0
+  private moving = false
 
   private onPointerDown = (e: PointerEvent): void => {
     if (this.state === "playing") {
@@ -606,7 +607,8 @@ export class TaskRuntime {
       this.bunny.dx = dx / length
       this.bunny.dy = dy / length
     }
-    if (length || this.burst > 0) {
+    this.moving = length > 0 || this.burst > 0
+    if (this.moving) {
       const speed = this.burst > 0 ? 610 : 190
       let nx = Math.max(24, Math.min(W - 24, this.bunny.x + this.bunny.dx * speed * dt))
       let ny = Math.max(35, Math.min(H - 24, this.bunny.y + this.bunny.dy * speed * dt))
@@ -794,7 +796,21 @@ export class TaskRuntime {
     }
 
     if (this.invulnerable <= 0 || Math.floor(this.time * 12) % 2 === 0) {
-      drawBunny(this.ctx, this.bunny.x, this.bunny.y, this.cosmetics)
+      const reducedMotion = getSave().settings.accessibility.reducedMotion
+      drawBunny(
+        this.ctx,
+        this.bunny.x,
+        this.bunny.y,
+        this.cosmetics,
+        sampleBunnyMotion({
+          vx: this.moving ? this.bunny.dx * (this.burst > 0 ? 480 : 190) : 0,
+          onFloor: true,
+          dashing: this.burst > 0,
+          time: this.time,
+          reducedMotion,
+          facing: this.bunny.dx < -0.15 ? -1 : 1,
+        }),
+      )
     }
 
     for (const p of this.particles) {

@@ -5,7 +5,7 @@ import { getSave, persistSave } from "../../core/session"
 import { addPantryCarrots, isMapUnlocked, syncMeadowMapUnlocks } from "../../core/unlocks"
 import { getMeadowMap, listMeadowMaps, type MeadowMapDef } from "../../core/maps"
 import { Spawner, type SpawnedEnemy } from "../../systems/Spawner"
-import { drawBunny, type BunnyCosmetics } from "../../render/drawBunny"
+import { drawBunny, sampleBunnyMotion, type BunnyCosmetics } from "../../render/drawBunny"
 import {
   drawDashParticle,
   equippedDashDef,
@@ -128,6 +128,7 @@ export class MeadowRuntime {
   private reducedMotion = false
   private dashFacing = 1
   private dashEmitAcc = 0
+  private moving = false
 
   private onPointerDown = (e: PointerEvent): void => {
     if (this.state === "playing") {
@@ -748,7 +749,8 @@ export class MeadowRuntime {
       this.bunny.dx = dx / length
       this.bunny.dy = dy / length
     }
-    if (length || this.burst > 0) {
+    this.moving = length > 0 || this.burst > 0
+    if (this.moving) {
       const speed = this.burst > 0 ? 610 : 190
       let nx = Math.max(24, Math.min(W - 24, this.bunny.x + this.bunny.dx * speed * dt))
       let ny = Math.max(35, Math.min(H - 24, this.bunny.y + this.bunny.dy * speed * dt))
@@ -969,7 +971,21 @@ export class MeadowRuntime {
       if (this.burst > 0) {
         ctx.scale(this.reducedMotion ? 1.05 : this.dashDef.stretchX, 1)
       }
-      drawBunny(this.ctx, 0, 0, this.cosmetics)
+      const facing = this.bunny.dx < -0.15 ? -1 : 1
+      drawBunny(
+        this.ctx,
+        0,
+        0,
+        this.cosmetics,
+        sampleBunnyMotion({
+          vx: this.moving ? this.bunny.dx * (this.burst > 0 ? 480 : 190) : 0,
+          onFloor: true,
+          dashing: this.burst > 0,
+          time: this.time,
+          reducedMotion: this.reducedMotion,
+          facing,
+        }),
+      )
       ctx.restore()
     }
 

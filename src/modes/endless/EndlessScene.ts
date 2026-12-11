@@ -22,7 +22,7 @@ import {
   type FilledChunk,
 } from "./EndlessGenerator"
 import { getItemLook } from "../story/shared/itemLooks"
-import { ensureStoryTextures } from "../story/shared/storyTextures"
+import { ensureStoryTextures, syncPlayerPose } from "../story/shared/storyTextures"
 import {
   createPlayerState,
   tickPlayerTimers,
@@ -804,6 +804,20 @@ export class EndlessScene extends Phaser.Scene {
     }
 
     updatePlayerMovement(this.player, input, this.playerState)
+    syncPlayerPose(this.player, {
+      vx: body.velocity.x,
+      vy: body.velocity.y,
+      onFloor,
+      dashing: this.playerState.dashTime > 0,
+      gliding:
+        (this.playerState.glide || this.playerState.glideCharges > 0) &&
+        !onFloor &&
+        input.jumpHeld &&
+        body.velocity.y > 0,
+      facing: this.playerState.facing,
+      timeSec: this.time.now / 1000,
+      reducedMotion: this.reducedMotion,
+    })
     this.dashFx?.tick(this.player, this.playerState.dashTime, this.playerState.facing, dt)
 
     this.weather?.update(dt, this.cameras.main.scrollX)

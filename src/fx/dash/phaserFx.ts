@@ -98,7 +98,8 @@ export class PhaserDashFx {
     }
     const ghosts = this.def.afterimages
     for (let i = 0; i < ghosts; i += 1) {
-      const ghost = this.scene.add.image(player.x, player.y, player.texture.key)
+      const ghost = this.scene.add.image(player.x, player.y, player.texture.key, player.frame.name)
+      ghost.setFlipX(player.flipX)
       ghost.setDisplaySize(player.displayWidth, player.displayHeight)
       ghost.setAlpha(0.28 - i * 0.07)
       ghost.setTint(hexToNum(this.def.tint))
