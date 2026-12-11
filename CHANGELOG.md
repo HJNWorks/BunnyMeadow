@@ -20,6 +20,11 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Animated startup painting (`titleArt.ts`): stars arc into place on startup and twinkle,
+  glowing osmanthus blossoms drift from the moon to awaken silver Moon Pool ripples on the
+  pond (also on click/tap), lanterns/sunbeams/moon/windows emit organic light with pollen
+  and fireflies, and a rare Crane Envoy silhouette crosses the moon. Skipped under Reduced
+  motion, with zero extra asset bytes.
 - Moon Tasks tabs. Meadow, Night Watch and Hide and Seek sit under a Meadow tab, Bunny
   Jump and Endless under Climbs. Leaving a task returns to its tab.
 - Han's moon (I12). After Han settles, his moon drifts to rest above the court, the four

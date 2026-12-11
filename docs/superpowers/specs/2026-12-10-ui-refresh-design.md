@@ -92,7 +92,11 @@ rather than `KeyR`, and Escape cancels.
 
 The key art fills the top band and fades into `--bm-bg`. Under it sit Play, the progress line
 and three icon buttons. Theme and language stay at the top right. The dedication stays at the
-bottom. In Night the art band is taller and fades into the night fill.
+bottom. In Night the art band is taller and fades into the night fill from 72% down so the
+pond stays visible. Unless Reduced motion is on, a Canvas 2D overlay (`src/ui/titleArt.ts`)
+heals the static sky specks once and animates star fly-in trajectories, drifting osmanthus
+blossoms, multi-source light emission, water refraction with silver Moon Pool ripples, and
+subtle Crane Envoy / Fox Hu micro-life at zero extra image bytes.
 
 ### World Map
 
