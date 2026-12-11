@@ -146,13 +146,31 @@ html.a11y-reduced-motion *::after {
   height: min(calc(100vw / 3), 54vh);
   background: url("/title-art.webp") center 42% / cover no-repeat;
   position: relative;
+  overflow: hidden;
+}
+
+.bm-title-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  opacity: 0;
+}
+
+.bm-title-canvas.is-ready {
+  opacity: 1;
 }
 
 .bm-title-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 70%, var(--bm-bg));
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 74%, var(--bm-bg));
 }
 
 html.bm-theme-dark .bm-title-art {
@@ -160,7 +178,7 @@ html.bm-theme-dark .bm-title-art {
 }
 
 html.bm-theme-dark .bm-title-art::after {
-  background: linear-gradient(180deg, transparent 52%, color-mix(in srgb, var(--bm-bg) 80%, transparent) 82%, var(--bm-bg));
+  background: linear-gradient(180deg, transparent 72%, color-mix(in srgb, var(--bm-bg) 72%, transparent) 90%, var(--bm-bg));
 }
 
 .bm-title-low {

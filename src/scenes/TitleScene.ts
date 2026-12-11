@@ -8,6 +8,7 @@ import { getSave, getSaveNotice, persistSave } from "../core/session"
 import { applyThemeDom } from "../core/a11y"
 import type { SaveV1 } from "../core/save"
 import { iconButton } from "../ui/controls"
+import { mountTitleArt } from "../ui/titleArt"
 import { chapterOfWorld, defaultExpandedWorld, worldClearCount } from "../modes/story/path"
 
 /** "Burrow to Moon · Cloud Stair · 0 of 3": the world the map opens on. */
@@ -71,6 +72,12 @@ export class TitleScene extends Phaser.Scene {
       `,
       { rootClass: "bm-title" },
     )
+
+    const stopTitleArt = mountTitleArt(requireEl<HTMLElement>(root, ".bm-title-art"), {
+      reducedMotion: save.settings.accessibility.reducedMotion,
+    })
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, stopTitleArt)
+    this.events.once(Phaser.Scenes.Events.DESTROY, stopTitleArt)
 
     const themeBtn = requireEl<HTMLButtonElement>(root, "[data-ui=theme]")
     themeBtn.onclick = () => {
