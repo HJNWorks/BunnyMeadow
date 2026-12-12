@@ -24,6 +24,8 @@ All notable changes to this project are recorded here. The format follows
   world. Every found osmanthus seed blooms on the painting. One faint blossom hides in each painting;
   finding all three earns Hidden Blossoms and unlocks the osmanthus dash trail. German and Chinese
   lines need native review.
+- Story map, part 4: starting a level zooms the painting toward its world before the level loads,
+  and switching chapters sends a Crane Envoy across the map. Both are skipped under Reduced motion.
 
 ### Changed
 

@@ -26,6 +26,7 @@ import { formatStoryTime, storyTimeRows } from "./storyTimes"
 import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
 import { mountMapFx } from "./mapFx"
 import { bindTaps, MAP_INTERACT_CSS, tapsHtml } from "./mapInteract"
+import { arrive, craneOut, MAP_TRANSITIONS_CSS, zoomInto } from "./mapTransitions"
 import { cloudsHtml, MAP_VIEW_CSS, pinHtml, skyOpacity, stationMetaHtml } from "./mapView"
 
 const PATH_CSS = `
@@ -186,12 +187,16 @@ export class WorldMapScene extends Phaser.Scene {
   private expanded: StoryWorldId = "w0"
   private chapter: StoryChapterId = "ch1"
   private beatRoot: HTMLElement | null = null
+  private frame: HTMLElement | null = null
+  private side: HTMLElement | null = null
+  private leaving = false
 
   constructor() {
     super("WorldMap")
   }
 
-  create(data?: { chapter?: StoryChapterId }): void {
+  create(data?: { chapter?: StoryChapterId; via?: "crane" }): void {
+    this.leaving = false
     getAudio().playMusic("menu")
     const save = getSave()
     const suggested = defaultExpandedWorld(save)
@@ -277,7 +282,7 @@ export class WorldMapScene extends Phaser.Scene {
           <button type="button" class="bm-btn warm" data-ui="beatContinue">${t("common.continue")}</button>
         </div>
       </div>
-      <style>${PATH_CSS}${MAP_VIEW_CSS}${MAP_INTERACT_CSS}</style>
+      <style>${PATH_CSS}${MAP_VIEW_CSS}${MAP_INTERACT_CSS}${MAP_TRANSITIONS_CSS}</style>
       `,
       { rootClass: "story-map-root" },
     )
@@ -285,6 +290,10 @@ export class WorldMapScene extends Phaser.Scene {
     this.beatRoot = requireEl<HTMLElement>(root, "[data-ui=beat]")
     const frame = requireEl<HTMLElement>(root, "[data-ui=frame]")
     mountStoryMapArt(frame, this.chapter)
+    this.frame = frame
+    if (data?.via === "crane") {
+      arrive(frame, save.settings.accessibility.reducedMotion)
+    }
     const stopFx = mountMapFx(frame, this.chapter, { reducedMotion: save.settings.accessibility.reducedMotion })
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, stopFx)
     this.events.once(Phaser.Scenes.Events.DESTROY, stopFx)
@@ -314,6 +323,7 @@ export class WorldMapScene extends Phaser.Scene {
     const tagline = requireEl<HTMLElement>(root, "[data-ui=pathTagline]")
 
     const side = requireEl<HTMLElement>(root, "[data-ui=side]")
+    this.side = side
     const worldTitle = requireEl<HTMLElement>(root, "[data-ui=worldTitle]")
     requireEl<HTMLButtonElement>(root, "[data-ui=sideClose]").onclick = () => side.classList.remove("is-open")
     const renderRail = (): void => {
@@ -384,8 +394,16 @@ export class WorldMapScene extends Phaser.Scene {
         if (chapter.id === this.chapter) {
           return
         }
+        if (this.leaving) {
+          return
+        }
+        this.leaving = true
         getAudio().playSfx("confirm")
-        this.scene.start("WorldMap", { chapter: chapter.id })
+        void craneOut(frame, getSave().settings.accessibility.reducedMotion).then(() => {
+          if (this.sys.isActive()) {
+            this.scene.start("WorldMap", { chapter: chapter.id, via: "crane" })
+          }
+        })
       }
     }
 
@@ -496,7 +514,22 @@ export class WorldMapScene extends Phaser.Scene {
     }
     getAudio().playSfx("confirm")
     if (station.kind === "level" && station.levelId && !station.soon) {
-      this.scene.start("Story", { levelId: station.levelId })
+      if (this.leaving) {
+        return
+      }
+      this.leaving = true
+      const world = listWorlds(this.chapter).find((entry) => entry.id === this.expanded)
+      this.side?.classList.remove("is-open")
+      const go = (): void => {
+        if (this.sys.isActive()) {
+          this.scene.start("Story", { levelId: station.levelId })
+        }
+      }
+      if (!this.frame || !world) {
+        go()
+        return
+      }
+      void zoomInto(this.frame, world.x, world.y, getSave().settings.accessibility.reducedMotion).then(go)
       return
     }
     this.showBeat(station)
