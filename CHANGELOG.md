@@ -6,6 +6,14 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Story map, part 1 of 4 (plan: `docs/superpowers/plans/2026-12-12-story-map.md`): round world pins
+  replace the text cards; locked and Soon worlds sit under clouds that part once when a world opens,
+  and a locked pin says which world opens it; the Chapter 1 sky darkens toward night as worlds
+  clear; each cleared level shows a bronze, silver or gold lantern (cleared, every carrot, the seed),
+  its best time, carrots and seed. Saves now keep the most carrots per level.
+
 ### Changed
 
 - The mode menu now offers exactly three modes on one page: Story, Bunny Jump and Endless. The
