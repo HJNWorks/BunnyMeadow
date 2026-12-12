@@ -13,6 +13,7 @@ export const MAP_VIEW_CSS = `
   mix-blend-mode: multiply; transition: opacity 1.2s;
   background: linear-gradient(105deg, #ffffff00 0%, #3b468f 55%, #1c2262 100%);
 }
+.story-map-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .story-map-clouds { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .story-map-cloud { position: absolute; width: 0; height: 0; }
 .story-map-cloud i {

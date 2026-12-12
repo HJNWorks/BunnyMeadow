@@ -41,3 +41,14 @@ test("cleared stations show their lantern, best time, carrots and seed", async (
   await expect(meta).toContainText("2/13 carrots")
   await expect(meta).toContainText("Seed found")
 })
+
+test("the living map runs normally and stays off under Reduced motion", async ({ game }) => {
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await expect(game.locator(".story-map-fx")).toHaveCount(1)
+  await loadSave(game, (save) => {
+    save.settings.accessibility.reducedMotion = true
+  })
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await expect(game.locator(".story-pin").first()).toBeVisible()
+  await expect(game.locator(".story-map-fx")).toHaveCount(0)
+})

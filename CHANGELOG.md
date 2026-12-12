@@ -13,6 +13,11 @@ All notable changes to this project are recorded here. The format follows
   and a locked pin says which world opens it; the Chapter 1 sky darkens toward night as worlds
   clear; each cleared level shows a bronze, silver or gold lantern (cleared, every carrot, the seed),
   its best time, carrots and seed. Saves now keep the most carrots per level.
+- Story map, part 2: a quiet living layer over each painting. Chapter 1 has lantern flicker,
+  fireflies, river glints, waterfalls, a breathing moon and a rare Crane Envoy pass. Chapter 2 has
+  star twinkle, gold petals from Wu Gang's tree and silver pool shimmer. Chapter 3 has waterfalls,
+  rapids, lake shimmer and peach petals. It runs at about 30 fps, pauses in a hidden tab, and is off
+  under Reduced motion.
 
 ### Changed
 

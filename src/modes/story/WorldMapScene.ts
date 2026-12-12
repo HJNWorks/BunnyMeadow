@@ -24,6 +24,7 @@ import { iconButton } from "../../ui/controls"
 import { icon } from "../../ui/icons"
 import { formatStoryTime, storyTimeRows } from "./storyTimes"
 import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
+import { mountMapFx } from "./mapFx"
 import { cloudsHtml, MAP_VIEW_CSS, pinHtml, skyOpacity, stationMetaHtml } from "./mapView"
 
 const PATH_CSS = `
@@ -282,6 +283,9 @@ export class WorldMapScene extends Phaser.Scene {
     this.beatRoot = requireEl<HTMLElement>(root, "[data-ui=beat]")
     const frame = requireEl<HTMLElement>(root, "[data-ui=frame]")
     mountStoryMapArt(frame, this.chapter)
+    const stopFx = mountMapFx(frame, this.chapter, { reducedMotion: save.settings.accessibility.reducedMotion })
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, stopFx)
+    this.events.once(Phaser.Scenes.Events.DESTROY, stopFx)
     if (clouds.revealed.length > 0) {
       save.progress.story.mapSeen.push(...clouds.revealed)
       void persistSave()
