@@ -69,8 +69,11 @@ type TaskTab = "meadow" | "climbs"
 /** Meadow-ground tasks share one tab; the rest climb toward the moon. */
 const MEADOW_TASKS: readonly string[] = ["night_watch", "hide_and_seek"]
 
+/** Tabs kept out of the menu for now. The scenes still exist; drop an id here to show it again. */
+const HIDDEN_TABS: readonly TaskTab[] = ["meadow"]
+
 // Kept across scene restarts so leaving a task returns to its tab.
-let lastTab: TaskTab = "meadow"
+let lastTab: TaskTab = "climbs"
 
 export class TaskSelectScene extends Phaser.Scene {
   constructor() {
@@ -117,7 +120,7 @@ export class TaskSelectScene extends Phaser.Scene {
       meadow: `${meadowCard}${meadowTaskCards}`,
       climbs: `${climbTaskCards}${endlessCard}`,
     }
-    const tabs = (Object.keys(panes) as TaskTab[]).filter((id) => panes[id] !== "")
+    const tabs = (Object.keys(panes) as TaskTab[]).filter((id) => panes[id] !== "" && !HIDDEN_TABS.includes(id))
     const initial = tabs.includes(lastTab) ? lastTab : tabs[0]
     lastTab = initial ?? lastTab
     const tabBtn = (id: TaskTab): string =>
