@@ -28,7 +28,8 @@
     "startX": -220,
     "y": 540,
     "speed": 78,
-    "holdX": 1760
+    "holdX": 1760,
+    "crawl": 14
   },
   "boss": {
     "kind": "gale"

@@ -12,7 +12,6 @@ export class ModeSelectScene extends Phaser.Scene {
   create(): void {
     getAudio().playMusic("menu")
     const flags = getContentFlags()
-    const tasksLive = flags.tasks || flags.meadow
     const { root } = mountDomShell(
       this,
       `
@@ -34,18 +33,30 @@ export class ModeSelectScene extends Phaser.Scene {
               <span>${flags.storyFull || flags.webFullStory ? t("mode.story.full") : flags.storyWorld1 ? t("mode.story.world1") : t("mode.story.desc")}</span>
             </span>
           </button>
-          <button type="button" class="bm-card bm-card-icon" data-ui="tasks" ${tasksLive ? "" : "disabled"}>
+          <button type="button" class="bm-card bm-card-icon" data-ui="bunnyJump" ${flags.tasks ? "" : "disabled"}>
             <span class="bm-mode-icon" aria-hidden="true">
               <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
-                <path d="M10 34c4-10 8-16 14-16s10 6 14 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
-                <circle cx="24" cy="14" r="5" stroke="currentColor" stroke-width="2.4"/>
-                <path d="M18 22c2 3 4 4 6 4s4-1 6-4" stroke="currentColor" stroke-width="2" opacity="0.6"/>
-                <path d="M8 38h32" stroke="currentColor" stroke-width="2" opacity="0.35" stroke-linecap="round"/>
+                <path d="M14 36h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M10 28h10M28 20h10M16 12h12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="24" cy="22" r="5" stroke="currentColor" stroke-width="2.4"/>
+                <path d="M21 18v-6M27 18v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </span>
             <span class="bm-card-copy">
-              <strong>${t("mode.tasks")}</strong>
-              <span>${tasksLive ? t("mode.tasks.desc") : t("mode.soon")}</span>
+              <strong>${t("task.bunny_jump.name")}</strong>
+              <span>${flags.tasks ? t("task.bunny_jump.desc") : t("mode.soon")}</span>
+            </span>
+          </button>
+          <button type="button" class="bm-card bm-card-icon" data-ui="endless" ${flags.endless ? "" : "disabled"}>
+            <span class="bm-mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48" width="36" height="36" fill="none">
+                <path d="M14 24c0-5 4-9 9-9 3.2 0 5.4 1.4 7 3.6L24 24l6 5.4c-1.6 2.2-3.8 3.6-7 3.6-5 0-9-4-9-9z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M34 24c0 5-4 9-9 9-3.2 0-5.4-1.4-7-3.6L24 24l-6-5.4c1.6-2.2 3.8-3.6 7-3.6 5 0 9 4 9 9z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="bm-card-copy">
+              <strong>${t("mode.endless")}</strong>
+              <span>${flags.endless ? t("mode.endless.desc") : t("mode.soon")}</span>
             </span>
           </button>
         </div>
@@ -62,10 +73,16 @@ export class ModeSelectScene extends Phaser.Scene {
         this.scene.start("WorldMap")
       }
     }
-    requireEl<HTMLButtonElement>(root, "[data-ui=tasks]").onclick = () => {
-      if (tasksLive) {
+    requireEl<HTMLButtonElement>(root, "[data-ui=bunnyJump]").onclick = () => {
+      if (flags.tasks) {
         getAudio().playSfx("confirm")
-        this.scene.start("TaskSelect")
+        this.scene.start("BunnyJump")
+      }
+    }
+    requireEl<HTMLButtonElement>(root, "[data-ui=endless]").onclick = () => {
+      if (flags.endless) {
+        getAudio().playSfx("confirm")
+        this.scene.start("Endless")
       }
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=back]").onclick = () => {

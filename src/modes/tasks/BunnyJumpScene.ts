@@ -612,7 +612,7 @@ export class BunnyJumpScene extends Phaser.Scene {
             <div class="jump-board-top" data-ui="boardTop"></div>
             <div class="jump-actions">
               <button type="button" class="bm-btn warm" data-ui="play">${t("meadow.lost.retry")}</button>
-              <button type="button" class="bm-btn ghost" data-ui="toSelect">${t("task.run.toSelect")}</button>
+              <button type="button" class="bm-btn ghost" data-ui="toSelect">${t("common.modes")}</button>
             </div>
           </div>
         </div>
@@ -656,7 +656,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     requireEl<HTMLButtonElement>(root, "[data-ui=pause]").onclick = () => this.setPaused(true)
     requireEl<HTMLButtonElement>(root, "[data-ui=back]").onclick = () => {
       getAudio().playSfx("cancel")
-      this.scene.start("TaskSelect")
+      this.scene.start("ModeSelect")
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=play]").onclick = () => {
       getAudio().playSfx("confirm")
@@ -664,7 +664,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=toSelect]").onclick = () => {
       getAudio().playSfx("cancel")
-      this.scene.start("TaskSelect")
+      this.scene.start("ModeSelect")
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=resume]").onclick = () => this.setPaused(false)
     requireEl<HTMLButtonElement>(root, "[data-ui=openSettings]").onclick = () => {
@@ -673,7 +673,7 @@ export class BunnyJumpScene extends Phaser.Scene {
     }
     requireEl<HTMLButtonElement>(root, "[data-ui=quitSelect]").onclick = () => {
       getAudio().playSfx("cancel")
-      this.scene.start("TaskSelect")
+      this.scene.start("ModeSelect")
     }
     this.paintHud()
   }

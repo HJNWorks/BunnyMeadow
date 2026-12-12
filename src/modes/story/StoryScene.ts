@@ -534,6 +534,7 @@ export class StoryScene extends Phaser.Scene {
   private galeStartX = 0
   private galeSpeed = 0
   private galeHoldX: number | undefined = undefined
+  private galeCrawl = 0
   private galeClock = 0
   private galeInside = 0
   private galeMotes: {
@@ -658,6 +659,7 @@ export class StoryScene extends Phaser.Scene {
     this.galeStartX = 0
     this.galeSpeed = 0
     this.galeHoldX = undefined
+    this.galeCrawl = 0
     this.galeClock = 0
     this.galeInside = 0
     this.galeMotes = []
@@ -1376,6 +1378,7 @@ export class StoryScene extends Phaser.Scene {
 
     if (def.leftChase?.kind === "gale") {
       this.galeHoldX = def.leftChase.holdX
+      this.galeCrawl = def.leftChase.crawl ?? 0
       this.spawnGaleWall(def.leftChase.startX, def.leftChase.speed)
     }
 
@@ -2320,7 +2323,7 @@ export class StoryScene extends Phaser.Scene {
     body.setGravity(0, 0)
     body.setVelocity(0, 0)
     body.moves = false
-    wall.x = advanceGale(wall.x, this.galeSpeed, dt, this.galeHoldX)
+    wall.x = advanceGale(wall.x, this.galeSpeed, dt, this.galeHoldX, this.galeCrawl)
     wall.y = this.galeColumnTop + this.galeColumnHeight * 0.5
     this.galeClock += dt
     const traveled = Math.max(0, wall.x - this.galeStartX)

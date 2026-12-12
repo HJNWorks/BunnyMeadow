@@ -8,15 +8,15 @@ All notable changes to this project are recorded here. The format follows
 
 ### Changed
 
-- The Tasks menu hides the Meadow tab (Meadow free-play, Night Watch, Hide and Seek) for now and
-  lists only Bunny Jump and Endless. The scenes still exist; `HIDDEN_TABS` in `TaskSelectScene`
-  brings them back.
+- The mode menu now offers exactly three modes on one page: Story, Bunny Jump and Endless. The
+  Moon Tasks layer is gone from the menu flow (Meadow free-play, Night Watch and Hide and Seek are
+  hidden for now; their scenes still exist), and Bunny Jump returns to the mode menu.
 
 ### Fixed
 
-- Closing Gale (World 4-3) is beatable again: the gale wall eases to a stop at a hold line
-  (`leftChase.holdX`, x 1760) just short of the final stair. It still reaches the left landings,
-  but no longer sweeps the whole 20-step climb while Mei is on it.
+- Closing Gale (World 4-3) is beatable again: the gale wall runs at full speed to a hold line
+  (`leftChase.holdX`, x 1760) at the foot of the final stair, then creeps on at `crawl` (14 px/s),
+  so it covers the stair's right column after about 60 seconds instead of about 30.
 
 - Story Mode collectible effects and feedback: `dew` now slows Arcade Physics (`world.timeScale`)
   alongside scene timers; death respawn clears expired timed buffs and in-flight glide spend
