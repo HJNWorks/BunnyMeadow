@@ -14,6 +14,7 @@ function finishedSave() {
   save.progress.pantryLevel = 5
   save.progress.endlessBest = 1000
   save.progress.story.keepsakes = Array.from({ length: KEEPSAKE_TOTAL }, (_, n) => `seed${n}`)
+  save.progress.story.mapBlossoms = ["ch1", "ch2", "ch3"]
   save.progress.story.cleared = [
     "w1_3_cart_chase", "w2_3_raft_gauntlet", "w3_3_crane_summit", "w4_3_closing_gale",
     "moon_guanghan", "ch2_silver_3_one_pool", "ch3_pool_1_court",

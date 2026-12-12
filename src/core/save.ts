@@ -82,6 +82,8 @@ export type SaveV1 = {
       carrots: Record<string, number>
       /** Worlds whose unlock the map has already revealed (clouds parted). */
       mapSeen: string[]
+      /** Chapters whose hidden map blossom the player has found. */
+      mapBlossoms: string[]
       devUnlockAll: boolean
       times: {
         best: Record<string, number>
@@ -168,6 +170,7 @@ export function createDefaultSave(slot = 0): SaveV1 {
         keepsakes: [],
         carrots: {},
         mapSeen: [],
+        mapBlossoms: [],
         devUnlockAll: false,
         times: { best: {}, attempts: {} },
       },
@@ -307,6 +310,7 @@ export function tryMigrateSave(raw: unknown, slot = 0): SaveV1 | null {
         )
       : {}
     story.mapSeen = Array.isArray(story.mapSeen) ? story.mapSeen.filter((id) => typeof id === "string") : []
+    story.mapBlossoms = Array.isArray(story.mapBlossoms) ? story.mapBlossoms.filter((id) => typeof id === "string") : []
     const presets: DifficultyId[] = ["sprout", "hopper", "wildhare", "moonlit", "hardcore"]
     const rawRuns = isObject(merged.progress.endlessRuns)
       ? (merged.progress.endlessRuns as Record<string, unknown>)

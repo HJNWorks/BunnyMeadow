@@ -15,6 +15,7 @@ type AchReward =
 const ACH_REWARDS: Record<string, AchReward[]> = {
   BASKET_FULL: [{ kind: "dash", id: "carrot" }],
   WORLD4_CLEAR: [{ kind: "dash", id: "gale" }],
+  MAP_BLOSSOMS: [{ kind: "dash", id: "osmanthus" }],
   MOON_RETURN: [
     { kind: "dash", id: "moon" },
     { kind: "accessory", id: "moon-helmet" },

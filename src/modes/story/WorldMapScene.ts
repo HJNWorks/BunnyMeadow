@@ -25,6 +25,7 @@ import { icon } from "../../ui/icons"
 import { formatStoryTime, storyTimeRows } from "./storyTimes"
 import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
 import { mountMapFx } from "./mapFx"
+import { bindTaps, MAP_INTERACT_CSS, tapsHtml } from "./mapInteract"
 import { cloudsHtml, MAP_VIEW_CSS, pinHtml, skyOpacity, stationMetaHtml } from "./mapView"
 
 const PATH_CSS = `
@@ -247,6 +248,7 @@ export class WorldMapScene extends Phaser.Scene {
           <div class="story-map-stage">
             <div class="story-path-frame is-art" data-ui="frame">
               <div class="story-map-sky" style="opacity:${sky}" aria-hidden="true"></div>
+              ${tapsHtml(this.chapter, save)}
               ${clouds.html}
               ${nodes}
               <div class="story-map-hint" data-ui="hint" role="status" hidden></div>
@@ -275,7 +277,7 @@ export class WorldMapScene extends Phaser.Scene {
           <button type="button" class="bm-btn warm" data-ui="beatContinue">${t("common.continue")}</button>
         </div>
       </div>
-      <style>${PATH_CSS}${MAP_VIEW_CSS}</style>
+      <style>${PATH_CSS}${MAP_VIEW_CSS}${MAP_INTERACT_CSS}</style>
       `,
       { rootClass: "story-map-root" },
     )
@@ -300,6 +302,14 @@ export class WorldMapScene extends Phaser.Scene {
       window.clearTimeout(hintTimer)
       hintTimer = window.setTimeout(() => (hint.hidden = true), 3600)
     }
+    bindTaps(frame, {
+      chapter: this.chapter,
+      worlds,
+      getSave,
+      persist: persistSave,
+      showHint,
+      sfx: (id) => getAudio().playSfx(id),
+    })
     const rail = requireEl<HTMLElement>(root, "[data-ui=rail]")
     const tagline = requireEl<HTMLElement>(root, "[data-ui=pathTagline]")
 

@@ -52,3 +52,32 @@ test("the living map runs normally and stays off under Reduced motion", async ({
   await expect(game.locator(".story-pin").first()).toBeVisible()
   await expect(game.locator(".story-map-fx")).toHaveCount(0)
 })
+
+test("lore spots, the Moon Pool and keepsake blossoms answer taps", async ({ game }) => {
+  await loadSave(game, (save) => {
+    save.progress.story.keepsakes = ["w0_lore_moon", "w1_1_soft_paths"]
+  })
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await expect(game.locator(".story-map-bloom")).toHaveCount(2)
+  await game.locator("[data-lore=fox]").click()
+  await expect(game.locator("[data-ui=hint]")).toContainText("Fox Hu")
+  await game.locator("[data-ui=pool]").click()
+  await expect(game.locator("[data-ui=hint]")).toContainText("The water shows Burrow Eve")
+})
+
+test("finding the hidden blossom in every chapter unlocks the osmanthus dash", async ({ game }) => {
+  await loadSave(game, (save) => {
+    save.progress.story.devUnlockAll = true
+  })
+  for (const chapter of ["ch1", "ch2", "ch3"]) {
+    await startScene(game, "WorldMap", { chapter })
+    await game.locator("[data-ui=hiddenBloom]").click()
+    await expect(game.locator("[data-ui=hiddenBloom]")).toHaveCount(0)
+  }
+  await expect(game.locator("[data-ui=hint]")).toContainText("osmanthus dash")
+  await expect
+    .poll(() => game.evaluate(() => JSON.parse(localStorage.getItem("bunnymeadow.save.0")!).progress.achievements as string[]))
+    .toContain("MAP_BLOSSOMS")
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await expect(game.locator("[data-ui=hiddenBloom]")).toHaveCount(0)
+})

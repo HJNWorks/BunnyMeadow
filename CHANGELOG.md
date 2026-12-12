@@ -18,6 +18,12 @@ All notable changes to this project are recorded here. The format follows
   star twinkle, gold petals from Wu Gang's tree and silver pool shimmer. Chapter 3 has waterfalls,
   rapids, lake shimmer and peach petals. It runs at about 30 fps, pauses in a hidden tab, and is off
   under Reduced motion.
+- Story map, part 3: tap Fox Hu, the burrow and the stars in Chapter 1, Wu Gang's tree, Yutu's
+  mortar and the pool lamp in Chapter 2, and the peach rows, jade caves and western sun in Chapter 3
+  for a line of lore. Tapping each chapter's water plays a silver Moon Pool ripple and names the next
+  world. Every found osmanthus seed blooms on the painting. One faint blossom hides in each painting;
+  finding all three earns Hidden Blossoms and unlocks the osmanthus dash trail. German and Chinese
+  lines need native review.
 
 ### Changed
 

@@ -29,6 +29,6 @@ export type CanvasDashParticle = {
   size: number
 }
 
-export const DASH_IDS = ["meadow", "carrot", "gale", "moon"] as const
+export const DASH_IDS = ["meadow", "carrot", "gale", "moon", "osmanthus"] as const
 
 export type DashId = (typeof DASH_IDS)[number]
