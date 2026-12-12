@@ -1,4 +1,4 @@
-import { expect, startScene, test } from "./game"
+import { expect, startScene, test, type GameWindow } from "./game"
 import { createDefaultSave } from "../src/core/save"
 
 async function loadSave(game: import("@playwright/test").Page, edit: (save: ReturnType<typeof createDefaultSave>) => void): Promise<void> {
@@ -80,4 +80,33 @@ test("finding the hidden blossom in every chapter unlocks the osmanthus dash", a
     .toContain("MAP_BLOSSOMS")
   await startScene(game, "WorldMap", { chapter: "ch1" })
   await expect(game.locator("[data-ui=hiddenBloom]")).toHaveCount(0)
+})
+
+const activeScene = (game: import("@playwright/test").Page, key: string) =>
+  game.evaluate((name) => (window as unknown as GameWindow).__bmGame.scene.isActive(name), key)
+
+test("a station zooms into its world, and a chapter switch flies the crane", async ({ game }) => {
+  await loadSave(game, (save) => {
+    save.progress.story.devUnlockAll = true
+  })
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await game.locator("[data-world=w1]").click()
+  await game.locator("[data-station=w1_1_soft_paths]").click()
+  await expect(game.locator(".story-path-frame.is-zooming")).toHaveCount(1)
+  await expect.poll(() => activeScene(game, "Story")).toBe(true)
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await game.locator("[data-chapter=ch2]").click()
+  await expect(game.locator(".story-map-crane")).toHaveCount(1)
+  await expect(game.locator("[data-chapter=ch2].is-on")).toBeVisible()
+})
+
+test("under Reduced motion the map changes scenes at once", async ({ game }) => {
+  await loadSave(game, (save) => {
+    save.progress.story.devUnlockAll = true
+    save.settings.accessibility.reducedMotion = true
+  })
+  await startScene(game, "WorldMap", { chapter: "ch1" })
+  await game.locator("[data-chapter=ch2]").click()
+  await expect(game.locator("[data-chapter=ch2].is-on")).toBeVisible()
+  await expect(game.locator(".story-map-crane")).toHaveCount(0)
 })
