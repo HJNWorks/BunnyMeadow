@@ -74,6 +74,7 @@ import {
   bindSquirrelToTrunk,
 } from "./shared/enemyKit"
 import { JUMP, LOW_GRAVITY } from "./shared/jumpModel"
+import { advanceGale } from "./shared/galeChase"
 import { readableCap } from "../../render/contrast"
 import { HAN_WARMTH, HanFight } from "./shared/hanBoss"
 import { STILL_HEARTS, STILL_WARMTH, StillFight } from "./shared/stillBoss"
@@ -532,6 +533,7 @@ export class StoryScene extends Phaser.Scene {
   private galeWall: Phaser.Physics.Arcade.Sprite | null = null
   private galeStartX = 0
   private galeSpeed = 0
+  private galeHoldX: number | undefined = undefined
   private galeClock = 0
   private galeInside = 0
   private galeMotes: {
@@ -655,6 +657,7 @@ export class StoryScene extends Phaser.Scene {
     this.galeWall = null
     this.galeStartX = 0
     this.galeSpeed = 0
+    this.galeHoldX = undefined
     this.galeClock = 0
     this.galeInside = 0
     this.galeMotes = []
@@ -1372,6 +1375,7 @@ export class StoryScene extends Phaser.Scene {
     }
 
     if (def.leftChase?.kind === "gale") {
+      this.galeHoldX = def.leftChase.holdX
       this.spawnGaleWall(def.leftChase.startX, def.leftChase.speed)
     }
 
@@ -2316,9 +2320,7 @@ export class StoryScene extends Phaser.Scene {
     body.setGravity(0, 0)
     body.setVelocity(0, 0)
     body.moves = false
-    if (dt > 0) {
-      wall.x += this.galeSpeed * dt
-    }
+    wall.x = advanceGale(wall.x, this.galeSpeed, dt, this.galeHoldX)
     wall.y = this.galeColumnTop + this.galeColumnHeight * 0.5
     this.galeClock += dt
     const traveled = Math.max(0, wall.x - this.galeStartX)
