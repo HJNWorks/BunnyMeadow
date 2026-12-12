@@ -15,7 +15,6 @@ import {
   listChapters,
   listStations,
   listWorlds,
-  worldClearCount,
   type StoryChapterId,
   type StoryStation,
   type StoryWorldId,
@@ -25,6 +24,7 @@ import { iconButton } from "../../ui/controls"
 import { icon } from "../../ui/icons"
 import { formatStoryTime, storyTimeRows } from "./storyTimes"
 import { bindGlobalBoard, globalBoardHtml } from "../../ui/globalBoard"
+import { cloudsHtml, MAP_VIEW_CSS, pinHtml, skyOpacity, stationMetaHtml } from "./mapView"
 
 const PATH_CSS = `
 .bm-root.story-map-root { overflow: hidden; }
@@ -82,48 +82,8 @@ const PATH_CSS = `
   z-index: 0;
 }
 .story-path-frame.is-art:not(.is-art-ready) .story-path-art,
-.story-path-frame.is-art:not(.is-art-ready) .story-path-node {
+.story-path-frame.is-art:not(.is-art-ready) .story-pin {
   visibility: hidden;
-}
-.story-path-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-width: 128px;
-  max-width: 160px;
-  padding: 10px 12px;
-  border-radius: 16px;
-  border: 1px solid var(--bm-line-strong);
-  background: var(--bm-glass);
-  color: var(--bm-ink);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: 0 8px 18px #2a3d2418;
-  z-index: 2;
-}
-.story-path-frame.is-art .story-path-node {
-  min-width: 96px;
-  max-width: 124px;
-  padding: 7px 9px;
-  border-radius: 14px;
-  background: var(--bm-glass);
-  box-shadow: 0 6px 16px #14203355;
-}
-.story-path-frame.is-art .story-path-node strong { font-size: 12px; }
-.story-path-frame.is-art .story-path-node span { font-size: 10px; }
-.story-path-frame.is-art .story-path-node .story-path-badge { font-size: 9px; margin-top: 4px; }
-.story-path-node strong { display:block; font-size: 14px; margin-bottom: 2px; }
-.story-path-node span { display:block; font-size: 11px; color: var(--bm-muted); line-height: 1.3; }
-.story-path-node .story-path-badge {
-  display:inline-block; margin-top:6px; font-size:10px; font-weight:700;
-  letter-spacing:0.04em; text-transform:uppercase; color:var(--bm-accent);
-}
-.story-path-node.is-soon { opacity: 0.72; cursor: default; }
-.story-path-node.is-locked { opacity: 0.72; }
-.story-path-node.is-open { border-color: var(--bm-accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bm-accent) 20%, transparent); }
-.story-path-frame.is-art .story-path-node.is-open {
-  border-color: #f0c35a;
-  box-shadow: 0 0 0 2px #f0c35a66;
 }
 .story-path-chapters {
   display: flex;
@@ -242,31 +202,17 @@ export class WorldMapScene extends Phaser.Scene {
     this.expanded = inChapter ? suggested : (worlds[0]?.id ?? "w0")
 
     const nodes = worlds
-      .map((world) => {
-        const unlocked = isWorldUnlocked(save, world.id)
-        const counts = worldClearCount(save, world.id)
-        const soon = world.status === "soon"
-        const open = this.expanded === world.id
-        const badge = soon
-          ? t("common.soon")
-          : unlocked
-            ? counts.total > 0
-              ? `${counts.done}/${counts.total}`
-              : t("common.open")
-            : t("common.locked")
-        return `
-          <button type="button"
-            class="story-path-node${soon ? " is-soon" : ""}${!unlocked && !soon ? " is-locked" : ""}${open ? " is-open" : ""}"
-            style="left:${world.x}%; top:${world.y}%"
-            data-world="${world.id}"
-            ${soon ? "disabled" : ""}>
-            <strong>${t(`story.world.${world.id}.title`)}</strong>
-            <span>${t(`story.world.${world.id}.tagline`)}</span>
-            <em class="story-path-badge">${badge}</em>
-          </button>
-        `
-      })
+      .map((world, index) =>
+        pinHtml(world, index, save, {
+          unlocked: isWorldUnlocked(save, world.id),
+          soon: world.status === "soon",
+          current: world.id === suggested,
+          open: this.expanded === world.id,
+        }),
+      )
       .join("")
+    const clouds = cloudsHtml(worlds, save)
+    const sky = skyOpacity(save, this.chapter, worlds)
 
     const chapterChips = listChapters()
       .map((chapter) => {
@@ -299,7 +245,10 @@ export class WorldMapScene extends Phaser.Scene {
         <div class="story-map-body">
           <div class="story-map-stage">
             <div class="story-path-frame is-art" data-ui="frame">
+              <div class="story-map-sky" style="opacity:${sky}" aria-hidden="true"></div>
+              ${clouds.html}
               ${nodes}
+              <div class="story-map-hint" data-ui="hint" role="status" hidden></div>
             </div>
           </div>
           <aside class="story-map-side" data-ui="side">
@@ -325,7 +274,7 @@ export class WorldMapScene extends Phaser.Scene {
           <button type="button" class="bm-btn warm" data-ui="beatContinue">${t("common.continue")}</button>
         </div>
       </div>
-      <style>${PATH_CSS}</style>
+      <style>${PATH_CSS}${MAP_VIEW_CSS}</style>
       `,
       { rootClass: "story-map-root" },
     )
@@ -333,6 +282,20 @@ export class WorldMapScene extends Phaser.Scene {
     this.beatRoot = requireEl<HTMLElement>(root, "[data-ui=beat]")
     const frame = requireEl<HTMLElement>(root, "[data-ui=frame]")
     mountStoryMapArt(frame, this.chapter)
+    if (clouds.revealed.length > 0) {
+      save.progress.story.mapSeen.push(...clouds.revealed)
+      void persistSave()
+    }
+    const hint = requireEl<HTMLElement>(root, "[data-ui=hint]")
+    let hintTimer = 0
+    const showHint = (x: number, y: number, html: string): void => {
+      hint.innerHTML = html
+      hint.style.left = `${Math.max(14, Math.min(86, x))}%`
+      hint.style.top = `${Math.max(16, y)}%`
+      hint.hidden = false
+      window.clearTimeout(hintTimer)
+      hintTimer = window.setTimeout(() => (hint.hidden = true), 3600)
+    }
     const rail = requireEl<HTMLElement>(root, "[data-ui=rail]")
     const tagline = requireEl<HTMLElement>(root, "[data-ui=pathTagline]")
 
@@ -382,9 +345,16 @@ export class WorldMapScene extends Phaser.Scene {
       }
       btn.onclick = () => {
         if (!isWorldUnlocked(getSave(), world.id)) {
+          const before = worlds[worlds.indexOf(world) - 1]
+          showHint(
+            world.x,
+            world.y - 5,
+            `<b>${t(`story.world.${world.id}.title`)}</b>${before ? t("story.map.lockHint", { world: t(`story.world.${before.id}.title`) }) : t("common.locked")}`,
+          )
           return
         }
         getAudio().playSfx("confirm")
+        hint.hidden = true
         this.expanded = world.id
         side.classList.add("is-open")
         syncNodes()
@@ -498,6 +468,7 @@ export class WorldMapScene extends Phaser.Scene {
         <span class="copy">
           <strong>${shownTitle}${done ? " ✓" : ""}${station.soon ? ` · ${t("common.soon")}` : ""}</strong>
           <span>${station.soon ? t("mode.soon") : `${kindLabel} · ${station.levelId ? t(`story.level.${station.levelId}.objective`) : blurb}`}</span>
+          ${stationMetaHtml(save, station)}
         </span>
         <span class="bm-eyebrow">${label}</span>
       </button>
