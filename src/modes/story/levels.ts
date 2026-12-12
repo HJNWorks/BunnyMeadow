@@ -17,8 +17,10 @@ export type StoryLeftChase = {
   startX: number
   y: number
   speed: number
-  /** Gale only: world x where the wall eases to a stop instead of sweeping the whole level. */
+  /** Gale only: world x where the wall drops from `speed` to `crawl`. */
   holdX?: number
+  /** Gale only: px/s the wall keeps creeping past `holdX` (0 parks it there). */
+  crawl?: number
 }
 
 export type MoonPoolDef = {
