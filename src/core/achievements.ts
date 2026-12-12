@@ -6,6 +6,8 @@ import { allMeadowMapsUnlocked } from "./unlocks"
 export type AchievementDef = { id: string; name: string; description: string; planned?: boolean }
 
 export const KEEPSAKE_TOTAL = 16
+/** One hidden blossom per story map painting. */
+export const MAP_BLOSSOM_TOTAL = 3
 
 const CLEARED_BY: Record<string, string> = {
   WORLD1_CLEAR: "w1_3_cart_chase",
@@ -34,6 +36,7 @@ export function earnedFromSave(save: SaveV1): string[] {
   if (seeds >= 1) earned.push("KEEPSAKE_FIRST")
   if (seeds >= 8) earned.push("KEEPSAKE_EIGHT")
   if (seeds >= KEEPSAKE_TOTAL) earned.push("KEEPSAKE_SET")
+  if (new Set(story.mapBlossoms).size >= MAP_BLOSSOM_TOTAL) earned.push("MAP_BLOSSOMS")
   if (endlessBest >= 1000) earned.push("ENDLESS_1K")
   if (pantryLevel >= 5) earned.push("PANTRY_5")
   if (allMeadowMapsUnlocked(save)) earned.push("ALL_MAPS")
