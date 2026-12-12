@@ -78,6 +78,10 @@ export type SaveV1 = {
       checkpoints: Record<string, string>
       controlHints: string[]
       keepsakes: string[]
+      /** Most carrots picked up in one clear, per level id. */
+      carrots: Record<string, number>
+      /** Worlds whose unlock the map has already revealed (clouds parted). */
+      mapSeen: string[]
       devUnlockAll: boolean
       times: {
         best: Record<string, number>
@@ -162,6 +166,8 @@ export function createDefaultSave(slot = 0): SaveV1 {
         checkpoints: {},
         controlHints: [],
         keepsakes: [],
+        carrots: {},
+        mapSeen: [],
         devUnlockAll: false,
         times: { best: {}, attempts: {} },
       },
@@ -294,6 +300,13 @@ export function tryMigrateSave(raw: unknown, slot = 0): SaveV1 | null {
         (value) => typeof value === "string",
       )
     }
+    const story = merged.progress.story
+    story.carrots = isObject(story.carrots)
+      ? Object.fromEntries(
+          Object.entries(story.carrots).filter(([, n]) => typeof n === "number" && Number.isFinite(n) && n >= 0),
+        )
+      : {}
+    story.mapSeen = Array.isArray(story.mapSeen) ? story.mapSeen.filter((id) => typeof id === "string") : []
     const presets: DifficultyId[] = ["sprout", "hopper", "wildhare", "moonlit", "hardcore"]
     const rawRuns = isObject(merged.progress.endlessRuns)
       ? (merged.progress.endlessRuns as Record<string, unknown>)

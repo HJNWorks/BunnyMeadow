@@ -13,7 +13,7 @@ import { applyOverlay,
   type EditorMode,
 } from "./editor"
 import { spawnDecorItem } from "./editor/spawnDecor"
-import { formatStoryTime, recordStoryAttempt, storyTimeRows } from "./storyTimes"
+import { formatStoryTime, recordStoryAttempt, recordStoryCarrots, storyTimeRows } from "./storyTimes"
 import { baselineDifficulty } from "../../core/difficulty"
 import { getInput } from "../../core/input"
 import { getSave, persistSave } from "../../core/session"
@@ -3378,6 +3378,7 @@ export class StoryScene extends Phaser.Scene {
           save.progress.story.cleared.push(this.level.id)
         }
         recordStoryAttempt(save, this.level.id, runMs)
+        recordStoryCarrots(save, this.level.id, this.runCarrots)
         void shareRun(save, { kind: "story", station: this.level.id, ms: Math.round(runMs) })
         void this.awardPerfectHearts().then(() => persistSave())
       } catch {
@@ -3583,6 +3584,7 @@ export class StoryScene extends Phaser.Scene {
       addPantryCarrots(save, 12)
       await this.awardPerfectHearts()
       recordStoryAttempt(save, this.level.id, this.runMs)
+      recordStoryCarrots(save, this.level.id, this.runCarrots)
       await persistSave()
     } catch {
       // Keep the win overlay available even if save fails.

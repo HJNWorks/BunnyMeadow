@@ -21,6 +21,14 @@ export function recordStoryAttempt(save: SaveV1, stationId: string, ms: number):
   }
 }
 
+/** Keeps the most carrots Mei has carried out of one clear of a level. */
+export function recordStoryCarrots(save: SaveV1, levelId: string, carrots: number): void {
+  const best = save.progress.story.carrots[levelId] ?? 0
+  if (carrots > best) {
+    save.progress.story.carrots[levelId] = carrots
+  }
+}
+
 export function storyTimeRows(save: SaveV1): {
   chapters: { id: string; sum: number | null; stations: { id: string; title: string; best: number | null; attempts: number[] }[] }[]
   total: number | null
