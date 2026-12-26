@@ -1,5 +1,5 @@
 import type Phaser from "phaser"
-import { freeze, step } from "./feel"
+import type { Page } from "@playwright/test"
 import { expect, type GameWindow, startScene, test } from "./game"
 
 type Row = { size: string; sprite: Phaser.Physics.Arcade.Sprite; windup: number }
@@ -31,24 +31,50 @@ type Story = {
 
 const levelId = "ch2_silver_3_one_pool"
 
+// Exercise every physics frame without waiting on the software renderer. The
+// landscape tests below still render the stations and measure the actual HUD.
+async function advance(page: Page, frames: number): Promise<void> {
+  await page.evaluate(count => {
+    const win = window as unknown as GameWindow & { __bmClock: number }
+    for (let i = 0; i < count; i++) {
+      win.__bmClock += 1000 / 60
+      win.__bmGame.headlessStep(win.__bmClock, 1000 / 60)
+    }
+  }, frames)
+}
+
+async function startOnBank(page: Page, id: string): Promise<void> {
+  await startScene(page, "Story", { levelId: id })
+  await page.evaluate(() => {
+    const win = window as unknown as GameWindow & { __bmClock: number }
+    win.__bmGame.loop.stop()
+    win.__bmClock = performance.now()
+  })
+  await advance(page, 40)
+  expect(await page.evaluate(() => {
+    const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+    return scene.player.body!.blocked.down
+  })).toBe(true)
+}
+
 for (const [station, pool, skin, top, fish] of [
   ["ch2_silver_1_basin", 2008, 2229, 864, 2544],
   ["ch2_silver_2_steps", 1605, 1812, 773, 1950],
 ] as const) {
   test(`${station}: a paused crossing breaks, the carp breaches and the bank stays safe`, async ({ game }) => {
-    await freeze(game, "Story", { levelId: station })
+    await startOnBank(game, station)
     await game.evaluate((x) => {
       const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       scene.player.setPosition(x, 790)
     }, pool)
-    await step(game, "Story", 28)
+    await advance(game, 28)
     const saved = await game.evaluate(([x, y]) => {
       const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       scene.player.setPosition(x, y - 10)
       return scene.checkpoint.x
     }, [skin, top])
     expect(saved).toBe(pool)
-    await step(game, "Story", 56)
+    await advance(game, 56)
     const broken = await game.evaluate((x) => {
       const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       return scene.platforms.getChildren().some(pad => pad.body!.center.x === x && !pad.body!.enable)
@@ -72,15 +98,15 @@ for (const [station, pool, skin, top, fish] of [
 }
 
 test("Still Silver: Retry keeps only the first split and a fresh visit starts whole", async ({ game }) => {
-  await freeze(game, "Story", { levelId })
+  await startOnBank(game, levelId)
   const retry = async () => {
     await game.evaluate(() => {
       const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       scene.player.setPosition(80, 1130)
     })
-    await step(game, "Story", 2)
+    await advance(game, 2)
     await game.locator("[data-ui=overlay] [data-ui=play]").click()
-    await step(game, "Story", 32)
+    await advance(game, 32)
     return game.evaluate(() => {
       const s = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       const z = s.stillFight
@@ -120,7 +146,7 @@ test("Still Silver: Retry keeps only the first split and a fresh visit starts wh
       hearts: 12, bodies: Array(4).fill("quarter"), health: 3, warmth: 0,
       aspects: 0, attacks: 0, dash: 0, grounded: true, broken: false, portal: false,
     })
-    await step(game, "Story", 75)
+    await advance(game, 75)
     expect(await game.evaluate(() => {
       const s = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
       return s.stillFight.bodies.some(r => r.windup > 0) && !s.stillFight.streams.length
@@ -130,7 +156,7 @@ test("Still Silver: Retry keeps only the first split and a fresh visit starts wh
     const win = window as unknown as GameWindow
     win.__bmGame.scene.getScene("Story").scene.restart({ levelId: id })
   }, levelId)
-  await step(game, "Story", 32)
+  await advance(game, 32)
   expect(await game.evaluate(() => {
     const s = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
     return s.stillFight.hearts
@@ -138,7 +164,7 @@ test("Still Silver: Retry keeps only the first split and a fresh visit starts wh
 })
 
 test("Still Silver: all eight aspects must gather before the portal can finish the station", async ({ game }) => {
-  await freeze(game, "Story", { levelId })
+  await startOnBank(game, levelId)
   const result = await game.evaluate(() => {
     const win = window as unknown as GameWindow & { __bmClock: number }
     const s = win.__bmGame.scene.getScene("Story") as unknown as Story
