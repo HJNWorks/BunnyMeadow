@@ -1,0 +1,154 @@
+{
+  "id": "chunk_ch2_silver_spring",
+  "width": 920,
+  "height": 1080,
+  "groundY": 920,
+  "platforms": [
+    {
+      "x": 0,
+      "y": 860,
+      "w": 174,
+      "h": 20,
+      "asset": "ground"
+    },
+    {
+      "x": 234,
+      "y": 773,
+      "w": 116,
+      "h": 16,
+      "asset": "skin",
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      }
+    },
+    {
+      "x": 510,
+      "y": 865,
+      "w": 114,
+      "h": 16,
+      "asset": "skin",
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      }
+    },
+    {
+      "x": 674,
+      "y": 810,
+      "w": 100,
+      "h": 16,
+      "asset": "skin",
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      }
+    },
+    {
+      "x": 810,
+      "y": 810,
+      "w": 110,
+      "h": 16,
+      "asset": "skin",
+      "break": {
+        "profile": "silver",
+        "hp": 0.8,
+        "sources": [
+          "still"
+        ],
+        "regrow": 1.6
+      }
+    }
+  ],
+  "walls": [],
+  "enemies": [
+    {
+      "id": "silver_carp",
+      "x": 430,
+      "y": 940
+    }
+  ],
+  "items": [],
+  "decor": [
+    {
+      "kind": "lantern",
+      "x": 132,
+      "y": 812,
+      "w": 28,
+      "h": 48,
+      "asset": "lantern",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 54,
+      "y": 878,
+      "w": 36,
+      "h": 202,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    },
+    {
+      "kind": "column",
+      "x": 604,
+      "y": 946,
+      "w": 36,
+      "h": 134,
+      "rotation": 0,
+      "asset": "hedge",
+      "env": "ch2_silver"
+    }
+  ],
+  "color": "#12161c",
+  "ceilings": [],
+  "movers": [],
+  "hazards": [
+    {
+      "x": 174,
+      "y": 920,
+      "w": 208,
+      "h": 160,
+      "kind": "water",
+      "current": 0
+    },
+    {
+      "x": 382,
+      "y": 920,
+      "w": 96,
+      "h": 160,
+      "kind": "water",
+      "current": 0
+    },
+    {
+      "x": 478,
+      "y": 920,
+      "w": 442,
+      "h": 160,
+      "kind": "water",
+      "current": 0
+    }
+  ],
+  "carrots": [
+    {
+      "x": 285,
+      "y": 728
+    },
+    {
+      "x": 854,
+      "y": 764
+    }
+  ]
+}

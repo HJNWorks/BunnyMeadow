@@ -1006,7 +1006,7 @@ export class StoryScene extends Phaser.Scene {
         )
         block.setDepth(1)
         if (rect.dim && this.editorMode !== "build") {
-          block.setAlpha(0.05)
+          block.setAlpha(def.boss?.kind === "still" ? 0.42 : 0.05)
           block.setData("dim", true)
         }
         const chime = rect.asset === "chime"
@@ -1041,7 +1041,7 @@ export class StoryScene extends Phaser.Scene {
             .setDepth(1.5)
           block.setData("cap", cap)
           if (rect.dim) {
-            cap.setAlpha(0.05)
+            cap.setAlpha(def.boss?.kind === "still" ? 0.7 : 0.05)
           }
         }
       }
@@ -2211,6 +2211,9 @@ export class StoryScene extends Phaser.Scene {
   }
 
   private restartCopy(kind: "hearts" | "fall" | "water"): string {
+    if (this.stillFight) {
+      return t(this.stillFight.splitReached ? "story.still.retry" : "story.dead.start")
+    }
     if (this.level.noCheckpoint) {
       return t("story.dead.cloud")
     }
@@ -2322,6 +2325,12 @@ export class StoryScene extends Phaser.Scene {
   private retryStation(): boolean {
     // Han stays settled: a fall on the way to his moon is not a new fight.
     if (this.level.boss?.kind === "han" && this.han?.settled) {
+      this.respawn()
+      return true
+    }
+    // Keep collected carrots and use the normal pad/buff reset. The old fight
+    // alone owns the milestone, so leaving the scene always loses it.
+    if (this.stillFight?.splitReached) {
       this.respawn()
       return true
     }
@@ -2921,7 +2930,7 @@ export class StoryScene extends Phaser.Scene {
     }
   }
 
-  private startStillFight(): void {
+  private startStillFight(resumeSplit = false): void {
     const boss = this.level.boss
     if (!boss || boss.kind !== "still" || this.stillFight) {
       return
@@ -2936,6 +2945,7 @@ export class StoryScene extends Phaser.Scene {
     const pool = this.stillPoolCenter()
     const cakeSpots = this.stillCakeSpots()
     const shoreRail = this.stillShoreRail(sx, sy)
+    this.invuln = 0
     this.stillFight = new StillFight(this, sx, sy, this.player, this.worldWidth, {
       reducedMotion: this.reducedMotion,
       speak: this.editorMode === "build"
@@ -2949,6 +2959,8 @@ export class StoryScene extends Phaser.Scene {
       poolCenterY: pool.y,
       shoreRail,
       cakeSpots,
+      resumeSplit,
+      onLightShore: () => this.revealWellLight(pool.x, pool.y, 300),
       frozen: this.editorMode === "build",
       onStreamHurt: () => {
         this.hurt()
@@ -3305,11 +3317,15 @@ export class StoryScene extends Phaser.Scene {
     if (!this.stillFight || this.stillFight.portalReady) {
       return
     }
+    const resumeSplit = this.stillFight.splitReached
+    this.bossCooldown = 0
+    this.playerState.dashTime = 0
+    this.playerState.dashCooldown = 0
     this.stillFight.destroy()
     this.stillFight = null
     this.bossSprite = null
     this.hud.hanHearts.hidden = true
-    this.startStillFight()
+    this.startStillFight(resumeSplit)
     this.syncBossHits()
   }
 

@@ -1,21 +1,22 @@
 {
   "id": "chunk_ch2_silver_h",
-  "width": 960,
+  "width": 440,
   "height": 1080,
   "groundY": 920,
   "platforms": [
     {
       "x": 0,
-      "y": 860,
-      "w": 300,
-      "h": 60,
+      "y": 520,
+      "w": 185,
+      "h": 560,
       "asset": "ground"
     },
     {
-      "x": 380,
-      "y": 900,
-      "w": 320,
+      "x": 224,
+      "y": 555,
+      "w": 95,
       "h": 16,
+      "asset": "skin",
       "break": {
         "profile": "silver",
         "hp": 0.8,
@@ -23,21 +24,14 @@
           "still"
         ],
         "regrow": 1.6
-      },
-      "asset": "skin"
+      }
     },
     {
-      "x": 730,
-      "y": 820,
-      "w": 100,
-      "h": 20,
-      "asset": "ground"
-    },
-    {
-      "x": 860,
-      "y": 760,
-      "w": 100,
+      "x": 342,
+      "y": 620,
+      "w": 98,
       "h": 16,
+      "asset": "skin",
       "break": {
         "profile": "silver",
         "hp": 0.8,
@@ -45,86 +39,32 @@
           "still"
         ],
         "regrow": 1.6
-      },
-      "asset": "skin"
-    },
-    {
-      "x": 480,
-      "y": 500,
-      "w": 150,
-      "h": 22,
-      "asset": "ground"
+      }
     }
   ],
   "walls": [],
   "enemies": [
     {
       "id": "silver_carp",
-      "x": 460,
-      "y": 940
-    },
-    {
-      "id": "silver_carp",
-      "x": 640,
+      "x": 213,
       "y": 940
     }
   ],
   "items": [
     {
       "id": "mooncake",
-      "x": 555,
-      "y": 465
+      "x": 112,
+      "y": 471
     }
   ],
   "decor": [
     {
-      "kind": "bowl",
-      "x": 150,
-      "y": 832,
-      "w": 100,
-      "h": 28,
-      "rotation": 0,
-      "asset": "bowl",
-      "env": "ch2_silver"
-    },
-    {
       "kind": "lantern",
-      "x": 262,
-      "y": 812,
+      "x": 143,
+      "y": 472,
       "w": 28,
       "h": 48,
-      "rotation": 0,
       "asset": "lantern",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "lantern",
-      "x": 492,
-      "y": 452,
-      "w": 28,
-      "h": 48,
-      "rotation": 0,
-      "asset": "lantern",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "lantern",
-      "x": 742,
-      "y": 772,
-      "w": 28,
-      "h": 48,
-      "rotation": 0,
-      "asset": "lantern",
-      "env": "ch2_silver"
-    },
-    {
-      "kind": "column",
-      "x": 762,
-      "y": 838,
-      "w": 36,
-      "h": 242,
-      "rotation": 0,
-      "asset": "hedge",
       "env": "ch2_silver"
     }
   ],
@@ -133,9 +73,9 @@
   "movers": [],
   "hazards": [
     {
-      "x": 300,
+      "x": 185,
       "y": 920,
-      "w": 660,
+      "w": 255,
       "h": 160,
       "kind": "water",
       "current": 0
@@ -143,12 +83,8 @@
   ],
   "carrots": [
     {
-      "x": 555,
-      "y": 430
-    },
-    {
-      "x": 800,
-      "y": 700
+      "x": 384,
+      "y": 571
     }
   ]
 }

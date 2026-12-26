@@ -23,7 +23,7 @@
     "y": 820
   },
   "moonLine": "One still pool. No other speaks.",
-  "objective": "Eat a golden mooncake for dash warmth, dash Still Silver apart, gather eight aspects, step the portal west.",
+  "objective": "Eat a mooncake, then dash into Silver.",
   "env": "ch2_silver",
   "sky": "#0e1218",
   "lowGravity": true,
