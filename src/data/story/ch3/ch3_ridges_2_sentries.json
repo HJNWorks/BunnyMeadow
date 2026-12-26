@@ -18,14 +18,14 @@
     "chunk": 1,
     "x": 850,
     "y": 282,
-    "line": "Copper watches. Keep moving."
+    "line": "Release left/right to break aim. Dodge bolts."
   },
   "moonPools": [
     {
       "chunk": 1,
       "x": 850,
       "y": 282,
-      "line": "Copper watches. Keep moving."
+      "line": "Release left/right to break aim. Dodge bolts."
     }
   ],
   "exit": {
@@ -33,8 +33,8 @@
     "x": 855,
     "y": 400
   },
-  "moonLine": "Copper watches from the high pins. Hop the lob and never idle.",
-  "objective": "Hop the empty ledges. Hop the lobs. Do not idle under a pin.",
+  "moonLine": "Release left/right to break aim. Dodge bolts.",
+  "objective": "Line? Release left/right. Dodge bolts.",
   "env": "ch3_ridges",
   "sky": "#73aed3",
   "hour": "afternoon",
