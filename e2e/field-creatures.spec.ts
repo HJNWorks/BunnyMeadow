@@ -93,3 +93,58 @@ for (const { levelId, kind, run, jump, coast } of encounters) {
     }
   })
 }
+
+test("Stone Ford keeps an accepted short stomp safe through separation", async ({ game }) => {
+  await freeze(game, "Story", { levelId: "ch3_water_1_ford" })
+  // Keep the real physics and inputs, skip drawing the long approach in software.
+  await game.evaluate(() => {
+    const { renderer } = (window as unknown as GameWindow).__bmGame
+    renderer.render = () => {}
+  })
+  await game.keyboard.down("ArrowRight")
+  for (const [run, jump] of [[36, 24], [19, 24], [14, 34], [74, 9]]) {
+    await step(game, "Story", run)
+    await game.keyboard.down("Space")
+    await step(game, "Story", jump)
+    await game.keyboard.up("Space")
+  }
+  const frames = await step(game, "Story", 17)
+  expect(frames[15].vy).toBe(-260)
+  expect(frames[16].vy).toBeLessThan(0)
+  expect(await game.evaluate(() => {
+    const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+    return story.health
+  })).toBe(3)
+
+  // Separate while the same snap is active, then come back from the side.
+  const place = (offset: number) => game.evaluate(dx => {
+    const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+    const crab = story.enemies.getChildren()[0] as Phaser.Physics.Arcade.Sprite
+    story.player.body!.reset(crab.x + dx, crab.y)
+  }, offset)
+  await place(160)
+  await step(game, "Story", 1)
+  await place(0)
+  await step(game, "Story", 1)
+  expect(await game.evaluate(() => {
+    const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+    return story.health
+  })).toBe(2)
+})
+
+test("Sentry Ledges gives the German pool hint on activation", async ({ game }) => {
+  await game.evaluate(() => {
+    localStorage.setItem("bunnymeadow.save.0", JSON.stringify({ version: 1, settings: { language: "de" } }))
+  })
+  await game.reload()
+  await expect(game.locator("[data-ui=play]")).toBeVisible()
+  await freeze(game, "Story", { levelId: "ch3_ridges_2_sentries" })
+  await game.evaluate(() => {
+    const story = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+    ;(window as unknown as GameWindow).__bmGame.renderer.render = () => {}
+    story.player.body!.reset(1810, 282)
+  })
+  await step(game, "Story", 110)
+  await expect(game.locator("[data-ui=tickerText]")).toContainText("ausweichen")
+  await expect(game.locator("[data-ui=objective]")).toContainText("loslassen")
+})

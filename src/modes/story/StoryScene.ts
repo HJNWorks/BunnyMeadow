@@ -1240,7 +1240,7 @@ export class StoryScene extends Phaser.Scene {
         const pool = this.add.image(at.x, at.y, "story_pool").setDepth(1)
         pool.setData("editKind", "pool")
         pool.setData("editIndex", i)
-        pool.setData("poolLine", poolDef.line ?? "")
+        pool.setData("poolLine", def.id === "ch3_ridges_2_sentries" ? t(`story.level.${def.id}.moon`) : poolDef.line ?? "")
         pool.setTint(POOL_DORMANT_TINT)
         this.physics.add.existing(pool, true)
         applyContactBody(pool, POOL_CONTACT)
@@ -1317,6 +1317,8 @@ export class StoryScene extends Phaser.Scene {
         this.hurt()
         return
       }
+      const field = body.getData("field")
+      if (field?.stomped) return
       const pBody = this.player.body as Phaser.Physics.Arcade.Body
       const eBody = body.body as Phaser.Physics.Arcade.Body | null
       if (
@@ -1325,6 +1327,7 @@ export class StoryScene extends Phaser.Scene {
         pBody.velocity.y > 80 &&
         pBody.bottom <= eBody.center.y + 10
       ) {
+        if (field?.kind === "ford_crab") field.stomped = true
         this.player.setVelocityY(-260)
         this.playerState.jumpRise = -1
         return

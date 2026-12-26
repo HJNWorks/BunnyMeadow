@@ -14,6 +14,7 @@ type Sprite = Phaser.Physics.Arcade.Sprite
 type Point = { x: number; y: number }
 type Field = {
   kind: Kind
+  stomped?: boolean
   phase: "idle" | "warning" | "active" | "return" | "rest"
   left: number
   home: number
@@ -118,6 +119,10 @@ export function tickFieldCreature(
   const moving = Math.abs(player.velocity.x) > 24
   const near = Math.hypot(dx, dy) < rule.reach
   const body = enemy.body as Phaser.Physics.Arcade.Body
+  // Only the crab Mei bounced off is exempt, until their bodies part.
+  if (field.stomped && !enemy.scene.physics.world.intersects(body, player)) {
+    field.stomped = false
+  }
   field.left -= dt
   enemy.setVelocityX(0)
   if (field.phase === "idle") {
