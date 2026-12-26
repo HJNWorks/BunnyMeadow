@@ -36,7 +36,7 @@
   "moonLine": "When the jade shivers overhead, keep moving. Dawn waits past the stone.",
   "objective": "Stalactites shiver, then fall. Keep moving under them.",
   "env": "ch3_grotto",
-  "sky": "#16241f",
+  "sky": "#122039",
   "hour": "dusk",
-  "weather": "none"
+  "weather": "jadeSparks"
 }

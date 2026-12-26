@@ -36,7 +36,7 @@
   "moonLine": "Pink blossom, not osmanthus. Keep to the crowns and watch the dive.",
   "objective": "Hop the blossom crowns. Step off the azure bird's line.",
   "env": "ch3_peach",
-  "sky": "#f6e8de",
+  "sky": "#edb5c3",
   "hour": "golden",
-  "weather": "blossom"
+  "weather": "peachPetals"
 }

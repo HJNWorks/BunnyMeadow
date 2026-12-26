@@ -37,7 +37,7 @@
   "moonLine": "Reeds promise a step and break. Read the stone before you leap.",
   "objective": "Long fords. The reeds are lies. Mind the crabs on the wide stones.",
   "env": "ch3_water",
-  "sky": "#efe5d0",
-  "hour": "golden",
-  "weather": "none"
+  "sky": "#88b4ca",
+  "hour": "afternoon",
+  "weather": "silverRain"
 }

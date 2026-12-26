@@ -37,7 +37,7 @@
   "moonLine": "The river breathes in stone. Cross on the rise, leave before the sink.",
   "objective": "The stones breathe. Cross on the rise, leave before they sink.",
   "env": "ch3_water",
-  "sky": "#efe5d0",
-  "hour": "golden",
-  "weather": "none"
+  "sky": "#88b4ca",
+  "hour": "afternoon",
+  "weather": "silverRain"
 }

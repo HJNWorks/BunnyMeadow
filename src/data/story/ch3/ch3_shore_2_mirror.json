@@ -36,7 +36,7 @@
   "moonLine": "Jade holds a paw. Silver is only the sky looking back.",
   "objective": "Some stones are only the sky. Land on jade.",
   "env": "ch3_shore",
-  "sky": "#f1e6cf",
+  "sky": "#f5ad91",
   "hour": "golden",
-  "weather": "none"
+  "weather": "bankMist"
 }
