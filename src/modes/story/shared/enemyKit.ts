@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { prepareFieldCreature, tickFieldCreature } from "./fieldCreatures"
 import enemiesData from "../../../data/enemies.json"
 import type { AssembledDecor, AssembledHazard } from "../../../systems/ChunkAssembler"
 import {
@@ -714,6 +715,7 @@ export function spawnEnemy(
     freezeEnemyForEditor(sprite)
   } else {
     constrainCreatureToWorld(scene, sprite, platforms)
+    prepareFieldCreature(sprite)
   }
   return sprite
 }
@@ -805,7 +807,7 @@ export function updateEnemies(
   enemies: Phaser.Physics.Arcade.Group,
   projectiles: Phaser.Physics.Arcade.Group,
   platforms: Phaser.Physics.Arcade.StaticGroup,
-  target: { x: number; y: number },
+  target: Phaser.Physics.Arcade.Sprite,
   dt: number,
 ): void {
   const solids = extractSolids(platforms)
@@ -825,6 +827,13 @@ export function updateEnemies(
       arch === "gale" ||
       arch === "reach_poke"
     ) {
+      return
+    }
+    const field = enemy.getData("field")
+    if (field) {
+      const span = field.kind === "ford_crab" ? refreshGroundedSpan(enemy, solids) : null
+      tickFieldCreature(enemy, field, target, projectiles, solids, bounds, span, dt)
+      if (span) enforceGroundedSafetyNet(enemy, solids, span)
       return
     }
     const speed = Number(enemy.getData("speed") || 40)
