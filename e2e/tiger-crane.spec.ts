@@ -3,7 +3,7 @@ import { freeze, keys, step, thumbs } from "./feel"
 import { expect, type GameWindow, test } from "./game"
 
 type Story = {
-  ride: { leg: number; clock: number; mounted: boolean } | null
+  ride: { leg: number; clock: number; mounted: boolean; pendingLanding: boolean; finished: boolean; sprite: { x: number } } | null
   health: number
   lost: boolean
   won: boolean
@@ -14,7 +14,10 @@ type Story = {
 const read = (page: Page) => page.evaluate(() => {
   const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
   const { ride, health, lost, won, craneDives, cranePhase } = scene
-  return { leg: ride?.leg, clock: ride?.clock, mounted: ride?.mounted, health, lost, won, craneDives, cranePhase }
+  return {
+    tigerX: ride?.sprite.x, finished: ride?.finished, pendingLanding: ride?.pendingLanding,
+    leg: ride?.leg, clock: ride?.clock, mounted: ride?.mounted, health, lost, won, craneDives, cranePhase,
+  }
 })
 
 async function start(page: Page, levelId: string): Promise<void> {
@@ -29,6 +32,60 @@ for (const touch of [false, true]) {
       const { defaultBrowserType: _browser, viewport: _viewport, ...phone } = devices["Pixel 7 landscape"]
       test.use({ ...phone, viewport: { width: 844, height: 390 }, deviceScaleFactor: 1 })
     }
+    test("a rescue after jumping over a bird still requires a real landing", async ({ game }) => {
+      await start(game, "w3_2_tiger_road")
+      const { right, jump } = touch ? await thumbs(game) : keys(game)
+      const advance = (n: number) => step(game, "Story", n)
+      async function hop(n: number) {
+        await jump(true)
+        await advance(n)
+        await jump(false)
+      }
+      await right(true)
+      await advance(14)
+      await hop(27)
+      await right(false)
+      await advance(277)
+      await hop(34)
+      await advance(535)
+
+      for (const leg of [3, 5]) {
+        const tigerX = leg === 3 ? 2220 : 3710
+        await right(true)
+        if (leg === 3) {
+          await hop(16)
+          await advance(37)
+        } else {
+          await advance(3)
+          await hop(20)
+          await advance(5)
+          await hop(20)
+          await advance(50)
+        }
+        await right(false)
+        await advance(leg === 3 ? 40 : 170)
+        const missed = await read(game)
+        expect(missed).toMatchObject({ leg, tigerX, mounted: false, finished: false })
+        await advance(leg === 3 ? 210 : 40)
+        const rescued = await read(game)
+        expect(rescued).toMatchObject({ leg, tigerX, mounted: true, finished: false, health: 3 })
+        expect(missed.pendingLanding).toBe(true)
+        expect(rescued.pendingLanding).toBe(false)
+        expect(rescued.clock).toBeGreaterThan(0)
+        expect(rescued.clock).toBeLessThan(0.35)
+        await advance(Math.round((1 - rescued.clock!) * 60))
+        await hop(34)
+        expect(await read(game)).toMatchObject({ mounted: true, finished: leg === 5 })
+        expect((await read(game)).tigerX).toBeGreaterThan(tigerX)
+        await advance(leg === 3 ? 569 : 250)
+      }
+      await right(true)
+      await advance(60)
+      await jump(true)
+      await advance(10)
+      expect(await read(game)).toMatchObject({ won: true, health: 3 })
+    })
+
     test("mount, miss a bird, hop three passes and reach the burrow", async ({ game }) => {
       await start(game, "w3_2_tiger_road")
       const hands = touch ? await thumbs(game) : keys(game)

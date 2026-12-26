@@ -155,6 +155,7 @@ type RideState = {
   clock: number
   ahead: number
   finished: boolean
+  pendingLanding: boolean
   cleared: boolean
   leg: number
   mounted: boolean
@@ -1144,6 +1145,7 @@ export class StoryScene extends Phaser.Scene {
         clock: 0,
         ahead: 0,
         finished: false,
+        pendingLanding: false,
         cleared: false,
         leg: 0,
         mounted: false,
@@ -1939,7 +1941,7 @@ export class StoryScene extends Phaser.Scene {
 
     // At alternate bends a fishing bird skims the saddle. The tiger waits
     // through early and late hops. Only an airborne pass AND a landing release it.
-    if (leg % 2 === 1 && !ride.cleared) {
+    if (leg % 2 === 1 && !ride.cleared && !ride.pendingLanding) {
       if (!ride.mounted && ride.clock === 0) return
       const lead = leg === 1 ? 1.65 : 1.25
       const side = leg === 3 ? -1 : 1
@@ -1957,21 +1959,25 @@ export class StoryScene extends Phaser.Scene {
         cue.lineBetween(x - 21, y, x, y - 22).lineBetween(x, y - 22, x + 21, y)
       }
       if (before < lead && remaining <= 0) {
-        ride.cleared = Math.abs(body.center.x - x) <= 80 && body.bottom < back - height - 13
+        ride.pendingLanding = Math.abs(body.center.x - x) <= 80 && body.bottom < back - height - 13
       }
       if (remaining < -0.5) {
         ride.clock = 0
         bird.setVisible(false)
       }
-      if (!ride.cleared) return
+      if (!ride.pendingLanding) return
     }
-    if (ride.cleared && bird.visible) {
+    if (bird.visible) {
       bird.x += (leg === 3 ? 1 : -1) * 260 * dt
       if (Math.abs(bird.x - sprite.x) > 160) bird.setVisible(false)
     }
     if (!ride.mounted) return
-    // The final remount earns the exit, even if Mei jumps off before the dock.
-    if (ride.cleared && leg === ride.points.length - 2) ride.finished = true
+    if (ride.pendingLanding) {
+      ride.pendingLanding = false
+      ride.cleared = true
+      // An earned final remount allows a dismount before the dock.
+      if (leg === ride.points.length - 2) ride.finished = true
+    }
     const dx = target.x - sprite.x
     const dy = target.y - sprite.y
     const portion = Math.min(1, ride.speed * dt / Math.hypot(dx, dy))
@@ -1990,6 +1996,8 @@ export class StoryScene extends Phaser.Scene {
   }
 
   private returnToTiger(ride: RideState): void {
+    // A forced placement cannot finish a hop. Keep any earlier real landing.
+    ride.pendingLanding = false
     ride.ahead = 0
     ride.clock = 0
     ride.cue.clear()
@@ -2006,6 +2014,7 @@ export class StoryScene extends Phaser.Scene {
     if (!ride) return
     // A pool reached on foot must never advance the ride past a bird.
     ride.ahead = 0
+    ride.pendingLanding = false
     ride.finished = false
     const nearest = ride.points.reduce((best, point, i) =>
       Math.abs(point.x - at.x) < Math.abs(ride.points[best]!.x - at.x) ? i : best, 0)
