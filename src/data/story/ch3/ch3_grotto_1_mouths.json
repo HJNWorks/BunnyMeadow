@@ -36,7 +36,7 @@
   "moonLine": "Not every jade mouth goes through. Follow the silver on the true lip.",
   "objective": "Follow the lit ledges. Dash through the jade haze.",
   "env": "ch3_grotto",
-  "sky": "#16241f",
+  "sky": "#122039",
   "hour": "dusk",
-  "weather": "none"
+  "weather": "jadeSparks"
 }

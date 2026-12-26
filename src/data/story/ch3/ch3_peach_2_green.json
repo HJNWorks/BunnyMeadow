@@ -36,7 +36,7 @@
   "moonLine": "Unripe fruit is heavy and hard. Stay on the crowns or dash past the shiver.",
   "objective": "Unripe fruit drops on whoever walks under it. Keep to the crowns.",
   "env": "ch3_peach",
-  "sky": "#f6e8de",
+  "sky": "#edb5c3",
   "hour": "golden",
-  "weather": "blossom"
+  "weather": "peachPetals"
 }

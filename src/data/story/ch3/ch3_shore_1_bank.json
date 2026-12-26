@@ -36,7 +36,7 @@
   "moonLine": "Weight returns on the far bank. The silver behind is only sky.",
   "objective": "Weight is back. Hop the stones to the far bank.",
   "env": "ch3_shore",
-  "sky": "#f1e6cf",
+  "sky": "#f5ad91",
   "hour": "golden",
-  "weather": "none"
+  "weather": "bankMist"
 }

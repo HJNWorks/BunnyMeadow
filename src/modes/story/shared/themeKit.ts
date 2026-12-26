@@ -2,11 +2,13 @@ import Phaser from "phaser"
 import palettesData from "../../../data/palettes.json"
 import { stairAltitude, stairSlice } from "./jumpModel"
 
+import { isWestWeather, paintWestSky, westWeather, type WestWeather } from "./westSky"
 export { stairAltitude, stairGravityScale, stairSlice } from "./jumpModel"
 
 export type PaletteHour = "afternoon" | "golden" | "dusk" | "night" | "deepNight" | "eternal"
 
 export type WeatherPreset =
+  | WestWeather
   | "pollen"
   | "leaves"
   | "drizzle"
@@ -58,6 +60,11 @@ export const WEATHER_PRESETS: WeatherPreset[] = [
   "none",
   "starDrift",
   "dustMotes",
+  "bankMist",
+  "silverRain",
+  "highWind",
+  "peachPetals",
+  "jadeSparks",
 ]
 
 export function isLunarEnv(env: string): boolean {
@@ -177,13 +184,8 @@ export function applySky(
         .setDepth(-2.6)
     }
   }
-  if (env && isWestEnv(env) && env !== "ch3_grotto" && scene.textures.exists("story_far_west")) {
-    scene.add
-      .image(960, 300, "story_far_west")
-      .setDisplaySize(1920, 720)
-      .setScrollFactor(0.1)
-      .setAlpha(0.9)
-      .setDepth(-2.6)
+  if (env && isWestEnv(env) && !opts?.skipFar) {
+    paintWestSky(scene, env, palette)
   }
   return fill
 }
@@ -277,6 +279,7 @@ export function createWeather(
   worldWidth: number,
   reducedMotion: boolean,
 ): WeatherHandle {
+  if (isWestWeather(preset)) return westWeather(scene, preset, reducedMotion)
   if (preset === "none") {
     return {
       update: () => undefined,

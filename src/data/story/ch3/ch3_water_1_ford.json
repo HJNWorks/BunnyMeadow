@@ -36,7 +36,7 @@
   "moonLine": "Not even a feather floats here. Trust only stone.",
   "objective": "Nothing floats here. Trust only stone.",
   "env": "ch3_water",
-  "sky": "#efe5d0",
-  "hour": "golden",
-  "weather": "none"
+  "sky": "#88b4ca",
+  "hour": "afternoon",
+  "weather": "silverRain"
 }
