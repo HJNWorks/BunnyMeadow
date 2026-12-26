@@ -119,4 +119,103 @@ test("cross the court using both high bridges to earn the bow", async ({ game })
   await right(false)
   await advance(150)
   expect(await read(game)).toMatchObject({ craneDives: 5, health: 3, cranePhase: "bow", lost: false })
+  // A fall on the walk out should keep the earned bow.
+  await game.locator("[data-ui=continue]").click()
+  await advance(3)
+  await game.evaluate(() => {
+    const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story")
+    const { player } = scene as unknown as { player: { y: number } }
+    player.y = 1130
+  })
+  await advance(1)
+  expect((await read(game)).lost).toBe(true)
+  await advance(35)
+  expect(await read(game)).toMatchObject({ craneDives: 5, health: 3, cranePhase: "bow", lost: false })
+})
+
+test("missing the last bird and taking the bridge returns Mei to the waiting tiger", async ({ game }) => {
+  await start(game, "w3_2_tiger_road")
+  const { right, jump } = keys(game)
+  const advance = (n: number) => step(game, "Story", n)
+  async function hop(n: number) {
+    await jump(true)
+    await advance(n)
+    await jump(false)
+  }
+  await right(true)
+  await advance(14)
+  await hop(27)
+  await right(false)
+  await advance(277)
+  await hop(34)
+  await advance(535)
+  await hop(34)
+  await advance(590)
+  expect(await read(game)).toMatchObject({ leg: 5, mounted: true })
+  await right(true)
+  await advance(14)
+  for (const run of [50, 84]) {
+    await hop(16)
+    await advance(1)
+    await hop(20)
+    await advance(run)
+  }
+  await hop(10)
+  await right(false)
+  expect(await read(game)).toMatchObject({ won: false, health: 3, leg: 5 })
+  await advance(60)
+  expect(await read(game)).toMatchObject({ mounted: true, leg: 5 })
+  const clock = (await read(game)).clock!
+  expect(clock).toBeCloseTo(1)
+  expect((await read(game)).won).toBe(false)
+  await hop(34)
+  await advance(250)
+  await right(true)
+  await advance(53)
+  await hop(10)
+  expect(await read(game)).toMatchObject({ won: true, health: 3, leg: 6 })
+})
+
+test("Retry starts a new crane tell after a scored loss and another idle loss", async ({ game }) => {
+  await start(game, "w3_3_crane_summit")
+  const { right, jump } = keys(game)
+  const advance = (n: number) => step(game, "Story", n)
+  await right(true)
+  await advance(36)
+  await jump(true)
+  await advance(25)
+  await jump(false)
+  await advance(17)
+  await right(false)
+  for (const score of [1, 0]) {
+    await advance(800)
+    expect(await read(game)).toMatchObject({ lost: true, craneDives: score })
+    await game.locator("[data-ui=overlay] [data-ui=play]").click()
+    await advance(5)
+    expect(await read(game)).toMatchObject({ lost: false, health: 3, craneDives: 0, cranePhase: "dive" })
+    const elapsed = await game.evaluate(() => {
+      const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story")
+      return (scene as unknown as { crane: { elapsed: number } }).crane.elapsed
+    })
+    expect(elapsed).toBeCloseTo(5 / 60)
+  }
+})
+
+test.describe("landscape objectives", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } })
+  for (const language of ["en", "de", "zh"]) {
+    test(`both instructions fit in ${language}`, async ({ page }) => {
+      await page.addInitScript(lang => {
+        localStorage.setItem("bunnymeadow.save.0", JSON.stringify({ version: 1, settings: { language: lang } }))
+      }, language)
+      for (const levelId of ["w3_2_tiger_road", "w3_3_crane_summit"]) {
+        await page.goto("./")
+        await expect(page.locator("[data-ui=play]")).toBeVisible()
+        await start(page, levelId)
+        const objective = page.locator("[data-ui=objective]")
+        await expect(objective).toBeVisible()
+        expect.soft(await objective.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0)
+      }
+    })
+  }
 })

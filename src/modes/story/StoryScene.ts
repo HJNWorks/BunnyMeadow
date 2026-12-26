@@ -153,6 +153,8 @@ type RideState = {
   bird: Phaser.GameObjects.Image
   cue: Phaser.GameObjects.Graphics
   clock: number
+  ahead: number
+  finished: boolean
   cleared: boolean
   leg: number
   mounted: boolean
@@ -1140,6 +1142,8 @@ export class StoryScene extends Phaser.Scene {
         bird: this.add.image(0, 0, "story_heron_sweep").setDepth(6).setVisible(false),
         cue: this.add.graphics().setDepth(6),
         clock: 0,
+        ahead: 0,
+        finished: false,
         cleared: false,
         leg: 0,
         mounted: false,
@@ -1915,6 +1919,24 @@ export class StoryScene extends Phaser.Scene {
     const target = ride.points[leg + 1]
     if (!target) return
 
+    // A long jump can reach a bridge too low to jump back from. Point back
+    // to the saddle, then return Mei there without losing hearts or passes.
+    if (!ride.finished && body.center.x > sprite.x + 200 && !ride.mounted) {
+      ride.ahead += dt
+      const x = body.center.x - 42
+      const y = body.center.y - 42
+      cue.clear().lineStyle(7, 0xffe890)
+      cue.lineBetween(x + 36, y, x, y).lineBetween(x, y, x + 15, y - 15).lineBetween(x, y, x + 15, y + 15)
+      bird.setVisible(false)
+      ride.clock = 0
+      if (ride.ahead >= 4) this.returnToTiger(ride)
+      return
+    }
+    if (ride.ahead > 0) {
+      ride.ahead = 0
+      cue.clear()
+    }
+
     // At alternate bends a fishing bird skims the saddle. The tiger waits
     // through early and late hops. Only an airborne pass AND a landing release it.
     if (leg % 2 === 1 && !ride.cleared) {
@@ -1948,6 +1970,8 @@ export class StoryScene extends Phaser.Scene {
       if (Math.abs(bird.x - sprite.x) > 160) bird.setVisible(false)
     }
     if (!ride.mounted) return
+    // The final remount earns the exit, even if Mei jumps off before the dock.
+    if (ride.cleared && leg === ride.points.length - 2) ride.finished = true
     const dx = target.x - sprite.x
     const dy = target.y - sprite.y
     const portion = Math.min(1, ride.speed * dt / Math.hypot(dx, dy))
@@ -1965,11 +1989,27 @@ export class StoryScene extends Phaser.Scene {
     }
   }
 
+  private returnToTiger(ride: RideState): void {
+    ride.ahead = 0
+    ride.clock = 0
+    ride.cue.clear()
+    ride.bird.setVisible(false)
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    body.reset(ride.sprite.x, ride.sprite.y - ride.sprite.displayHeight / 2 - this.player.displayHeight / 2)
+    Object.assign(this.playerState, restJumpFeel())
+    this.playerState.dashTime = 0
+    this.cameras.main.fadeIn(200, 16, 20, 34)
+  }
+
   private recallTiger(at: { x: number; y: number }): void {
     const ride = this.ride
     if (!ride) return
-    ride.leg = ride.points.reduce((best, point, i) =>
+    // A pool reached on foot must never advance the ride past a bird.
+    ride.ahead = 0
+    ride.finished = false
+    const nearest = ride.points.reduce((best, point, i) =>
       Math.abs(point.x - at.x) < Math.abs(ride.points[best]!.x - at.x) ? i : best, 0)
+    ride.leg = Math.min(ride.leg, nearest)
     const dock = ride.points[ride.leg]!
     ;(ride.sprite.body as Phaser.Physics.Arcade.Body).reset(dock.x, dock.y)
     ride.mounted = false
@@ -2316,6 +2356,13 @@ export class StoryScene extends Phaser.Scene {
     this.breaks?.restore()
     resetDrops(this.drops)
     this.runMs = 0
+    if (this.crane && this.cranePhase === "dive") {
+      this.crane.reset()
+      this.craneDives = 0
+      this.bossCooldown = 0
+      this.syncBossHits()
+      this.hud.objective.textContent = t(`story.level.${this.level.id}.objective`)
+    }
     if (this.level.boss?.kind === "still") {
       this.resetStillFight()
     }
@@ -3589,6 +3636,10 @@ export class StoryScene extends Phaser.Scene {
 
   private async onExit(): Promise<void> {
     if (this.won || this.lost || this.leaving) {
+      return
+    }
+    if (this.ride && !this.ride.finished) {
+      this.returnToTiger(this.ride)
       return
     }
     const blocked = this.exitBlockedReason()

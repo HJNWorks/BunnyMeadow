@@ -25,6 +25,14 @@ export class CraneBoss {
     ;(bird.body as Phaser.Physics.Arcade.Body).setAllowGravity(false)
   }
 
+  reset(): void {
+    this.pad = null
+    this.hit = false
+    this.elapsed = 0
+    this.ink.clear()
+    this.bird.setFlipX(false)
+  }
+
   update(dt: number, body: Phaser.Physics.Arcade.Body, dives: number, hurt: () => void): boolean {
     const sweep = dives % 2 === 1
     const reverse = dives === 3
@@ -75,10 +83,7 @@ export class CraneBoss {
     }
     if (active < duration) return false
     const dodged = !this.hit
-    this.elapsed = 0
-    this.pad = null
-    this.hit = false
-    g.clear()
+    this.reset()
     return dodged
   }
 }
