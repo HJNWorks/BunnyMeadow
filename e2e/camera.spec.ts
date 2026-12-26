@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test"
 import { FRAME_MS, freeze, keys, step } from "./feel"
 import { expect, type GameWindow, test } from "./game"
 
-type View = { y: number; above: number; below: number; left: number; right: number; leadY: number; offset: [number, number] }
+type View = { zoom: number; y: number; above: number; below: number; left: number; right: number; leadY: number; offset: [number, number] }
 
 type Scene = {
   invincible: boolean
@@ -44,6 +44,7 @@ function carry(page: Page, vy: number, frames: number, from?: { x: number; y: nu
       const { x, y } = scene.player
       return {
         y,
+        zoom: scene.cameras.main.zoom,
         above: y - view.y,
         below: view.bottom - y,
         left: x - view.x,
@@ -58,44 +59,37 @@ function carry(page: Page, vy: number, frames: number, from?: { x: number; y: nu
 
 const px = (view: View): string => `${view.above.toFixed(0)} px above, ${view.below.toFixed(0)} px below`
 
-// The Cassia shaft is 1900 px tall (y -820 to 1080): each run ends with the view clear of both ends.
-// Standing still, the view is centred: 540 px either side of Mei, give or take the 30 px dead zone.
-test("on a climb the screen shows more above Mei, on a long fall more below", async ({ game }) => {
-  await freeze(game, "Story", { levelId: "ch2_cassia_1_grove" })
-  const half = 540
-  const COLUMN = 960
-
-  const hover = await carry(game, 0, 150, { x: COLUMN, y: 200 })
-  expect(Math.abs(hover.above - half)).toBeLessThanOrEqual(31)
-  expect(Math.abs(hover.leadY)).toBeLessThan(1)
-
-  // 200 px/s up for 4 s, from y 700 to -100.
-  await carry(game, 0, 150, { x: COLUMN, y: 700 })
-  const climb = await carry(game, -200, 240)
-  expect(climb.y).toBeCloseTo(-100, 0)
-  expect(climb.y - climb.above).toBeGreaterThan(-820)
-  expect(climb.leadY).toBeGreaterThan(80)
-  expect(climb.above).toBeGreaterThan(half + 20)
-  expect(climb.above + climb.below).toBeCloseTo(1080, 0)
-
-  // 350 px/s down for 2.5 s, from y -500 to 375.
-  await carry(game, 0, 150, { x: COLUMN, y: -500 })
-  const drop = await carry(game, 350, 150)
-  expect(drop.y).toBeCloseTo(375, 0)
-  expect(drop.y + drop.below).toBeLessThan(1080)
-  expect(drop.leadY).toBeLessThan(-120)
-  expect(drop.below).toBeGreaterThan(half + 20)
-  expect(drop.above + drop.below).toBeCloseTo(1080, 0)
-
-  // Straight up and down: nothing moves sideways, and the whole screen is still shown.
-  expect(climb.left).toBeCloseTo(hover.left, 0)
-  expect(drop.left).toBeCloseTo(hover.left, 0)
-  expect(await game.evaluate(() => ((window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Scene).cameras.main.zoom)).toBe(1)
-
-  console.log(`[camera] standing: ${px(hover)}`)
-  console.log(`[camera] climb at 200 px/s for 4 s: ${px(climb)} (lead ${climb.leadY.toFixed(0)})`)
-  console.log(`[camera] fall at 350 px/s for 2.5 s: ${px(drop)} (lead ${drop.leadY.toFixed(0)})`)
-})
+// Keep each trajectory within its own test budget on software-rendered CI browsers.
+// The Cassia shaft runs from -820 to 1080. Measure only after the view has cleared both ends.
+for (const [motion, y, speed, frames] of [
+  ["hover", 200, 0, 210],
+  ["climb", 700, -200, 240],
+  ["fall", -500, 350, 150],
+] as const) {
+  test(`visible world around Mei during a steady ${motion} in Cassia`, async ({ game }) => {
+    await freeze(game, "Story", { levelId: "ch2_cassia_1_grove" })
+    const view = await carry(game, speed, frames, { x: 960, y })
+    console.log(`[camera] ${motion} at ${speed} px/s for ${frames / 60} s: ${px(view)} (lead ${view.leadY.toFixed(0)})`)
+    expect(view.y).toBeCloseTo(y + speed * frames / 60, 0)
+    expect(view.y - view.above).toBeGreaterThan(-820)
+    expect(view.y + view.below).toBeLessThan(1080)
+    expect(view.above + view.below).toBeCloseTo(1080, 0)
+    expect(view.left).toBeCloseTo(960, 0)
+    expect(view.right).toBeCloseTo(960, 0)
+    expect(view.zoom).toBe(1)
+    if (motion === "hover") {
+      // The dead zone allows 30 px either side of centre.
+      expect(Math.abs(view.above - 540)).toBeLessThanOrEqual(31)
+      expect(Math.abs(view.leadY)).toBeLessThan(1)
+    } else if (motion === "climb") {
+      expect(view.leadY).toBeGreaterThan(80)
+      expect(view.above).toBeGreaterThan(560)
+    } else {
+      expect(view.leadY).toBeLessThan(-120)
+      expect(view.below).toBeGreaterThan(560)
+    }
+  })
+}
 
 test("a boss court keeps the view centred on Mei", async ({ game }) => {
   await freeze(game, "Story", { levelId: "w3_3_crane_summit" })
