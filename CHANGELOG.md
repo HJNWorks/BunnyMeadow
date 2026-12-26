@@ -8,6 +8,14 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Far Silver now has two carp crossings and a high bank to climb. In One Moon Pool,
+  ride the updraft or spring from fragile silver to reach the mooncakes. Retry returns
+  to four pieces once Still Silver splits.
+
+- Tiger Road now asks Mei to hop over three passing birds and land back on the tiger.
+  A missed hop repeats safely. At Crane Summit, dodge five marked dives and low sweeps
+  by moving between pads and climbing to the bridges.
+
 - Jump feel, Story and Endless, on keyboard, gamepad and touch (`docs/story/feel.md`): a jump pressed
   up to 0.1 s after walking off an edge is still the ground jump and keeps the air jump; a jump
   pressed up to 0.1 s before landing happens on landing; letting go early makes a short hop. A held

@@ -25,12 +25,12 @@
     "y": 940
   },
   "moonLine": "Lord Rabbit's tiger knows the blossom road.",
-  "objective": "Wait for the tiger, hop on, and ride across the water.",
+  "objective": "Ride the tiger. Hop over each bird and land back on the tiger.",
   "sky": "#40364a",
   "ride": {
     "w": 118,
     "h": 44,
-    "speed": 130,
+    "speed": 175,
     "waypoints": [
       {
         "chunk": 0,
@@ -49,7 +49,7 @@
       },
       {
         "chunk": 2,
-        "x": 450,
+        "x": 300,
         "y": 665
       },
       {

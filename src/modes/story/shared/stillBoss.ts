@@ -6,6 +6,9 @@ export const STILL_HEARTS = 13
 export const STILL_WARMTH = 5.0
 export const STILL_ASPECTS = 8
 
+const STREAM_GROW_TIME = 0.22
+const STREAM_OFFSET_Y = 26
+
 export type StillSize = "full" | "quarter" | "eighth"
 export type StillLine = "rise" | "split" | "aspects" | "portal"
 
@@ -36,7 +39,6 @@ type AspectMote = {
 }
 
 type StreamVol = {
-  owner: BodyRow
   life: number
   tick: number
   dir: number
@@ -74,6 +76,8 @@ export type StillFightOpts = {
   shoreRail?: StillShoreRail
   cakeSpots?: HanCakeSpot[]
   frozen?: boolean
+  resumeSplit?: boolean
+  onLightShore?: () => void
   onStreamHurt?: () => void
   onTsunamiPush?: (dir: number) => void
   onPortalReady?: () => void
@@ -112,6 +116,8 @@ export class StillFight {
   private shoreRight: number
   private standY: number
   private frozen: boolean
+  private onLightShore?: () => void
+  private waveNext = true
   private onStreamHurt?: () => void
   private onTsunamiPush?: (dir: number) => void
   private onPortalReady?: () => void
@@ -138,6 +144,7 @@ export class StillFight {
     this.poolCenterX = opts.poolCenterX
     this.poolCenterY = opts.poolCenterY
     this.frozen = opts.frozen === true
+    this.onLightShore = opts.onLightShore
     this.onStreamHurt = opts.onStreamHurt
     this.onTsunamiPush = opts.onTsunamiPush
     this.onPortalReady = opts.onPortalReady
@@ -160,8 +167,27 @@ export class StillFight {
       cd: 0.25 + index * 0.35,
     }))
     const spawnX = Phaser.Math.Clamp(x, this.shoreLeft + 60, this.shoreRight - 60)
-    this.spawnBody(spawnX, this.standY, "full")
-    this.say("rise")
+    if (opts.resumeSplit) {
+      this.spawnQuarters(spawnX)
+    } else {
+      this.spawnBody(spawnX, this.standY, "full")
+      this.say("rise")
+    }
+  }
+
+  get splitReached(): boolean {
+    return this.hearts < STILL_HEARTS
+  }
+
+  private spawnQuarters(x: number): void {
+    this.hearts = STILL_HEARTS - 1
+    this.onLightShore?.()
+    // Stagger the four tells so each one leaves a route off the shore.
+    for (const [index, gap] of [-180, -60, 60, 180].entries()) {
+      const row = this.spawnBody(x + gap, this.standY, "quarter")
+      row.abilityCd = 1.6 + index * 1.25
+    }
+    this.say("split")
   }
 
   get primarySprite(): Phaser.Physics.Arcade.Sprite | null {
@@ -360,9 +386,12 @@ export class StillFight {
   private nearBody(row: BodyRow, dash: boolean): boolean {
     const pad = dash ? 18 : 8
     const look = SIZE_LOOK[row.size]
+    // The sprite origin is near Mei's feet. Count the upper half of a dash
+    // against hopping fragments so a visible overlap at the apex connects.
+    const reachUp = dash && row.size === "eighth" && this.player.y > row.sprite.y ? 12 : 0
     return (
       Math.abs(this.player.x - row.sprite.x) < look.w * 0.42 + pad &&
-      Math.abs(this.player.y - row.sprite.y) < look.h * 0.42 + pad
+      Math.abs(this.player.y - row.sprite.y) < look.h * 0.42 + pad + reachUp
     )
   }
 
@@ -439,11 +468,7 @@ export class StillFight {
     row.sprite.setTint(0xffffff)
     if (row.size === "full") {
       this.removeBody(row)
-      this.hearts = Math.max(0, this.hearts - 1)
-      for (const gap of [-70, -24, 24, 70]) {
-        this.spawnBody(x + gap, y, "quarter")
-      }
-      this.say("split")
+      this.spawnQuarters(x)
       return
     }
     if (row.size === "quarter") {
@@ -479,6 +504,9 @@ export class StillFight {
   }
 
   private beginGather(): void {
+    this.streams = []
+    for (const wave of this.tsunamis) wave.rect.destroy()
+    this.tsunamis = []
     this.gathering = true
     this.gatherT = 0
     for (const mote of this.aspects) {
@@ -550,7 +578,7 @@ export class StillFight {
           this.castTsunami(row)
         }
         row.windupKind = "none"
-        row.abilityCd = row.size === "full" ? 3.4 : 2.6
+        row.abilityCd = row.size === "full" ? 3.4 : 4.25
       }
       return
     }
@@ -566,7 +594,8 @@ export class StillFight {
       }
       row.sprite.x += row.dir * look.speed * dt
       const bob = Math.abs(Math.sin(row.hopPhase)) * 18
-      this.pinToRail(row, -bob)
+      // A warm dash catches them at the foot of a hop as well as in mid-air.
+      this.pinToRail(row, 20 - bob)
       return
     }
 
@@ -584,13 +613,16 @@ export class StillFight {
     this.pinToRail(row, 0)
 
     if (row.abilityCd <= 0 && row.windup <= 0) {
-      if (row.size === "full" && Math.random() < 0.42) {
+      if (row.size === "full" && this.waveNext) {
+        this.onLightShore?.()
         row.windupKind = "tsunami"
         row.windup = 0.85
       } else {
         row.windupKind = "stream"
-        row.windup = 0.55
+        row.dir = Math.sign(this.player.x - row.sprite.x) || row.dir
+        row.windup = 0.75
       }
+      if (row.size === "full") this.waveNext = !this.waveNext
     }
     if (this.dripAcc > 0.12) {
       this.dripAcc = 0
@@ -600,20 +632,21 @@ export class StillFight {
     }
   }
 
+  private streamLength(row: BodyRow): number {
+    return row.size === "full" ? 360 : 260
+  }
+
   private castStream(row: BodyRow): void {
-    const aim = this.player.x - row.sprite.x
-    const dir = Math.sign(aim) || row.dir
-    row.dir = dir
-    const length = row.size === "full" ? 360 : 260
+    const dir = row.dir
+    const length = this.streamLength(row)
     this.streams.push({
-      owner: row,
-      life: 1.7,
+      life: 0.95,
       tick: 0,
       dir,
       length,
       age: 0,
       originX: row.sprite.x,
-      originY: row.sprite.y - 10,
+      originY: row.sprite.y + STREAM_OFFSET_Y,
     })
     this.splashAt(row.sprite.x + dir * 24, row.sprite.y)
   }
@@ -635,7 +668,7 @@ export class StillFight {
   private streamBounds(stream: StreamVol): { left: number; right: number; top: number; bottom: number } {
     const ox = stream.originX
     const oy = stream.originY
-    const tip = ox + stream.dir * stream.length
+    const tip = ox + stream.dir * stream.length * Math.min(1, stream.age / STREAM_GROW_TIME)
     const left = Math.min(ox, tip)
     const right = Math.max(ox, tip)
     const half = 28
@@ -648,10 +681,6 @@ export class StillFight {
       stream.life -= dt
       stream.tick -= dt
       stream.age += dt
-      if (stream.owner.sprite.active) {
-        stream.originX = stream.owner.sprite.x
-        stream.originY = stream.owner.sprite.y - 10
-      }
       const bounds = this.streamBounds(stream)
       if (
         this.player.x > bounds.left &&
@@ -862,6 +891,24 @@ export class StillFight {
 
   private drawFx(): void {
     this.fxGfx.clear()
+    for (const row of this.bodies) {
+      if (row.windupKind === "none") continue
+      const { x, y } = row.sprite
+      this.fxGfx.lineStyle(3, 0xc8e8ff, 0.85)
+      if (row.windupKind === "tsunami") {
+        for (const sign of [-1, 1]) {
+          for (const d of [52, 86, 120]) {
+            const tip = x + d * sign
+            this.fxGfx.lineBetween(tip - sign * 12, y + 6, tip, y + 20)
+            this.fxGfx.lineBetween(tip - sign * 12, y + 34, tip, y + 20)
+          }
+        }
+      } else {
+        const length = this.streamLength(row)
+        this.fxGfx.lineBetween(x, y + STREAM_OFFSET_Y, x + row.dir * length, y + STREAM_OFFSET_Y)
+        this.fxGfx.strokeCircle(x + row.dir * length, y + STREAM_OFFSET_Y, 8)
+      }
+    }
     this.drawStreamsFx()
     if (this.portalReady && this.portal) {
       const pulse = 0.45 + Math.sin(this.scene.time.now / 280) * 0.2
@@ -877,7 +924,7 @@ export class StillFight {
     const t = this.scene.time.now / 1000
     for (const stream of this.streams) {
       const fade = Phaser.Math.Clamp(stream.life / 0.35, 0, 1)
-      const grow = Phaser.Math.Clamp(stream.age / 0.22, 0, 1)
+      const grow = Phaser.Math.Clamp(stream.age / STREAM_GROW_TIME, 0, 1)
       const len = stream.length * grow
       const ox = stream.originX
       const oy = stream.originY

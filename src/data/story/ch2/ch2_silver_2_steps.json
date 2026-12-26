@@ -7,6 +7,7 @@
   "chunks": [
     "chunk_ch2_silver_c",
     "chunk_ch2_silver_d",
+    "chunk_ch2_silver_spring",
     "chunk_ch2_silver_h",
     "chunk_ch2_silver_i"
   ],
@@ -16,26 +17,29 @@
   },
   "moonPool": {
     "chunk": 2,
-    "x": 80,
-    "y": 820,
-    "line": "Quieter now. The shore does not hurry."
+    "x": 85,
+    "y": 830
   },
   "exit": {
-    "chunk": 3,
+    "chunk": 4,
     "x": 900,
     "y": 820
   },
   "moonLine": "Quieter now. The shore does not hurry.",
-  "objective": "Do not stop on a silver step. Stone steps let you rest.",
+  "objective": "Double jump to the high bank.",
   "env": "ch2_silver",
   "sky": "#12161c",
   "lowGravity": true,
   "moonPools": [
     {
       "chunk": 2,
-      "x": 80,
-      "y": 820,
-      "line": "Quieter now. The shore does not hurry."
+      "x": 85,
+      "y": 830
+    },
+    {
+      "chunk": 3,
+      "x": 70,
+      "y": 490
     }
   ]
 }
