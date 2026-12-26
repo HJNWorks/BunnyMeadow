@@ -66,17 +66,22 @@ export function paintWestSky(scene: Phaser.Scene, env: string, palette: Palette)
         oval("#ffffff72", (i * 193) % 960, 306 + (i * 47) % 100, 28 + i, 1.5)
       }
       break
-    case "ch3_ridges":
+    case "ch3_ridges": {
       shape("#83accc", "M0 264 L135 121 195 144 290 79 375 182 460 154 613 218 800 94 960 186 V370 H0")
       shape("#6588a9", "M0 194 L92 225 201 138 250 153 312 278 515 174 540 122 639 48 723 173 779 203 869 148 960 214 V348 H0")
       shape("#e0f3ff", "M515 174 L540 122 639 48 723 173 667 124 654 129 625 96 604 133 590 126 M135 121 L106 160 138 137 165 132 M290 79 L231 120 285 103 311 127")
-      for (let row = 0; row < 3; row++) {
+      // Blue shadow separates the rideable clouds. Keep pale fog behind the copper pins elsewhere.
+      const crossing = "levelId" in scene && scene.levelId === "ch3_ridges_3_cloud"
+      const bank = crossing ? ["#bdd8e9", "#a9c8df", "#91b3cf"] : ["#bed9eb", "#d7eaf6", "#edf6fb"]
+      for (let row = 0; row < bank.length; row++) {
         for (let i = 0; i < 15; i++) {
-          oval(["#bed9eb", "#d7eaf6", "#edf6fb"][row]!, i * 77, 302 + row * 39 + Math.sin(i * 4 + row) * 22, 107, 70 + 25 * Math.sin(i))
+          oval(bank[row]!, i * 77, 302 + row * 39 + Math.sin(i * 4 + row) * 22, 107, 70 + 25 * Math.sin(i))
         }
       }
-      wash("#edf6fb00", "#edf6fb00", "#edf6fb00", "#edf6fb", "#f7f6ec")
+      const fog = bank[2]!
+      wash(fog + "00", fog + "00", fog + "00", fog, crossing ? "#cbdce2" : "#f7f6ec")
       break
+    }
     case "ch3_peach":
       glow(602, 121, 215, "#fffbd6")
       shape("#c5919160", "M0 231 Q152 135 306 208 Q447 276 598 198 T960 171 V361 H0")
