@@ -22,11 +22,11 @@
     "y": 780
   },
   "moonLine": "The messenger bows. A ride waits at the foot of the stair.",
-  "objective": "Dodge the dives. When the Crane bows, ride to the Cloud Stair.",
+  "objective": "Leave the marked pad. Jump above the sweep. Dodge five times.",
   "sky": "#322940",
   "boss": {
     "kind": "crane",
-    "divesNeeded": 3,
+    "divesNeeded": 5,
     "x": 1400,
     "y": 400
   },
