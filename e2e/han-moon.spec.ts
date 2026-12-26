@@ -64,9 +64,9 @@ for (const reduced of [false, true]) {
 
     // A fall does not wake Han again.
     await act(game, "s.player.setPosition(s.player.x, 1150)")
-    await expect(game.locator("[data-ui=overlay]")).toBeVisible(until)
-    await game.locator("[data-ui=play]").click()
-    await expect.poll(() => story(game, "s.lost"), until).toBe(false)
+    // Han is settled, so this is a slip on the path: back at once, no Retry card.
+    await expect.poll(() => story(game, "!s.lost && s.player.y < 1100"), until).toBe(true)
+    await expect(game.locator("[data-ui=overlay]")).toBeHidden()
     expect(await story(game, "s.han.settled && s.moonPhase === 'jump'")).toBe(true)
     expect(await story(game, "s.player.x > 6400")).toBe(true)
 
