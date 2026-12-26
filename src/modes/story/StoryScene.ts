@@ -594,6 +594,7 @@ export class StoryScene extends Phaser.Scene {
   private checkpoint: { x: number; y: number } | null = null
   private won = false
   private lost = false
+  private quickRetrying = false
   private camLead = restCameraLead()
   private paused = false
   private invincible = false
@@ -655,6 +656,7 @@ export class StoryScene extends Phaser.Scene {
     })
     this.won = false
     this.lost = false
+    this.quickRetrying = false
     this.paused = false
     this.checkpoint = null
     this.inDialogue = false
@@ -1513,7 +1515,9 @@ export class StoryScene extends Phaser.Scene {
       jump: true,
       active: () =>
         this.editorMode !== "build" &&
-        !this.paused && !this.won && !this.lost && !this.inDialogue && !this.finalePhase,
+        !this.paused && !this.won && !this.inDialogue && !this.finalePhase &&
+        // Keep pointer capture through a quick fade so a held direction or a lift survives.
+        (!this.lost || this.quickRetrying),
       pause: () => this.setPaused(true),
     })
     this.syncHearts()
@@ -2231,9 +2235,11 @@ export class StoryScene extends Phaser.Scene {
 
   /** A slip on the path: fade, and Mei is back at the last Moon Pool. No button. */
   private quickRetry(): void {
+    this.quickRetrying = true
     const cam = this.cameras.main
     cam.fadeOut(RETRY_FADE.outMs, 16, 20, 34)
     cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.quickRetrying = false
       if (!this.lost) {
         return
       }
@@ -2895,6 +2901,7 @@ export class StoryScene extends Phaser.Scene {
       },
       onTsunamiPush: (dir) => {
         this.player.setVelocity(dir * 520, -80)
+        this.playerState.jumpRise = -1
         if (this.bossCooldown <= 0) {
           this.bossCooldown = 0.4
           this.hurt()

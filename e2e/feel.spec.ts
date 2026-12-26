@@ -70,3 +70,21 @@ for (const [source, speed] of [
     log(`${source}: ${speed} then ${next!.vy.toFixed(2)} after release`)
   })
 }
+
+test("releasing jump as a Still Silver wave hits keeps its full push", async ({ game }) => {
+  await freeze(game, "Story", { levelId: "ch2_silver_3_one_pool" })
+  const hands = keys(game)
+  await hands.jump(true)
+  await step(game, "Story", 6)
+  await hands.jump(false)
+  await game.evaluate(() => {
+    const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as {
+      player: { x: number; y: number }
+      stillFight: { castTsunami: (source: { sprite: { x: number; y: number } }) => void }
+    }
+    // Place the wave so its leading edge meets Mei on the release frame.
+    scene.stillFight.castTsunami({ sprite: { x: scene.player.x + 45, y: scene.player.y - 20 } })
+  })
+  const [hit] = await step(game, "Story", 1)
+  expect(hit!.vy).toBe(-80)
+})

@@ -116,6 +116,11 @@ export async function thumbs(page: Page): Promise<Hands> {
     }
     if (on || points.length) {
       await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: points })
+      for (const key of down) {
+        const button = page.locator(key === "jump" ? "[data-touch=jump]" : "[data-side=right]")
+        expect(await button.isVisible()).toBe(true)
+        await expect(button).toHaveClass(/is-down/)
+      }
     }
   }
   return { jump: set("jump"), right: set("right") }
