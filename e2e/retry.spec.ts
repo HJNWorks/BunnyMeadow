@@ -50,16 +50,18 @@ test("a fall on the path is undone without a button", async ({ game }) => {
   await game.keyboard.up("ArrowRight")
 })
 
-test("a boss keeps the Retry card", async ({ game }) => {
-  await startScene(game, "Story", { levelId: "w3_3_crane_summit" })
-  await expect.poll(() => story(game, (scene) => scene.player.y), until).toBeGreaterThan(600)
-  await fall(game)
-  await expect(game.locator("[data-ui=overlay]")).toBeVisible(until)
-  expect(await story(game, (scene) => scene.lost)).toBe(true)
-  await game.locator("[data-ui=overlay] [data-ui=play]").click()
-  await expect(game.locator("[data-ui=overlay]")).toBeHidden()
-  await expect.poll(() => story(game, (scene) => !scene.lost && scene.player.y < 1100), until).toBe(true)
-})
+for (const levelId of ["w3_3_crane_summit", "w1_3_cart_chase", "w4_3_closing_gale"]) {
+  test(`${levelId} keeps the Retry card`, async ({ game }) => {
+    await startScene(game, "Story", { levelId })
+    await expect.poll(() => story(game, (scene) => scene.player.y), until).toBeGreaterThan(600)
+    await fall(game)
+    await expect(game.locator("[data-ui=overlay]")).toBeVisible(until)
+    expect(await story(game, (scene) => scene.lost)).toBe(true)
+    await game.locator("[data-ui=overlay] [data-ui=play]").click()
+    await expect(game.locator("[data-ui=overlay]")).toBeHidden()
+    await expect.poll(() => story(game, (scene) => !scene.lost && scene.player.y < 1100), until).toBe(true)
+  })
+}
 
 test("the walk up to Han is path, not fight: it retries at once", async ({ game }) => {
   await startScene(game, "Story", { levelId: "moon_guanghan" })

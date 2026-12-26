@@ -1313,17 +1313,21 @@ export class StoryScene extends Phaser.Scene {
         pBody.bottom <= eBody.center.y + 10
       ) {
         this.player.setVelocityY(-260)
+        this.playerState.jumpRise = -1
         return
       }
       if (String(body.getData("id") || "") === "goat") {
         const push = this.player.x >= body.x ? 1 : -1
         this.player.setVelocity(push * 480, -240)
+        // The goat throws her, not the button: letting go must not cut it.
+        this.playerState.jumpRise = -1
         this.hurt()
         return
       }
       if (String(body.getData("id") || "") === "boar" && Number(body.getData("contactDamage")) >= 2) {
         const push = this.player.x >= body.x ? 1 : -1
         this.player.setVelocity(push * 360, -160)
+        this.playerState.jumpRise = -1
         this.hurt({ amount: 2 })
         return
       }
@@ -2057,6 +2061,8 @@ export class StoryScene extends Phaser.Scene {
     }
     this.player.x = clearX
     this.player.setVelocityY(hit.kind === "pestle" ? -340 : -260)
+    // The bump throws her, not the button: letting go must not cut it.
+    this.playerState.jumpRise = -1
     this.hurt({ ignoreDash: true })
   }
 
@@ -2231,6 +2237,8 @@ export class StoryScene extends Phaser.Scene {
       if (!this.lost) {
         return
       }
+      // A jump or dash mashed on the way down is not meant for the Moon Pool.
+      getInput().forgetMoves()
       if (!this.retryStation()) {
         return
       }
@@ -2252,7 +2260,9 @@ export class StoryScene extends Phaser.Scene {
       vy: body.velocity.y,
       ahead: !this.reducedMotion && !isCourtFight(this.bossWatch()),
     })
-    this.cameras.main.setFollowOffset(-this.camLead.x, -this.camLead.y)
+    // Phaser centres the view on Mei minus this offset, and y grows downward: a view that
+    // is ahead of her on x and above her on y takes -x and +y.
+    this.cameras.main.setFollowOffset(-this.camLead.x, this.camLead.y)
   }
 
   /** True when Mei is back in place; false when the whole station starts over. */

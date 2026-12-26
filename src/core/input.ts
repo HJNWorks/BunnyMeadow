@@ -109,6 +109,17 @@ export class InputBus {
     this.virtual.clear()
   }
 
+  /**
+   * Jump and dash presses not yet read are dropped. What is held stays held, the next
+   * press counts, and a pause press is kept.
+   */
+  forgetMoves(): void {
+    // The scene skips snapshots while lost. Register buttons held through the fade.
+    this.pollGamepadEdges()
+    this.edge.dash = false
+    this.edge.jump = false
+  }
+
   private anyKey(codes: string[]): boolean {
     return codes.some((code) => this.keys.has(code))
   }

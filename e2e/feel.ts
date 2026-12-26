@@ -195,3 +195,50 @@ export async function fullJumpOnTheMoon(page: Page, hands: Hands, log: (line: st
   expect(apex(held, rest!.y)).toBeCloseTo(FULL.ch2_outer_1_courtyard, 2)
   log(`held jump, low gravity: apex ${apex(held, rest!.y).toFixed(2)} px in ${held.length} frames`)
 }
+
+type Retried = { lost: boolean; player: { x: number; y: number; setPosition: (x: number, y: number) => void } }
+
+/**
+ * Players mash jump while they fall. That press belongs to the fall: Mei must stand still
+ * at the Moon Pool, and the next press after it must jump as usual.
+ */
+export async function retryIgnoresMash(page: Page, hands: Hands, log: (line: string) => void): Promise<void> {
+  const key = "Story"
+  await freeze(page, key, { levelId: "w1_1_soft_paths" })
+  const [rest] = await step(page, key, 1)
+  const lost = (): Promise<boolean> =>
+    page.evaluate(() => ((window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Retried).lost)
+  await page.evaluate(() => {
+    const scene = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Retried
+    scene.player.setPosition(scene.player.x + 300, 1130)
+  })
+  await step(page, key, 2)
+  expect(await lost()).toBe(true)
+  // Mash during the fade: down, up, down, and keep it held into the respawn.
+  await hands.jump(true)
+  await step(page, key, 2)
+  await hands.jump(false)
+  await step(page, key, 1)
+  await hands.jump(true)
+  let fade = 3
+  while (await lost()) {
+    await step(page, key, 1)
+    fade += 1
+    expect(fade).toBeLessThan(60)
+  }
+  const after = await step(page, key, 20)
+  expect(Math.min(...after.map((frame) => frame.vy))).toBeGreaterThanOrEqual(0)
+  expect(after.at(-1)!.floor).toBe(true)
+  expect(Math.abs(after.at(-1)!.y - rest!.y)).toBeLessThan(1)
+  log(`retry: jump mashed through a ${fade}-frame fade, then held: no upward speed in the 20 frames after, Mei stands on the pad`)
+  // A fresh press right after is a full jump.
+  await hands.jump(false)
+  await step(page, key, 1)
+  await hands.jump(true)
+  const [fresh] = await step(page, key, 1)
+  expect(fresh!.vy).toBe(-720)
+  const jump = await flight(page, key)
+  await hands.jump(false)
+  expect(apex(jump, rest!.y)).toBeCloseTo(FULL.w1_1_soft_paths, 2)
+  log(`retry: the next press jumped at ${fresh!.vy}, apex ${apex(jump, rest!.y).toFixed(2)} px`)
+}

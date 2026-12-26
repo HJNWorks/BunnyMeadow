@@ -10,7 +10,7 @@ both get it, on keyboard, gamepad and touch.
 | Coyote time | Walk off an edge and press jump a moment late: it is still the ground jump, and the air jump is kept | 0.1 s (5 frames at 60 Hz, about 22 px at a run) | `FEEL.coyote` |
 | Jump buffer | Press jump a moment before landing with no air jump left: Mei jumps as she lands | 0.1 s | `FEEL.buffer` |
 | Short hop | Let go while rising and the upward speed is cut to 40%. A tap is a hop of about 47 px | cut 0.4, after at least 0.06 s of rise | `FEEL.hopCut`, `FEEL.hopHold` |
-| Look-ahead | The view runs 200 px ahead of the way Mei is going, once she has gone that way for 0.3 s. It lifts up to 90 px on a climb and drops up to 140 px on a long fall | see `LEAD` | `cameraLead.ts` |
+| Look-ahead | The view runs 200 px ahead of the way Mei is going, once she has gone that way for 0.3 s. It lifts up to 90 px on a climb and drops up to 140 px on a long fall. | see `LEAD` | `cameraLead.ts` |
 | Quick retry | A fall or a last heart on the path: a short fade and Mei is at the last Moon Pool. No button | 0.14 s out, 0.24 s in | `retryFlow.ts` |
 
 All of it is in `src/modes/story/shared/`: `jumpFeel.ts`, `cameraLead.ts` and `retryFlow.ts` hold the
@@ -18,12 +18,19 @@ rules without Phaser, so the unit tests next to them run them directly. `e2e/fee
 `e2e/feel-touch.spec.ts` play the four jump cases frame by frame in the real game, on keys and
 by touch.
 
+In the Cassia shaft, `e2e/camera.spec.ts` measures the visible world around Mei while the camera
+is clear of its bounds. After climbing at 200 px/s for 4 s, she can see 574 px above her. After
+falling at 350 px/s for 2.5 s, she can see 601 px below her. The view stays 1080 px tall.
+
 ## What stays as it was
 
 - **A press in the air with an air jump left** is spent at once. Only a press with none left waits
   for the landing.
-- **Launches the button did not start** (chime pads, a bounce off a creature, a wall kick) are never
-  cut by letting go, and never count as "just walked off an edge".
+- **Launches the button did not start** (chime pads, a bounce off a creature, a goat or boar push,
+  a pestle or wheel bump, a wall kick) are never cut by letting go, and never count as "just walked
+  off an edge".
+- **Quick retry drops jump and dash presses made during fade-out.** Held directions still work,
+  and a fresh press counts as soon as Mei returns.
 - **Glide** still needs jump held on the way down.
 - **Boss fights keep the Retry card**: Han's court once he has woken, Penghou's and the Old Face's
   courts once Mei is inside, and the whole of Crane Summit, Still Silver, the cart chase and the
