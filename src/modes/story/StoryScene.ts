@@ -1,4 +1,5 @@
 import Phaser from "phaser"
+import { CraneBoss } from "./craneBoss"
 import { PLAY_BAR_CSS, playIconButton, setPlayIcon } from "../../ui/playBar"
 import { ChunkAssembler, type AssembledRect } from "../../systems/ChunkAssembler"
 import { getStoryLevel, poolsOf, type StoryLevelDef } from "./levels"
@@ -149,11 +150,15 @@ type RideState = {
   sprite: Phaser.Physics.Arcade.Image
   points: { x: number; y: number }[]
   speed: number
-  carrying: boolean
-  destIndex: number
+  bird: Phaser.GameObjects.Image
+  cue: Phaser.GameObjects.Graphics
+  clock: number
+  ahead: number
+  finished: boolean
+  pendingLanding: boolean
+  cleared: boolean
   leg: number
   mounted: boolean
-  recalling: boolean
 }
 
 function shellHtml(): string {
@@ -549,7 +554,7 @@ export class StoryScene extends Phaser.Scene {
     kind: "cloud" | "ice" | "snow"
   }[] = []
   private bossSprite: Phaser.Physics.Arcade.Sprite | null = null
-  private diveLine: Phaser.GameObjects.Rectangle | null = null
+  private crane: CraneBoss | null = null
   private bossHits = 0
   private bossNeeded = 0
   private bossCooldown = 0
@@ -671,7 +676,7 @@ export class StoryScene extends Phaser.Scene {
     this.galeMotes = []
     this.moonPools = []
     this.bossSprite = null
-    this.diveLine = null
+    this.crane = null
     this.bossHits = 0
     this.bossNeeded = 0
     this.bossCooldown = 0
@@ -1128,16 +1133,22 @@ export class StoryScene extends Phaser.Scene {
       rideBody.setGravity(0, 0)
       rideBody.setSize(sprite.frame.width, sprite.frame.height)
       rideBody.updateFromGameObject()
+      // A missed landing can be retried from the bank below.
+      rideBody.checkCollision.down = rideBody.checkCollision.left = rideBody.checkCollision.right = false
       this.physics.add.collider(this.player, sprite)
       this.ride = {
         sprite,
         points,
         speed: def.ride.speed,
-        carrying: false,
-        destIndex: 0,
+        bird: this.add.image(0, 0, "story_heron_sweep").setDepth(6).setVisible(false),
+        cue: this.add.graphics().setDepth(6),
+        clock: 0,
+        ahead: 0,
+        finished: false,
+        pendingLanding: false,
+        cleared: false,
         leg: 0,
         mounted: false,
-        recalling: false,
       }
     }
 
@@ -1422,15 +1433,12 @@ export class StoryScene extends Phaser.Scene {
     if (def.boss?.kind === "crane") {
       this.bossNeeded = def.boss.divesNeeded ?? 3
       this.bossSprite = this.physics.add.sprite(def.boss.x ?? 1400, def.boss.y ?? 400, "story_crane")
-      this.bossSprite.setDisplaySize(72, 56)
       this.bossSprite.setData("archetype", "crane_boss")
       this.bossSprite.setImmovable(true)
-      ;(this.bossSprite.body as Phaser.Physics.Arcade.Body).setAllowGravity(false)
       this.enemies.add(this.bossSprite)
-      this.diveLine = this.add.rectangle(0, 0, 8, 220, 0xffe08a, 0.55).setDepth(6).setVisible(false)
+      this.crane = new CraneBoss(this, this.bossSprite, world.platforms, this.worldWidth)
       this.hud.bossHits.hidden = false
       this.syncBossHits()
-      this.bossCooldown = 1.2
     }
 
     if (def.boss?.kind === "han") {
@@ -1902,83 +1910,122 @@ export class StoryScene extends Phaser.Scene {
     this.style = null
   }
 
-  private playerOnTiger(): boolean {
-    if (!this.ride) {
-      return false
-    }
-    const body = this.player.body as Phaser.Physics.Arcade.Body
-    if (!(body.blocked.down || body.touching.down)) {
-      return false
-    }
-    return (
-      Math.abs(this.player.x - this.ride.sprite.x) < this.ride.sprite.displayWidth * 0.58 &&
-      Math.abs(this.player.y - (this.ride.sprite.y - this.ride.sprite.displayHeight * 0.45)) < 52
-    )
-  }
-
   private updateTigerRide(dt: number): void {
     const ride = this.ride
-    if (!ride || ride.points.length === 0) {
+    if (!ride) return
+    const { sprite, bird, cue, leg } = ride
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    const back = sprite.y - sprite.displayHeight / 2
+    ride.mounted = body.touching.down && Math.abs(body.bottom - back) < 4 &&
+      Math.abs(body.center.x - sprite.x) < sprite.displayWidth / 2 + body.halfWidth
+    const target = ride.points[leg + 1]
+    if (!target) return
+
+    // A long jump can reach a bridge too low to jump back from. Point back
+    // to the saddle, then return Mei there without losing hearts or passes.
+    if (!ride.finished && body.center.x > sprite.x + 200 && !ride.mounted) {
+      ride.ahead += dt
+      const x = body.center.x - 42
+      const y = body.center.y - 42
+      cue.clear().lineStyle(7, 0xffe890)
+      cue.lineBetween(x + 36, y, x, y).lineBetween(x, y, x + 15, y - 15).lineBetween(x, y, x + 15, y + 15)
+      bird.setVisible(false)
+      ride.clock = 0
+      if (ride.ahead >= 4) this.returnToTiger(ride)
       return
     }
-    const onRide = this.playerOnTiger()
-    const dock = ride.points[ride.leg] ?? ride.points[0]
-    const docked = dock ? Math.hypot(ride.sprite.x - dock.x, ride.sprite.y - dock.y) < 10 : false
-    if (onRide && !ride.mounted && docked && ride.leg < ride.points.length - 1) {
-      ride.carrying = true
-      ride.recalling = false
-      ride.destIndex = ride.leg + 1
+    if (ride.ahead > 0) {
+      ride.ahead = 0
+      cue.clear()
     }
-    ride.mounted = onRide
-    if (!onRide && !ride.recalling) {
-      ride.carrying = false
-      ride.destIndex = ride.leg
-    }
-    const target = ride.points[ride.destIndex] ?? ride.points[ride.leg]
-    if (!target) {
-      return
-    }
-    const dx = target.x - ride.sprite.x
-    const dy = target.y - ride.sprite.y
-    const dist = Math.hypot(dx, dy) || 1
-    if (dist > 4) {
-      const speed = ride.carrying ? ride.speed : ride.speed * 1.4
-      const step = Math.min(speed * dt, dist)
-      const mx = (dx / dist) * step
-      const my = (dy / dist) * step
-      ride.sprite.x += mx
-      ride.sprite.y += my
-      if (Math.abs(mx) > 0.4) {
-        ride.sprite.setFlipX(mx < 0)
+
+    // At alternate bends a fishing bird skims the saddle. The tiger waits
+    // through early and late hops. Only an airborne pass AND a landing release it.
+    if (leg % 2 === 1 && !ride.cleared && !ride.pendingLanding) {
+      if (!ride.mounted && ride.clock === 0) return
+      const lead = leg === 1 ? 1.65 : 1.25
+      const side = leg === 3 ? -1 : 1
+      const height = leg === 5 ? 34 : 12
+      const before = ride.clock
+      ride.clock += dt
+      const remaining = lead - ride.clock
+      const x = sprite.x
+      bird.setVisible(true).setFlipX(side > 0).setPosition(x + side * remaining * 260, back - height)
+      cue.clear()
+      if (remaining > 0) {
+        cue.lineStyle(4, 0xffe890).lineBetween(x, back - height, bird.x, back - height)
+        const y = back - height - 44
+        cue.lineStyle(8, remaining < 0.35 ? 0xffffff : 0xffce56)
+        cue.lineBetween(x - 21, y, x, y - 22).lineBetween(x, y - 22, x + 21, y)
       }
-      if (onRide) {
-        this.player.x += mx
-        this.player.y += my
+      if (before < lead && remaining <= 0) {
+        ride.pendingLanding = Math.abs(body.center.x - x) <= 80 && body.bottom < back - height - 13
       }
-    } else {
-      ride.sprite.setPosition(target.x, target.y)
-      ride.leg = ride.destIndex
-      ride.carrying = false
-      if (ride.leg === 0) {
-        ride.recalling = false
+      if (remaining < -0.5) {
+        ride.clock = 0
+        bird.setVisible(false)
       }
+      if (!ride.pendingLanding) return
     }
-    ;(ride.sprite.body as Phaser.Physics.Arcade.Body).updateFromGameObject()
+    if (bird.visible) {
+      bird.x += (leg === 3 ? 1 : -1) * 260 * dt
+      if (Math.abs(bird.x - sprite.x) > 160) bird.setVisible(false)
+    }
+    if (!ride.mounted) return
+    if (ride.pendingLanding) {
+      ride.pendingLanding = false
+      ride.cleared = true
+      // An earned final remount allows a dismount before the dock.
+      if (leg === ride.points.length - 2) ride.finished = true
+    }
+    const dx = target.x - sprite.x
+    const dy = target.y - sprite.y
+    const portion = Math.min(1, ride.speed * dt / Math.hypot(dx, dy))
+    // Arcade syncs the body at the next preUpdate. Syncing it here too
+    // doubles the mount's displacement in postUpdate and loses the rider.
+    sprite.x += dx * portion
+    sprite.y += dy * portion
+    this.player.x += dx * portion
+    this.player.y += dy * portion
+    if (portion === 1) {
+      bird.setVisible(false)
+      ride.leg++
+      ride.clock = 0
+      ride.cleared = false
+    }
+  }
+
+  private returnToTiger(ride: RideState): void {
+    // A forced placement cannot finish a hop. Keep any earlier real landing.
+    ride.pendingLanding = false
+    ride.ahead = 0
+    ride.clock = 0
+    ride.cue.clear()
+    ride.bird.setVisible(false)
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    body.reset(ride.sprite.x, ride.sprite.y - ride.sprite.displayHeight / 2 - this.player.displayHeight / 2)
+    Object.assign(this.playerState, restJumpFeel())
+    this.playerState.dashTime = 0
+    this.cameras.main.fadeIn(200, 16, 20, 34)
   }
 
   private recallTiger(at: { x: number; y: number }): void {
     const ride = this.ride
-    if (!ride) {
-      return
-    }
-    const home = this.level.playerSpawn
-    if (Math.hypot(at.x - home.x, at.y - home.y) > 180) {
-      return
-    }
-    ride.carrying = false
+    if (!ride) return
+    // A pool reached on foot must never advance the ride past a bird.
+    ride.ahead = 0
+    ride.pendingLanding = false
+    ride.finished = false
+    const nearest = ride.points.reduce((best, point, i) =>
+      Math.abs(point.x - at.x) < Math.abs(ride.points[best]!.x - at.x) ? i : best, 0)
+    ride.leg = Math.min(ride.leg, nearest)
+    const dock = ride.points[ride.leg]!
+    ;(ride.sprite.body as Phaser.Physics.Arcade.Body).reset(dock.x, dock.y)
     ride.mounted = false
-    ride.recalling = true
-    ride.destIndex = 0
+    ride.clock = 0
+    ride.cleared = false
+    ride.cue.clear()
+    ride.bird.setVisible(false)
   }
 
   private syncHearts(): void {
@@ -2318,6 +2365,13 @@ export class StoryScene extends Phaser.Scene {
     this.breaks?.restore()
     resetDrops(this.drops)
     this.runMs = 0
+    if (this.crane && this.cranePhase === "dive") {
+      this.crane.reset()
+      this.craneDives = 0
+      this.bossCooldown = 0
+      this.syncBossHits()
+      this.hud.objective.textContent = t(`story.level.${this.level.id}.objective`)
+    }
     if (this.level.boss?.kind === "still") {
       this.resetStillFight()
     }
@@ -3341,53 +3395,28 @@ export class StoryScene extends Phaser.Scene {
     if (this.level.boss.kind !== "crane") {
       return
     }
-    if (this.cranePhase === "bow" || this.cranePhase === "done") {
-      this.bossSprite.setVelocity(0, 0)
-      this.diveLine?.setVisible(false)
-      return
-    }
-    if (this.bossCooldown > 0.5 && this.diveLine) {
-      this.diveLine.setVisible(true)
-      this.diveLine.setPosition(this.player.x, this.player.y - 40)
-      this.bossSprite.setPosition(this.player.x, Math.min(this.bossSprite.y, this.player.y - 150))
-      this.bossSprite.setVelocity(0, 0)
-    } else if (this.bossCooldown > 0 && this.diveLine?.visible) {
-      this.bossSprite.setVelocityY(480)
-      if (this.bossSprite.y >= this.player.y - 20) {
-        if (Math.abs(this.bossSprite.x - this.player.x) < 55 && this.playerState.dashTime <= 0) {
-          this.hurt()
+    if (!this.crane || this.cranePhase !== "dive") return
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    if (!this.crane.update(dt, body, this.craneDives, () => this.hurt())) return
+    this.craneDives++
+    this.syncBossHits()
+    if (this.craneDives < this.bossNeeded) return
+    this.bossSprite.setPosition(this.worldWidth - 200, 540)
+    this.cranePhase = "bow"
+    this.bossSprite.setTint(0xfff0d0)
+    this.syncBossHits()
+    this.inDialogue = true
+    this.physics.world.isPaused = true
+    this.scene.launch("DialogueOverlay", {
+      lines: [t("story.crane.line0"), t("story.crane.line1")],
+      onDone: () => {
+        this.inDialogue = false
+        if (!this.paused && !this.won && !this.lost) {
+          this.physics.world.isPaused = false
         }
-        this.diveLine.setVisible(false)
-        this.craneDives += 1
-        this.syncBossHits()
-        this.bossSprite.setVelocity(0, 0)
-        this.bossSprite.y = this.player.y - 140
-        this.bossCooldown = 0
-        if (this.craneDives >= this.bossNeeded) {
-          this.cranePhase = "bow"
-          this.bossSprite.setTint(0xfff0d0)
-          this.syncBossHits()
-          this.inDialogue = true
-          this.physics.world.isPaused = true
-          this.scene.launch("DialogueOverlay", {
-            lines: [t("story.crane.line0"), t("story.crane.line1")],
-            onDone: () => {
-              this.inDialogue = false
-              if (!this.paused && !this.won && !this.lost) {
-                this.physics.world.isPaused = false
-              }
-            },
-          })
-          playVoiceQueue(["crane.bow.0", "crane.bow.1"])
-        } else {
-          this.bossCooldown = 1.7
-        }
-      }
-    } else if (this.bossCooldown <= 0) {
-      this.bossCooldown = 1.9
-      this.bossSprite.setPosition(this.player.x, this.player.y - 180)
-      this.bossSprite.setVelocity(0, 0)
-    }
+      },
+    })
+    playVoiceQueue(["crane.bow.0", "crane.bow.1"])
   }
 
   private beginSealFinale(): void {
@@ -3616,6 +3645,10 @@ export class StoryScene extends Phaser.Scene {
 
   private async onExit(): Promise<void> {
     if (this.won || this.lost || this.leaving) {
+      return
+    }
+    if (this.ride && !this.ride.finished) {
+      this.returnToTiger(this.ride)
       return
     }
     const blocked = this.exitBlockedReason()
