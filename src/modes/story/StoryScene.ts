@@ -73,6 +73,9 @@ import {
   bindMothToLantern,
   bindSquirrelToTrunk,
 } from "./shared/enemyKit"
+import { restCameraLead, stepCameraLead, STORY_ZOOM } from "./shared/cameraLead"
+import { restJumpFeel } from "./shared/jumpFeel"
+import { isCourtFight, retryFlow, RETRY_FADE, type BossWatch } from "./shared/retryFlow"
 import { JUMP, LOW_GRAVITY } from "./shared/jumpModel"
 import { advanceGale } from "./shared/galeChase"
 import { readableCap } from "../../render/contrast"
@@ -591,6 +594,8 @@ export class StoryScene extends Phaser.Scene {
   private checkpoint: { x: number; y: number } | null = null
   private won = false
   private lost = false
+  private quickRetrying = false
+  private camLead = restCameraLead()
   private paused = false
   private invincible = false
   private inDialogue = false
@@ -651,6 +656,7 @@ export class StoryScene extends Phaser.Scene {
     })
     this.won = false
     this.lost = false
+    this.quickRetrying = false
     this.paused = false
     this.checkpoint = null
     this.inDialogue = false
@@ -1309,17 +1315,21 @@ export class StoryScene extends Phaser.Scene {
         pBody.bottom <= eBody.center.y + 10
       ) {
         this.player.setVelocityY(-260)
+        this.playerState.jumpRise = -1
         return
       }
       if (String(body.getData("id") || "") === "goat") {
         const push = this.player.x >= body.x ? 1 : -1
         this.player.setVelocity(push * 480, -240)
+        // The goat throws her, not the button: letting go must not cut it.
+        this.playerState.jumpRise = -1
         this.hurt()
         return
       }
       if (String(body.getData("id") || "") === "boar" && Number(body.getData("contactDamage")) >= 2) {
         const push = this.player.x >= body.x ? 1 : -1
         this.player.setVelocity(push * 360, -160)
+        this.playerState.jumpRise = -1
         this.hurt({ amount: 2 })
         return
       }
@@ -1437,7 +1447,8 @@ export class StoryScene extends Phaser.Scene {
 
     this.cameras.main.startFollow(this.player, true, 0.12, 0.12)
     this.cameras.main.setDeadzone(90, 60)
-    this.cameras.main.setZoom(1)
+    this.cameras.main.setZoom(STORY_ZOOM)
+    this.camLead = restCameraLead()
     if (this.editorMode) {
       if (this.editorMode === "build") {
         this.cameras.main.stopFollow()
@@ -1504,7 +1515,9 @@ export class StoryScene extends Phaser.Scene {
       jump: true,
       active: () =>
         this.editorMode !== "build" &&
-        !this.paused && !this.won && !this.lost && !this.inDialogue && !this.finalePhase,
+        !this.paused && !this.won && !this.inDialogue && !this.finalePhase &&
+        // Keep pointer capture through a quick fade so a held direction or a lift survives.
+        (!this.lost || this.quickRetrying),
       pause: () => this.setPaused(true),
     })
     this.syncHearts()
@@ -2052,6 +2065,8 @@ export class StoryScene extends Phaser.Scene {
     }
     this.player.x = clearX
     this.player.setVelocityY(hit.kind === "pestle" ? -340 : -260)
+    // The bump throws her, not the button: letting go must not cut it.
+    this.playerState.jumpRise = -1
     this.hurt({ ignoreDash: true })
   }
 
@@ -2126,6 +2141,8 @@ export class StoryScene extends Phaser.Scene {
       return
     }
     this.player.setVelocityY(-JUMP.chime)
+    // The stone throws her, not the button: letting go must not cut it.
+    this.playerState.jumpRise = -1
     this.playerState.airJumps = this.playerState.maxAirJumps
     getAudio().playSfx("jump")
     const ring = this.add
@@ -2181,17 +2198,85 @@ export class StoryScene extends Phaser.Scene {
       this.physics.world.isPaused = true
       this.physics.world.timeScale = 1
     }
+    if (retryFlow(this.bossWatch()) === "quick") {
+      this.quickRetry()
+      return
+    }
     this.hud.title.textContent = t("story.dead.title")
     this.hud.message.textContent = message
     this.hud.play.textContent = t("story.dead.retry")
     this.hud.overlay.hidden = false
   }
 
-  private retryStation(): void {
+  /** Where the station's boss stands, or null on a station without one. */
+  private bossWatch(): BossWatch | null {
+    const kind = this.level.boss?.kind
+    if (!kind) {
+      return null
+    }
+    if (kind === "han") {
+      return { kind, begun: !!this.han, settled: !!this.han?.settled }
+    }
+    if (kind === "penghou") {
+      return { kind, begun: !!this.penghou, settled: !!this.penghou?.settled }
+    }
+    if (kind === "old_face") {
+      return { kind, begun: !!this.oldFace, settled: !!this.oldFace?.settled }
+    }
+    if (kind === "crane") {
+      return { kind, begun: true, settled: this.cranePhase !== "dive" }
+    }
+    if (kind === "heron") {
+      return { kind, begun: true, settled: this.bossSprite?.getData("archetype") === "heron_done" }
+    }
+    // Still Silver, the cart and the gale: the whole station is the fight.
+    return { kind, begun: true, settled: false }
+  }
+
+  /** A slip on the path: fade, and Mei is back at the last Moon Pool. No button. */
+  private quickRetry(): void {
+    this.quickRetrying = true
+    const cam = this.cameras.main
+    cam.fadeOut(RETRY_FADE.outMs, 16, 20, 34)
+    cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.quickRetrying = false
+      if (!this.lost) {
+        return
+      }
+      // A jump or dash mashed on the way down is not meant for the Moon Pool.
+      getInput().forgetMoves()
+      if (!this.retryStation()) {
+        return
+      }
+      this.lost = false
+      if (this.paused && this.physics.world) {
+        this.physics.world.isPaused = true
+      }
+      cam.centerOn(this.player.x, this.player.y)
+      cam.fadeIn(RETRY_FADE.inMs, 16, 20, 34)
+    })
+  }
+
+  /** Looks a little ahead of Mei, up on a climb and down on a long fall. A boss court stays centred. */
+  private tickCamera(dt: number): void {
+    const body = this.player.body as Phaser.Physics.Arcade.Body
+    stepCameraLead(this.camLead, {
+      dt,
+      vx: body.velocity.x,
+      vy: body.velocity.y,
+      ahead: !this.reducedMotion && !isCourtFight(this.bossWatch()),
+    })
+    // Phaser centres the view on Mei minus this offset, and y grows downward: a view that
+    // is ahead of her on x and above her on y takes -x and +y.
+    this.cameras.main.setFollowOffset(-this.camLead.x, this.camLead.y)
+  }
+
+  /** True when Mei is back in place; false when the whole station starts over. */
+  private retryStation(): boolean {
     // Han stays settled: a fall on the way to his moon is not a new fight.
     if (this.level.boss?.kind === "han" && this.han?.settled) {
       this.respawn()
-      return
+      return true
     }
     if (this.level.boss?.kind === "han" || this.level.boss?.kind === "still") {
       this.scene.restart({
@@ -2199,13 +2284,10 @@ export class StoryScene extends Phaser.Scene {
         stumbled: this.stumbled,
         editor: this.editorMode ? { mode: this.editorMode } : undefined,
       })
-      return
-    }
-    if (this.editorMode === "play") {
-      this.respawn()
-      return
+      return false
     }
     this.respawn()
+    return true
   }
 
   private respawn(): void {
@@ -2222,6 +2304,9 @@ export class StoryScene extends Phaser.Scene {
     this.syncHearts()
     this.player.clearTint()
     resetPlayerBuffsOnRespawn(this.playerState)
+    Object.assign(this.playerState, restJumpFeel())
+    this.camLead = restCameraLead()
+    this.cameras.main.setFollowOffset(0, 0)
     this.dewVeil?.setVisible(false)
     this.dewFrame?.setVisible(false)
     this.glowTimer = 0
@@ -2816,6 +2901,7 @@ export class StoryScene extends Phaser.Scene {
       },
       onTsunamiPush: (dir) => {
         this.player.setVelocity(dir * 520, -80)
+        this.playerState.jumpRise = -1
         if (this.bossCooldown <= 0) {
           this.bossCooldown = 0.4
           this.hurt()
@@ -3703,6 +3789,7 @@ export class StoryScene extends Phaser.Scene {
       ),
     )
     updatePlayerMovement(this.player, input, this.playerState)
+    this.tickCamera(dt)
     this.tickChime()
     if (tickDust(this.dust, this.player, this.playerState, dt, this.reducedMotion)) {
       this.enterDeadState(this.restartCopy("fall"))

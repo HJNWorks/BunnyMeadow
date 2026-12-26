@@ -3,9 +3,10 @@ import { getDifficulty } from "../../../core/difficulty"
 import { getAudio } from "../../../core/audio"
 import type { InputSnapshot } from "../../../core/input"
 import { getSave } from "../../../core/session"
+import { chooseJump, hopCut, restJumpFeel, tickJumpFeel, type JumpFeel } from "./jumpFeel"
 import { JUMP } from "./jumpModel"
 
-export type PlayerState = {
+export type PlayerState = JumpFeel & {
   facing: number
   dashTime: number
   dashCooldown: number
@@ -37,6 +38,7 @@ export function createPlayerState(overrides: Partial<PlayerState> = {}): PlayerS
     jumpBoost: 0,
     slowFall: 0,
     dewSlow: 0,
+    ...restJumpFeel(),
     ...overrides,
   }
 }
@@ -46,6 +48,7 @@ export function tickPlayerTimers(state: PlayerState, dt: number): void {
   state.dashTime = Math.max(0, state.dashTime - dt)
   state.jumpBoost = Math.max(0, state.jumpBoost - dt)
   state.slowFall = Math.max(0, state.slowFall - dt)
+  tickJumpFeel(state, dt)
 }
 
 function padBody(
@@ -131,20 +134,31 @@ export function updatePlayerMovement(
     body.setGravityY(state.baseGravity)
   }
 
-  if (state.wallBounce && (body.blocked.left || body.blocked.right) && !onFloor && input.jumpPressed) {
+  const cut = hopCut(state, { held: input.jumpHeld, vy: body.velocity.y })
+  if (cut !== null) {
+    player.setVelocityY(cut)
+  }
+  const kind = chooseJump(state, {
+    onFloor,
+    onWall: state.wallBounce && (body.blocked.left || body.blocked.right),
+    pressed: input.jumpPressed,
+    vy: body.velocity.y,
+    airJumps: state.airJumps,
+  })
+  if (kind === "wall") {
     const push = body.blocked.left ? 1 : -1
     player.setVelocityY(boosted ? -640 : -JUMP.wallUp)
     player.setVelocityX(push * JUMP.wallPush)
     state.facing = push
     state.airJumps = state.maxAirJumps
-    getAudio().playSfx("jump")
-  } else if (input.jumpPressed && onFloor) {
+  } else if (kind === "ground") {
     player.setVelocityY(boosted ? -JUMP.boostJump : -JUMP.jump)
     state.airJumps = state.maxAirJumps
-    getAudio().playSfx("jump")
-  } else if (input.jumpPressed && !onFloor && state.airJumps > 0) {
+  } else if (kind === "air") {
     state.airJumps -= 1
     player.setVelocityY(boosted ? -JUMP.boostAir : -JUMP.air)
+  }
+  if (kind) {
     getAudio().playSfx("jump")
   }
 

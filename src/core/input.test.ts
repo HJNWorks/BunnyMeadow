@@ -37,6 +37,38 @@ describe("touch input", () => {
     expect(bus.snapshot().jumpHeld).toBe(false)
   })
 
+  it("forgets a jump or dash mashed during a retry, and hears the next one", () => {
+    bus.setVirtual("jump", true)
+    key("keydown", "Space")
+    bus.setVirtual("dash", true)
+    key("keydown", "KeyP")
+    bus.forgetMoves()
+    // Still held, so a glide or a run goes on; the press itself is gone. Pause is kept.
+    expect(bus.snapshot()).toMatchObject({ jumpPressed: false, dashPressed: false, jumpHeld: true, pausePressed: true })
+    bus.setVirtual("jump", false)
+    key("keyup", "Space")
+    key("keydown", "Space")
+    expect(bus.snapshot().jumpPressed).toBe(true)
+    bus.setVirtual("jump", true)
+    expect(bus.snapshot().jumpPressed).toBe(true)
+  })
+
+  it("ignores a gamepad jump first held during the fade until pressed again", () => {
+    const button = { pressed: true }
+    const pad = { buttons: [{ pressed: false }, { pressed: false }, button], axes: [] }
+    const pads = vi.spyOn(navigator, "getGamepads").mockReturnValue([pad as unknown as Gamepad])
+    try {
+      bus.forgetMoves()
+      expect(bus.snapshot()).toMatchObject({ jumpPressed: false, jumpHeld: true })
+      button.pressed = false
+      bus.snapshot()
+      button.pressed = true
+      expect(bus.snapshot().jumpPressed).toBe(true)
+    } finally {
+      pads.mockRestore()
+    }
+  })
+
   it("dashes once per press", () => {
     bus.setVirtual("dash", true)
     expect([bus.snapshot().dashPressed, bus.snapshot().dashPressed]).toEqual([true, false])

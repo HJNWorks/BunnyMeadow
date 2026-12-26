@@ -34,6 +34,7 @@ docs/
     chapter2-map-prompt.md  paste-ready Chapter 2 painting prompt
     chapter3-map-prompt.md  paste-ready Chapter 3 painting prompt
     map-standard.md    numeric story map standard, auto-discovery, and editor-out pipeline
+    feel.md            jump feel (coyote time, buffer, short hop), camera look-ahead, quick retry
     proximity.md       contact vs proximity vs volume triggers
   editor/
     README.md          story map editor

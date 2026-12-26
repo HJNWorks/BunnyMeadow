@@ -8,6 +8,14 @@ All notable changes to this project are recorded here. The format follows
 
 ### Added
 
+- Jump feel, Story and Endless, on keyboard, gamepad and touch (`docs/story/feel.md`): a jump pressed
+  up to 0.1 s after walking off an edge is still the ground jump and keeps the air jump; a jump
+  pressed up to 0.1 s before landing happens on landing; letting go early makes a short hop. A held
+  jump is unchanged (same 720 px/s and the same apex).
+- The Story camera looks ahead of the way Mei is going, lifts on a climb and drops on a long fall.
+  It stays centred in boss courts and under Reduced motion. Zoom stays at 1.
+- Quick retry: a fall or a last heart on the path fades and returns Mei to the last Moon Pool with no
+  button. Boss fights and the two chases keep the Retry card.
 - Story map, part 1 of 4 (plan: `docs/superpowers/plans/2026-12-12-story-map.md`): round world pins
   replace the text cards; locked and Soon worlds sit under clouds that part once when a world opens,
   and a locked pin says which world opens it; the Chapter 1 sky darkens toward night as worlds
