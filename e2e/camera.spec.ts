@@ -59,7 +59,12 @@ function carry(page: Page, vy: number, frames: number, from?: { x: number; y: nu
 
 const px = (view: View): string => `${view.above.toFixed(0)} px above, ${view.below.toFixed(0)} px below`
 
-// Keep each trajectory within its own test budget on software-rendered CI browsers.
+// Phaser renders every stepped frame. Software rendering on CI can take nearly a minute
+// for just 150 frames, so allow longer here without changing the simulated time.
+test.beforeEach(() => {
+  test.slow()
+})
+
 // The Cassia shaft runs from -820 to 1080. Measure only after the view has cleared both ends.
 for (const [motion, y, speed, frames] of [
   ["hover", 200, 0, 210],
