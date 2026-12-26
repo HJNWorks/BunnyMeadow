@@ -1,9 +1,10 @@
 import type Phaser from "phaser"
 import { freeze, step } from "./feel"
-import { expect, type GameWindow, test } from "./game"
+import { expect, type GameWindow, startScene, test } from "./game"
 
 type Row = { size: string; sprite: Phaser.Physics.Arcade.Sprite; windup: number }
 type Story = {
+  levelId: string
   player: Phaser.Physics.Arcade.Sprite
   playerState: { dashTime: number; dashCooldown: number }
   platforms: Phaser.Physics.Arcade.StaticGroup
@@ -164,4 +165,28 @@ test("Still Silver: all eight aspects must gather before the portal can finish t
     bypass: false, before: { aspects: 8, portal: false },
     after: { aspects: 0, portal: true, won: false }, won: true,
   })
+})
+
+test.describe("Far Silver landscape hints", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 844, height: 390 } })
+  for (const language of ["en", "de", "zh"]) {
+    test(`all three objectives fit in ${language}`, async ({ page }) => {
+      await page.addInitScript(lang => {
+        localStorage.setItem("bunnymeadow.save.0", JSON.stringify({ version: 1, settings: { language: lang } }))
+      }, language)
+      await page.goto("./")
+      await expect(page.locator("[data-ui=play]")).toBeVisible()
+      for (const id of ["ch2_silver_1_basin", "ch2_silver_2_steps", levelId]) {
+        await startScene(page, "Story", { levelId: id })
+        await page.waitForFunction(id => {
+          const s = (window as unknown as GameWindow).__bmGame.scene.getScene("Story") as unknown as Story
+          return s.levelId === id && s.player.body?.blocked.down
+        }, id)
+        await page.evaluate(() => document.fonts.ready.then(() => undefined))
+        const objective = page.locator("[data-ui=objective]")
+        await expect(objective).toBeVisible()
+        expect(await objective.evaluate(el => el.scrollWidth - el.clientWidth)).toBe(0)
+      }
+    })
+  }
 })
